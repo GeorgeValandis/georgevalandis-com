@@ -20,6 +20,8 @@ type GlanceAwayGuideHeroProps = {
   intro: ReactNode;
   byline: string;
   hasTimer?: boolean;
+  locale?: 'en' | 'de';
+  navLabel?: string;
   /** Optional line under the hero store button (no-timer variant only). */
   extra?: ReactNode;
   navHref: string;
@@ -39,6 +41,8 @@ export default function GlanceAwayGuideHero({
   intro,
   byline,
   hasTimer = false,
+  locale = 'en',
+  navLabel = 'Get the app',
   extra,
   navHref,
   heroHref,
@@ -76,7 +80,7 @@ export default function GlanceAwayGuideHero({
             rel="nofollow noopener noreferrer"
             className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.96]"
           >
-            Get the app
+            {navLabel}
             <ExternalLink size={14} />
           </a>
         </header>
@@ -102,7 +106,7 @@ export default function GlanceAwayGuideHero({
             style={{ animationDelay: '240ms' }}
           >
             {hasTimer ? (
-              <EyeBreakTimer accent={accent} storeHref={timerHref} onPhaseChange={handlePhase} />
+              <EyeBreakTimer accent={accent} storeHref={timerHref} onPhaseChange={handlePhase} locale={locale} />
             ) : (
               <div className="ga-drift mx-auto w-[15rem] sm:w-[17rem]">
                 <div className="rounded-[2.9rem] bg-[#0b1114] p-[0.55rem] shadow-[0_50px_110px_rgba(0,0,0,0.55)]">

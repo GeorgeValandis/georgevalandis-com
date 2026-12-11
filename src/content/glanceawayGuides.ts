@@ -74,6 +74,11 @@ export type GlanceAwayGuide = {
   /** App Store Connect campaign token (ct) for clicks from this page. */
   campaign: string;
   hasTimer?: boolean;
+  /** Page language; English when unset. German guides live under /de/ and set their own path. */
+  locale?: 'en' | 'de';
+  path?: string;
+  /** Path of the same page in the other language (hreflang). */
+  alternatePath?: string;
   sections: GuideSection[];
   featureTable?: GuideFeatureTable;
   /** One need per app, in the order of the feature table; shown as a picker. */
@@ -89,22 +94,22 @@ export type GlanceAwayGuide = {
   sources: GuideSource[];
 };
 
-const aaoComputerUsage: GuideSource = {
+export const aaoComputerUsage: GuideSource = {
   label: 'American Academy of Ophthalmology: Computers, Digital Devices and Eye Strain',
   url: 'https://www.aao.org/eye-health/tips-prevention/computer-usage',
 };
 
-const aoaComputerVision: GuideSource = {
+export const aoaComputerVision: GuideSource = {
   label: 'American Optometric Association: Computer vision syndrome',
   url: 'https://www.aoa.org/healthy-eyes/eye-and-vision-conditions/computer-vision-syndrome',
 };
 
-const studyTalens: GuideSource = {
+export const studyTalens: GuideSource = {
   label: 'Talens-Estarelles et al. (2023): Testing the 20-20-20 rule, Contact Lens and Anterior Eye',
   url: 'https://pubmed.ncbi.nlm.nih.gov/35963776/',
 };
 
-const studyJohnson: GuideSource = {
+export const studyJohnson: GuideSource = {
   label: 'Johnson and Rosenfield (2023): 20-20-20 rule, are these numbers justified? Optometry and Vision Science',
   url: 'https://pubmed.ncbi.nlm.nih.gov/36473088/',
 };
@@ -140,7 +145,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     navLabel: '20-20-20 timer',
     title: '20-20-20 Rule Timer: Free Online Eye Break Timer',
     description:
-      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and a 30 minute option.',
+      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and 30, 45 or 60 minute options.',
     eyebrow: '20-20-20 rule timer',
     headline: 'The free 20-20-20 rule timer that tells you when to look away.',
     intro:
@@ -155,9 +160,10 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       '20 20 20 rule reminder',
     ],
     publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-11',
     campaign: 'seo_timer',
     hasTimer: true,
+    alternatePath: '/de/apps/glanceaway/20-20-20-regel-timer/',
     sections: [
       {
         heading: 'What is the 20-20-20 rule for eyes?',
@@ -171,7 +177,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         paragraphs: [
           'The research is thinner than the rule’s popularity suggests. In one 2023 study, 29 computer users with eye strain got 20-20-20 reminders on their laptops for two weeks. Their eye strain and dry eye symptoms went down, but came back within a week after the reminders stopped.',
           'Another 2023 study had 30 young adults read on a tablet for 40 minutes, with a 20 second break every 5, 10, or 20 minutes, or no break at all. The breaks made no measurable difference to their symptoms, and the authors concluded that 20 second breaks are not supported as a treatment for digital eye strain.',
-          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, look away for longer. And if your eyes keep bothering you, see an eye doctor.',
+          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, look away for longer. And if your eyes keep bothering you, see an eye doctor. This timer is a habit tool, not medical advice.',
         ],
       },
       {
@@ -180,7 +186,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         steps: [
           {
             title: 'Start the timer and go back to work',
-            text: 'Pick 20 or 30 minutes and press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
+            text: 'Pick 20, 30, 45 or 60 minutes and press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
           },
           {
             title: 'Look away when it chimes',
@@ -188,7 +194,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
           },
           {
             title: 'Repeat for the rest of the day',
-            text: 'The next focus block starts automatically after each break. The habit only helps if it repeats.',
+            text: 'The next focus block starts automatically after each break, and the timer counts the breaks you take today. The habit only helps if it repeats.',
           },
         ],
       },
@@ -205,7 +211,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
           'Look as far as you can. A window is better than the wall behind your monitor.',
           'Blink slowly a few times during the break.',
           'Stand up every second or third break. Your neck and back will thank you too.',
-          'If 20 minutes feels too often at first, switch the timer to 30 minutes and work your way down. A break you actually take beats a perfect schedule you skip.',
+          'If 20 minutes feels too often at first, switch the timer to 30 or 45 minutes and work your way down. A break you actually take beats a perfect schedule you skip.',
         ],
       },
     ],
@@ -938,6 +944,10 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
 
 export function glanceAwayGuidePath(slug: string): string {
   return `/apps/glanceaway/${slug}/`;
+}
+
+export function glanceAwayGuidePagePath(guide: GlanceAwayGuide): string {
+  return guide.path ?? glanceAwayGuidePath(guide.slug);
 }
 
 export function getGlanceAwayGuide(slug: string): GlanceAwayGuide | undefined {

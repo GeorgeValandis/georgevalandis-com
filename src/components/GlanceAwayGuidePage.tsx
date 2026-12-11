@@ -2,7 +2,13 @@ import GlanceAwayGuideHero from '@/components/GlanceAwayGuideHero';
 import GlanceAwayHorizon from '@/components/GlanceAwayHorizon';
 import { AppEntry } from '@/content/apps';
 import { glanceAwayMacPath } from '@/content/glanceawayMacPage';
-import { GlanceAwayGuide, GuideOption, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
+import {
+  GlanceAwayGuide,
+  GuideOption,
+  glanceAwayGuidePagePath,
+  glanceAwayGuidePath,
+  glanceAwayGuides,
+} from '@/content/glanceawayGuides';
 import { absoluteUrl } from '@/lib/seo';
 import { AlarmClock, ArrowRight, Download, ExternalLink, Eye, Globe, ListChecks, SquareTerminal, Workflow } from 'lucide-react';
 import Image from 'next/image';
@@ -78,8 +84,35 @@ const ctaShot = {
   height: 1002,
 };
 
-export function formatDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
+type GuideLocale = 'en' | 'de';
+
+const PAGE_TEXT = {
+  en: {
+    home: 'Home',
+    nav: 'Get the app',
+    byline: (date: string) => `By George Valandis · Updated ${date}`,
+    midStore: 'Get GlanceAway on the App Store',
+    faq: 'Frequently asked questions',
+    related: 'More GlanceAway guides',
+    keepReading: 'Keep reading',
+    appLink: 'GlanceAway: eye break timer for iPhone and Mac',
+    sources: 'Sources',
+  },
+  de: {
+    home: 'Start',
+    nav: 'App laden',
+    byline: (date: string) => `Von George Valandis · Aktualisiert am ${date}`,
+    midStore: 'GlanceAway im App Store',
+    faq: 'Häufige Fragen',
+    related: 'Weitere GlanceAway-Ratgeber',
+    keepReading: 'Weiterlesen (auf Englisch)',
+    appLink: 'GlanceAway: Augenpausen-Timer für iPhone und Mac',
+    sources: 'Quellen',
+  },
+} as const;
+
+export function formatDate(isoDate: string, locale: GuideLocale = 'en'): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -88,7 +121,8 @@ export function formatDate(isoDate: string): string {
 }
 
 export function guideJsonLd(app: AppEntry, guide: GlanceAwayGuide) {
-  const pageUrl = absoluteUrl(glanceAwayGuidePath(guide.slug));
+  const pageUrl = absoluteUrl(glanceAwayGuidePagePath(guide));
+  const locale = guide.locale ?? 'en';
   const author = { '@type': 'Person', name: 'George Valandis', url: absoluteUrl('/') };
   const howTo = guide.sections.find((section) => section.howTo);
 
@@ -102,7 +136,7 @@ export function guideJsonLd(app: AppEntry, guide: GlanceAwayGuide) {
         description: guide.description,
         url: pageUrl,
         mainEntityOfPage: pageUrl,
-        inLanguage: 'en',
+        inLanguage: locale,
         datePublished: guide.publishedAt,
         dateModified: guide.updatedAt,
         author,
@@ -115,7 +149,7 @@ export function guideJsonLd(app: AppEntry, guide: GlanceAwayGuide) {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumbs`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 1, name: PAGE_TEXT[locale].home, item: absoluteUrl(locale === 'de' ? '/de/' : '/') },
           { '@type': 'ListItem', position: 2, name: 'Apps', item: absoluteUrl('/apps/') },
           { '@type': 'ListItem', position: 3, name: app.title, item: absoluteUrl(`/apps/${app.slug}/`) },
           { '@type': 'ListItem', position: 4, name: guide.navLabel, item: pageUrl },
@@ -156,11 +190,18 @@ const iphoneShot = {
   height: 1564,
 };
 
-const RULE = [
-  { value: '20', unit: 'min', text: 'Work in blocks of twenty minutes.' },
-  { value: '20', unit: 'ft', text: 'Look at something about six meters away.' },
-  { value: '20', unit: 's', text: 'Hold it for twenty seconds, then blink.' },
-];
+const RULE = {
+  en: [
+    { value: '20', unit: 'min', text: 'Work in blocks of twenty minutes.' },
+    { value: '20', unit: 'ft', text: 'Look at something about six meters away.' },
+    { value: '20', unit: 's', text: 'Hold it for twenty seconds, then blink.' },
+  ],
+  de: [
+    { value: '20', unit: 'min', text: 'Arbeite in Blöcken von zwanzig Minuten.' },
+    { value: '20', unit: 'ft', text: 'Schau auf etwas, das rund sechs Meter entfernt ist.' },
+    { value: '20', unit: 's', text: 'Halte den Blick zwanzig Sekunden, dann blinzeln.' },
+  ],
+};
 
 export function StoreButton({ href, label, dark = false }: { href: string; label: string; dark?: boolean }) {
   return (
@@ -358,11 +399,14 @@ function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][n
   );
 }
 
-export function RuleBand() {
+export function RuleBand({ locale = 'en' }: { locale?: GuideLocale }) {
   return (
-    <section aria-label="The 20-20-20 rule at a glance" className="bg-[#071a20] text-white">
+    <section
+      aria-label={locale === 'de' ? 'Die 20-20-20-Regel auf einen Blick' : 'The 20-20-20 rule at a glance'}
+      className="bg-[#071a20] text-white"
+    >
       <div className="mx-auto grid max-w-7xl grid-cols-3 gap-5 px-6 pb-20 pt-6 sm:gap-8 sm:pb-24 lg:px-8 lg:pb-32">
-        {RULE.map((item) => (
+        {RULE[locale].map((item) => (
           <div key={item.unit} className="ga-reveal">
             <p className="flex items-baseline gap-x-1 sm:gap-x-3">
               <span className="bg-gradient-to-b from-white to-white/30 bg-clip-text text-[3rem] font-semibold leading-[0.9] tracking-[-0.06em] text-transparent sm:text-[7rem] lg:text-[10rem]">
@@ -395,7 +439,7 @@ function MidArticleCta({ guide }: { guide: GlanceAwayGuide }) {
             rel="nofollow noopener noreferrer"
             className="mt-5 inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-950 underline underline-offset-4 transition hover:text-slate-600 active:scale-[0.97]"
           >
-            Get GlanceAway on the App Store
+            {PAGE_TEXT[guide.locale ?? 'en'].midStore}
             <ExternalLink size={14} />
           </a>
         </figcaption>
@@ -471,11 +515,15 @@ export function GlanceAwayClosingCta({
   title,
   text,
   href,
+  storeLabel = 'View in the App Store',
+  macLabel = 'GlanceAway for Mac',
 }: {
   app: AppEntry;
   title: string;
   text: string;
   href: string;
+  storeLabel?: string;
+  macLabel?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#06131c] text-white">
@@ -493,12 +541,12 @@ export function GlanceAwayClosingCta({
           <h2 className="mt-8 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{keepTogether(title)}</h2>
           <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">{text}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <StoreButton href={href} label="View in the App Store" dark />
+            <StoreButton href={href} label={storeLabel} dark />
             <a
               href={glanceAwayMacPath}
               className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-white/85 transition hover:text-white active:opacity-60"
             >
-              GlanceAway for Mac
+              {macLabel}
               <ArrowRight size={15} />
             </a>
           </div>
@@ -521,25 +569,45 @@ export function GlanceAwayClosingCta({
 }
 
 /** Legal footer shared by the GlanceAway landing page and guides. */
-export function GlanceAwayFooter({ app }: { app: AppEntry }) {
+const FOOTER_TEXT = {
+  en: {
+    note: (title: string) => `${title} is an app by George Valandis.`,
+    sitePrivacy: 'Website Privacy & Cookies',
+    appPrivacy: 'App Privacy',
+    terms: 'Terms',
+    imprint: 'Imprint',
+    imprintPath: '/imprint/',
+  },
+  de: {
+    note: (title: string) => `${title} ist eine App von George Valandis.`,
+    sitePrivacy: 'Website-Datenschutz & Cookies',
+    appPrivacy: 'App-Datenschutz',
+    terms: 'Nutzungsbedingungen',
+    imprint: 'Impressum',
+    imprintPath: '/de/imprint/',
+  },
+};
+
+export function GlanceAwayFooter({ app, locale = 'en' }: { app: AppEntry; locale?: GuideLocale }) {
+  const text = FOOTER_TEXT[locale];
   return (
     <footer className="mx-auto max-w-7xl px-6 lg:px-8">
       <div className="flex flex-col gap-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          &copy; {new Date().getFullYear()} George Valandis. {app.title} is an app by George Valandis.
+          &copy; {new Date().getFullYear()} George Valandis. {text.note(app.title)}
         </p>
         <nav aria-label={`${app.title} legal links`} className="flex flex-wrap gap-x-5 gap-y-2">
           <a href={absoluteUrl(app.legal.privacyPath)} className={linkClass}>
-            Website Privacy &amp; Cookies
+            {text.sitePrivacy}
           </a>
           <a href={absoluteUrl(`/apps/${app.slug}/privacy/`)} className={linkClass}>
-            App Privacy
+            {text.appPrivacy}
           </a>
           <a href={absoluteUrl(app.legal.termsPath)} className={linkClass}>
-            Terms
+            {text.terms}
           </a>
-          <a href={absoluteUrl('/imprint/')} className={linkClass}>
-            Imprint
+          <a href={absoluteUrl(text.imprintPath)} className={linkClass}>
+            {text.imprint}
           </a>
         </nav>
       </div>
@@ -548,11 +616,16 @@ export function GlanceAwayFooter({ app }: { app: AppEntry }) {
 }
 
 export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; guide: GlanceAwayGuide }) {
-  const related = glanceAwayGuides.filter((item) => item.slug !== guide.slug);
+  const locale = guide.locale ?? 'en';
+  const text = PAGE_TEXT[locale];
+  // The English version of a translated guide is reachable through hreflang, not listed as a related read.
+  const related = glanceAwayGuides.filter(
+    (item) => item.slug !== guide.slug && glanceAwayGuidePath(item.slug) !== guide.alternatePath
+  );
   const midIndex = guide.midCta?.afterSection;
 
   return (
-    <main lang="en" className="min-h-screen bg-white text-slate-950">
+    <main lang={locale} className="min-h-screen bg-white text-slate-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(app, guide)) }}
@@ -566,15 +639,17 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
         eyebrow={guide.eyebrow}
         headline={keepTogether(guide.headline)}
         intro={renderInline(guide.intro, darkInlineLinkClass)}
-        byline={`By George Valandis · Updated ${formatDate(guide.updatedAt)}`}
+        byline={text.byline(formatDate(guide.updatedAt, locale))}
         hasTimer={guide.hasTimer}
+        locale={locale}
+        navLabel={text.nav}
         navHref={storeHref(guide, 'nav')}
         heroHref={storeHref(guide, 'hero')}
         timerHref={storeHref(guide, 'timer')}
         phone={iphoneShot}
       />
 
-      <RuleBand />
+      <RuleBand locale={locale} />
 
       <article className="mx-auto max-w-7xl px-6 py-24 sm:py-28 lg:px-8 lg:py-32">
         {guide.sections.map((section, index) => (
@@ -586,10 +661,16 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
         <Comparison guide={guide} />
       </article>
 
-      <GlanceAwayClosingCta app={app} title={guide.cta.title} text={guide.cta.text} href={storeHref(guide, 'cta')} />
+      <GlanceAwayClosingCta
+        app={app}
+        title={guide.cta.title}
+        text={guide.cta.text}
+        href={storeHref(guide, 'cta')}
+        {...(locale === 'de' ? { storeLabel: 'Im App Store ansehen', macLabel: 'GlanceAway für den Mac' } : {})}
+      />
 
       <div className="mx-auto max-w-7xl px-6 py-24 sm:py-28 lg:px-8 lg:py-32">
-        <EditorialRow heading="Frequently asked questions">
+        <EditorialRow heading={text.faq}>
           <div className="grid gap-10">
             {guide.faq.map((item) => (
               <div key={item.question}>
@@ -601,8 +682,8 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
         </EditorialRow>
 
         <div className="ga-reveal grid gap-12 pt-14 lg:grid-cols-[minmax(0,19rem)_minmax(0,40rem)] lg:gap-20 lg:pt-20">
-          <nav aria-label="More GlanceAway guides" className="lg:col-start-2">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">Keep reading</h2>
+          <nav aria-label={text.related} className="lg:col-start-2">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">{text.keepReading}</h2>
             <ul className="mt-5 grid gap-3">
               {related.map((item) => (
                 <li key={item.slug}>
@@ -620,14 +701,14 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
                   href={`/apps/${app.slug}/`}
                   className="group inline-flex cursor-pointer items-center gap-2 text-lg font-semibold text-slate-950 transition hover:text-slate-600 active:opacity-60"
                 >
-                  GlanceAway: eye break timer for iPhone and Mac
+                  {text.appLink}
                   <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
               </li>
             </ul>
           </nav>
           <div className="lg:col-start-2">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">Sources</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">{text.sources}</h2>
             <ul className="mt-5 grid gap-2">
               {guide.sources.map((source) => (
                 <li key={source.url}>
@@ -646,7 +727,7 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
         </div>
       </div>
 
-      <GlanceAwayFooter app={app} />
+      <GlanceAwayFooter app={app} locale={locale} />
     </main>
   );
 }

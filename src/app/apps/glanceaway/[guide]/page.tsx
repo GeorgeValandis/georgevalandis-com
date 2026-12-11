@@ -4,7 +4,7 @@ import GlanceAwayComparePage from '@/components/GlanceAwayComparePage';
 import GlanceAwayGuidePage from '@/components/GlanceAwayGuidePage';
 import { getAppBySlug } from '@/content/apps';
 import { getGlanceAwayGuide, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
-import { canonicalPath } from '@/lib/seo';
+import { canonicalPath, localizedAlternates } from '@/lib/seo';
 
 type GuideRouteProps = {
   params: Promise<{ guide: string }>;
@@ -35,7 +35,10 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     title: guide.title,
     description: guide.description,
     keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(guide.alternatePath ? { languages: localizedAlternates(path, guide.alternatePath) } : {}),
+    },
     // Safari Smart App Banner for GlanceAway on iPhone, with the page's campaign so banner installs show up in App Analytics.
     other: {
       'apple-itunes-app': `app-id=6751297230, affiliate-data=ct=${guide.campaign}_banner&pt=126900140`,
