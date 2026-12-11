@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-const FOCUS_OPTIONS = [20, 30] as const;
+const FOCUS_OPTIONS = [20, 30, 45, 60] as const;
 const BREAK_SECONDS = 20;
 /** A break that ended this long ago was missed (laptop asleep, tab frozen), so it does not count. */
 const MISSED_BREAK_GRACE_SECONDS = 10;
 const TICK_MS = 250;
 const RING_RADIUS = 92;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+const BREAKS_STORAGE_KEY = 'glanceaway-timer-breaks';
+const BREAKS_EVENT = 'glanceaway-timer-breaks';
 
 /** Worker timers are not throttled like timers in a background tab. */
 const TICK_WORKER_SOURCE =
@@ -17,6 +19,7 @@ const TICK_WORKER_SOURCE =
 type Phase = 'idle' | 'focus' | 'break';
 type NotifyState = 'unsupported' | NotificationPermission;
 type FocusMinutes = (typeof FOCUS_OPTIONS)[number];
+type TimerLocale = 'en' | 'de';
 
 export type EyeBreakPhase = Phase;
 
@@ -26,7 +29,55 @@ type EyeBreakTimerProps = {
   storeHref?: string;
   /** Lets the page react to breaks (the hero horizon lights up). */
   onPhaseChange?: (phase: Phase) => void;
+  locale?: TimerLocale;
 };
+
+const STRINGS = {
+  en: {
+    notifyTitle: 'Time to look away',
+    notifyBody: 'Look at something about 20 feet away for 20 seconds.',
+    titleBreak: 'Look away',
+    titleFocus: 'Focus',
+    paused: 'Paused',
+    start: 'Start',
+    resume: 'Resume',
+    pause: 'Pause',
+    reset: 'Reset',
+    breakStatus: 'Look at something 20 feet away',
+    focusStatus: 'Until your next break',
+    idleStatus: (minutes: number) => `${minutes} min focus, 20 s break`,
+    breaksToday: (count: number) => (count === 1 ? '1 break today.' : `${count} breaks today.`),
+    notifyOn: 'Notifications on',
+    notifyBlocked: 'Notifications blocked in this browser',
+    notifyAsk: 'Notify me at breaks',
+    intervalGroup: 'Time between breaks',
+    tryBreak: 'Try a 20 second break now',
+    storeLine: 'Get eye break reminders on iPhone and Mac',
+    storeButton: 'Get GlanceAway for iPhone and Mac',
+  },
+  de: {
+    notifyTitle: 'Zeit, wegzuschauen',
+    notifyBody: 'Schau 20 Sekunden lang auf etwas, das etwa 6 Meter entfernt ist.',
+    titleBreak: 'Wegschauen',
+    titleFocus: 'Fokus',
+    paused: 'Pausiert',
+    start: 'Start',
+    resume: 'Weiter',
+    pause: 'Pause',
+    reset: 'Zurücksetzen',
+    breakStatus: 'Schau 6 Meter weit weg',
+    focusStatus: 'Bis zur nächsten Pause',
+    idleStatus: (minutes: number) => `${minutes} Min Fokus, 20 s Pause`,
+    breaksToday: (count: number) => (count === 1 ? '1 Pause heute.' : `${count} Pausen heute.`),
+    notifyOn: 'Benachrichtigungen an',
+    notifyBlocked: 'Benachrichtigungen in diesem Browser blockiert',
+    notifyAsk: 'Bei Pausen benachrichtigen',
+    intervalGroup: 'Zeit zwischen den Pausen',
+    tryBreak: 'Jetzt eine 20-Sekunden-Pause testen',
+    storeLine: 'Augenpausen-Erinnerungen auf iPhone und Mac',
+    storeButton: 'GlanceAway für iPhone und Mac',
+  },
+} as const;
 
 const subscribeNothing = () => () => undefined;
 // Phone browsers expose the API but only deliver notifications from a service worker.
@@ -65,12 +116,12 @@ async function playChime(context: AudioContext | null, notes: number[]) {
   });
 }
 
-function notifyBreak() {
+function notifyBreak(text: (typeof STRINGS)[TimerLocale]) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   if (!document.hidden && document.hasFocus()) return;
   try {
-    new Notification('Time to look away', {
-      body: 'Look at something about 20 feet away for 20 seconds.',
+    new Notification(text.notifyTitle, {
+      body: text.notifyBody,
       icon: '/apps/glanceaway-icon.png',
       tag: 'eye-break',
     });
@@ -78,6 +129,44 @@ function notifyBreak() {
     // Some mobile browsers only allow notifications from a service worker.
   }
 }
+
+function localDay(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+}
+
+/** Breaks taken today, kept in localStorage so the count survives a reload. */
+function readBreaksToday(): number {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(BREAKS_STORAGE_KEY) ?? 'null') as {
+      day?: string;
+      count?: number;
+    } | null;
+    return stored?.day === localDay() && typeof stored.count === 'number' ? stored.count : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function addBreakToday() {
+  try {
+    window.localStorage.setItem(BREAKS_STORAGE_KEY, JSON.stringify({ day: localDay(), count: readBreaksToday() + 1 }));
+  } catch {
+    // Private mode or blocked storage: the count just does not persist.
+  }
+  window.dispatchEvent(new Event(BREAKS_EVENT));
+}
+
+function subscribeBreaks(onChange: () => void) {
+  window.addEventListener(BREAKS_EVENT, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(BREAKS_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+const serverBreaks = () => 0;
 
 /** Calls onTick every TICK_MS, from a worker when possible so background tabs keep time. */
 function startTicker(onTick: () => void): () => void {
@@ -102,12 +191,13 @@ function startTicker(onTick: () => void): () => void {
   };
 }
 
-export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeBreakTimerProps) {
+export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale = 'en' }: EyeBreakTimerProps) {
+  const text = STRINGS[locale];
   const [focusMinutes, setFocusMinutes] = useState<FocusMinutes>(20);
   const [phase, setPhase] = useState<Phase>('idle');
   const [paused, setPaused] = useState(false);
   const [remaining, setRemaining] = useState(20 * 60);
-  const [breaksDone, setBreaksDone] = useState(0);
+  const breaksDone = useSyncExternalStore(subscribeBreaks, readBreaksToday, serverBreaks);
   const browserPermission = useSyncExternalStore(subscribeNothing, readPermission, serverPermission);
   const [answeredPermission, setAnsweredPermission] = useState<NotifyState | null>(null);
   const notifyState = answeredPermission ?? browserPermission;
@@ -149,12 +239,12 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
       if (phase === 'focus') {
         startPhase('break');
         void playChime(audioRef.current, [660, 880]);
-        notifyBreak();
+        notifyBreak(text);
       } else {
         startPhase('focus');
         void playChime(audioRef.current, [880, 660]);
         if (left > -MISSED_BREAK_GRACE_SECONDS) {
-          setBreaksDone((count) => count + 1);
+          addBreakToday();
         }
       }
     };
@@ -166,7 +256,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
       stopTicker();
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [running, phase, startPhase]);
+  }, [running, phase, startPhase, text]);
 
   useEffect(() => {
     onPhaseChange?.(phase);
@@ -182,11 +272,11 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
       lastTitleRef.current = null;
       return;
     }
-    const label = phase === 'break' ? 'Look away' : 'Focus';
-    const title = `${paused ? 'Paused' : formatTime(remaining)} · ${label}`;
+    const label = phase === 'break' ? text.titleBreak : text.titleFocus;
+    const title = `${paused ? text.paused : formatTime(remaining)} · ${label}`;
     document.title = title;
     lastTitleRef.current = title;
-  }, [phase, paused, remaining]);
+  }, [phase, paused, remaining, text]);
 
   // On unmount, restore the title only if it is still ours (not the next page's).
   useEffect(
@@ -251,23 +341,19 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
     setRemaining(minutes * 60);
   };
 
-  const primaryLabel = phase === 'idle' ? 'Start' : paused ? 'Resume' : 'Pause';
+  const primaryLabel = phase === 'idle' ? text.start : paused ? text.resume : text.pause;
   const statusLabel =
     phase === 'break'
-      ? 'Look at something 20 feet away'
+      ? text.breakStatus
       : phase === 'focus'
         ? paused
-          ? 'Paused'
-          : 'Until your next break'
-        : `${focusMinutes} min focus, 20 s break`;
+          ? text.paused
+          : text.focusStatus
+        : text.idleStatus(focusMinutes);
   const isBreak = phase === 'break';
-  const breakLead = breaksDone === 1 ? 'First break done.' : `${breaksDone} breaks done.`;
+  const breakLead = text.breaksToday(breaksDone);
   const notifyLabel =
-    notifyState === 'granted'
-      ? 'Notifications on'
-      : notifyState === 'denied'
-        ? 'Notifications blocked in this browser'
-        : 'Notify me at breaks';
+    notifyState === 'granted' ? text.notifyOn : notifyState === 'denied' ? text.notifyBlocked : text.notifyAsk;
 
   return (
     <div
@@ -277,7 +363,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
       <div className="flex flex-col items-center">
         <div
           role="group"
-          aria-label="Time between breaks"
+          aria-label={text.intervalGroup}
           className={`mb-7 inline-flex rounded-full bg-white/[0.08] p-1 transition-opacity duration-300 ${
             phase === 'idle' ? 'opacity-100' : 'opacity-35'
           }`}
@@ -291,7 +377,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
                 aria-pressed={selected}
                 disabled={phase !== 'idle'}
                 onClick={() => handleChooseFocus(minutes)}
-                className={`h-9 w-24 cursor-pointer rounded-full text-sm font-semibold transition-colors duration-200 active:scale-[0.96] disabled:cursor-default disabled:active:scale-100 ${
+                className={`h-9 w-[3.75rem] cursor-pointer sm:w-20 rounded-full text-sm font-semibold transition-colors duration-200 active:scale-[0.96] disabled:cursor-default disabled:active:scale-100 ${
                   selected ? 'bg-white text-slate-950' : 'text-white/75 hover:text-white'
                 }`}
               >
@@ -351,7 +437,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
             disabled={phase === 'idle'}
             className="inline-flex h-12 w-28 cursor-pointer items-center justify-center rounded-full bg-white/[0.08] text-sm font-semibold text-white transition hover:bg-white/[0.14] active:scale-[0.96] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white/[0.08] disabled:active:scale-100"
           >
-            Reset
+            {text.reset}
           </button>
         </div>
 
@@ -361,7 +447,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
           disabled={isBreak}
           className="mt-4 cursor-pointer text-sm font-medium text-white/75 underline-offset-4 transition hover:text-white hover:underline active:scale-[0.97] disabled:cursor-default disabled:opacity-0"
         >
-          Try a 20 second break now
+          {text.tryBreak}
         </button>
 
         {/* Fixed height: the switch appears after mount without moving anything. */}
@@ -392,7 +478,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
                 rel="nofollow noopener noreferrer"
                 className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white active:opacity-60"
               >
-                Get eye break reminders on iPhone and Mac
+                {text.storeLine}
               </a>
             ) : (
               <div key="done" className="ga-rise flex flex-col items-center gap-3">
@@ -403,7 +489,7 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange }: EyeB
                   rel="nofollow noopener noreferrer"
                   className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-white/90 active:scale-[0.96]"
                 >
-                  Get GlanceAway for iPhone and Mac
+                  {text.storeButton}
                 </a>
               </div>
             )}

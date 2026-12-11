@@ -3,7 +3,8 @@ import { appSeoMetadata, supportSeoMetadata } from '@/content/appSeo';
 import { appSupportSlugs } from '@/content/appSupportPages';
 import { blogPosts } from '@/content/blogPosts';
 import { dartsScorerPaths, dartsScorerUpdatedAt } from '@/content/dartsScorerPage';
-import { glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
+import { glanceAwayGuidePagePath, glanceAwayGuides } from '@/content/glanceawayGuides';
+import { glanceAwayTimerGuideDe } from '@/content/glanceawayGuidesDe';
 import { glanceAwayMacPage, glanceAwayMacPath } from '@/content/glanceawayMacPage';
 import { absoluteUrl, canonicalPath } from '@/lib/seo';
 import type { MetadataRoute } from 'next';
@@ -133,8 +134,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   ];
 
-  const guidePages = glanceAwayGuides.map((guide) =>
-    sitemapEntry(glanceAwayGuidePath(guide.slug), {
+  const guidePages = [...glanceAwayGuides, glanceAwayTimerGuideDe].map((guide) =>
+    sitemapEntry(glanceAwayGuidePagePath(guide), {
       lastModified: dateFromIsoDate(guide.updatedAt),
       changeFrequency: 'monthly',
       priority: 0.7,
