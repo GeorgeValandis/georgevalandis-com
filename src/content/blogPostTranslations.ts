@@ -4,6 +4,41 @@ import type { SiteLocale } from '@/lib/siteLocale';
 type LocalizedBlogPost = Pick<BlogPost, 'title' | 'excerpt' | 'content'>;
 
 export const germanBlogPostTranslations: Record<BlogSlug, LocalizedBlogPost> = {
+  'glanceaway-featured-in-a-german-eye-break-app-roundup': {
+    title: 'GlanceAway in einem Vergleich von Augenpausen-Apps',
+    excerpt:
+      'Frag Fitty hat neun Apps für Augenpausen am Bildschirm verglichen, und GlanceAway ist dabei. Eine kurze Notiz, warum mich das gefreut hat.',
+    content: [
+      { type: 'paragraph', text: 'Hallo zusammen,' },
+      { type: 'paragraph', text: 'heute eine kleine, schöne Überraschung.' },
+      {
+        type: 'paragraph',
+        text: 'Frag Fitty hat einen Artikel über neun Apps für Augenpausen am Bildschirm veröffentlicht: [Augenpausen am Bildschirm: 9 Apps und was sie bringen](https://fragfitty.de/artikel/augen-pausen-apps-bildschirm-training). GlanceAway ist dabei, vorgestellt als die App für verschiedene Pausenarten.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Genau das ist mir an der App am wichtigsten. Neben dem Blick in die Ferne alle 20 Minuten planst du Pausen zum Trinken, Aufstehen oder für die Schultern, jede in ihrem eigenen Takt. Auf dem Mac wartet GlanceAway außerdem, bis dein Videoanruf vorbei ist.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Für eine Indie-App bedeutet es mir viel, gefunden und treffend beschrieben zu werden, ohne dass ich darum gebeten habe. Es zeigt mir, dass die Idee ankommt, auch ohne großen Launch.',
+      },
+      { type: 'heading', text: 'Woran ich als Nächstes arbeite:' },
+      {
+        type: 'list',
+        items: [
+          'Mehr praktische Anleitungen für Bildschirmpausen auf Mac und iPhone.',
+          'Ein überarbeiteter [kostenloser 20-20-20-Timer](/apps/glanceaway/20-20-20-rule-timer/) im Browser.',
+          'Feinschliff an [GlanceAway](/apps/glanceaway/) nach eurem Feedback.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Danke an das Team von Frag Fitty, dass GlanceAway dabei ist, und danke euch fürs Mitlesen.',
+      },
+      { type: 'paragraph', text: 'Bis bald, George' },
+    ],
+  },
   'finding-a-better-rhythm-while-the-app-list-keeps-growing': {
     title: 'Einen besseren Rhythmus finden, während die App-Liste wächst',
     excerpt:
