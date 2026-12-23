@@ -1,7 +1,8 @@
 "use client";
 
 import GlanceAwayHorizon from "@/components/GlanceAwayHorizon";
-import { ExternalLink } from "lucide-react";
+import V2Device from "@/components/glanceaway-v2/V2Device";
+import { Play } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -80,7 +81,12 @@ export default function V2Hero({
         }`}
       />
 
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
+      <header
+        inert={running}
+        className={`mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 transition-opacity duration-700 ease-out lg:px-8 ${
+          running ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
         {/* Plain link on purpose: a full page load lets campaign.js tag the store links. */}
         <a
           href={PRODUCT_PATH}
@@ -105,7 +111,6 @@ export default function V2Hero({
           className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-semibold backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
         >
           Download
-          <ExternalLink size={15} />
         </a>
       </header>
 
@@ -126,7 +131,12 @@ export default function V2Hero({
             className="ga-rise mt-4 text-sm font-semibold [animation-delay:200ms]"
             style={{ color: ACCENT }}
           >
-            {fact}
+            {fact.split(" · ").map((part, index) => (
+              <span key={part} className="whitespace-nowrap">
+                {index > 0 ? " · " : ""}
+                {part}
+              </span>
+            ))}
           </p>
           <div className="ga-rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:280ms]">
             <a
@@ -137,7 +147,6 @@ export default function V2Hero({
               className="inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-slate-950 shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition hover:-translate-y-px hover:bg-white/90 active:translate-y-0 active:scale-[0.97]"
             >
               Download on the App Store
-              <ExternalLink size={16} />
             </a>
             <button
               ref={tryButtonRef}
@@ -147,11 +156,13 @@ export default function V2Hero({
             >
               <span
                 aria-hidden="true"
-                className="grid h-9 w-9 place-items-center rounded-full ring-1 ring-white/30 transition group-hover:ring-white/60"
+                className="grid h-9 w-9 place-items-center rounded-full bg-white/12 transition group-hover:bg-white/20"
               >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: ACCENT }}
+                <Play
+                  size={14}
+                  fill={ACCENT}
+                  strokeWidth={0}
+                  className="translate-x-px"
                 />
               </span>
               {breaksTaken > 0 ? "Take another break" : "Try a 20-second break"}
@@ -162,45 +173,40 @@ export default function V2Hero({
             aria-live="polite"
             className="mt-4 h-10 text-sm leading-5 text-white/70 sm:h-5"
           >
-            {breaksTaken > 0
-              ? "That was one break. GlanceAway reminds you every 20 minutes."
-              : ""}
+            {breaksTaken > 0 ? (
+              <span className="ga-rise inline-block">
+                That was one break. Want one every 20 minutes?{" "}
+                <a
+                  href={storeHref}
+                  target="_blank"
+                  suppressHydrationWarning
+                  rel="nofollow noopener noreferrer"
+                  className="cursor-pointer font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white active:opacity-60"
+                >
+                  Get GlanceAway
+                </a>
+              </span>
+            ) : null}
           </p>
         </div>
 
         <div
           inert={running}
-          className={`relative pb-10 transition-[opacity,filter,scale] duration-700 ease-out sm:pb-14 ${
+          className={`relative transition-[opacity,filter,scale] duration-700 ease-out ${
             running
               ? "pointer-events-none scale-[0.97] opacity-0 blur-sm"
               : "opacity-100"
           }`}
         >
           {/* Entrance animation on an inner layer: its fill would override the break fade. */}
-          <div className="ga-rise relative [animation-delay:160ms]">
-            {/* The Mac break floats on the sky: the black screen fades out at the edges. */}
-            <div className="[mask-image:radial-gradient(ellipse_50%_46%_at_50%_50%,#000_50%,transparent_100%)]">
-              <Image
-                src="/apps/glanceaway/mac/overlay.webp"
-                alt="GlanceAway full-screen break on Mac asking you to look at the farthest thing you can see."
-                width={1600}
-                height={1002}
-                priority
-                sizes="(min-width: 1024px) 680px, calc(100vw - 3rem)"
-                className="block h-auto w-full"
-              />
-            </div>
-            <div className="absolute -bottom-11 left-[5%] w-[25%] max-w-[10.5rem] rounded-[1.4rem] bg-[#0b1114] p-1 shadow-[0_36px_80px_rgba(2,12,18,0.45)] sm:-bottom-15 sm:rounded-[2rem] sm:p-[0.35rem]">
-              <Image
-                src="/apps/glanceaway/screens/ios-home.webp"
-                alt="GlanceAway on iPhone with the next 20-minute eye break ready to start."
-                width={720}
-                height={1564}
-                priority
-                sizes="10.5rem"
-                className="block h-auto w-full rounded-[1.15rem] sm:rounded-[1.7rem]"
-              />
-            </div>
+          <div className="ga-rise mx-auto w-[64%] max-w-[17.5rem] [animation-delay:160ms] sm:w-[48%] lg:w-[62%] lg:max-w-[19rem]">
+            <V2Device
+              src="/apps/glanceaway/screens/ios-home.webp"
+              alt="GlanceAway on iPhone with the next 20-minute eye break ready to start."
+              sizes="(min-width: 1024px) 19rem, 64vw"
+              priority
+              className="shadow-[0_40px_90px_rgba(0,0,0,0.45)]"
+            />
           </div>
         </div>
 
