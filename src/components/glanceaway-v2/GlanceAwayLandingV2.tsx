@@ -11,6 +11,7 @@ import V2Hero from "@/components/glanceaway-v2/V2Hero";
 import type { AppLandingPageContent } from "@/content/appLandingPages";
 import {
   getGlanceAwayLandingCopy,
+  glanceAwayLanguageRedirectScript,
   glanceAwayLandingPath,
   isRtlLocale,
   type GlanceAwayLocale,
@@ -99,6 +100,9 @@ export default function GlanceAwayLandingV2({
       lang={lang}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
       className="ga2 min-h-screen bg-[#f6f4ef] text-slate-950">
+      {isEnglish ? (
+        <script dangerouslySetInnerHTML={{ __html: glanceAwayLanguageRedirectScript() }} />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

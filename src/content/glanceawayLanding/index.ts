@@ -86,3 +86,26 @@ export function glanceAwayLandingAlternates(): Record<string, string> {
 export function isRtlLocale(locale: GlanceAwayLocale): boolean {
   return locale === 'ar';
 }
+
+/** localStorage key holding the language a visitor picked in the menu. */
+export const glanceAwayLanguageChoiceKey = 'glanceaway-lang';
+
+/**
+ * Inline script for the English page: on a first visit, send the visitor to the
+ * page in their browser language. A language picked in the menu always wins,
+ * crawlers are left alone, and pages opened directly in a language never move.
+ */
+export function glanceAwayLanguageRedirectScript(): string {
+  const paths = Object.fromEntries(
+    glanceAwayLocales.map((locale) => [locale.code, glanceAwayLandingPath(locale.code)])
+  );
+  return `(function(){try{
+if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;
+if(localStorage.getItem(${JSON.stringify(glanceAwayLanguageChoiceKey)}))return;
+var p=${JSON.stringify(paths)},l=navigator.languages||[navigator.language];
+for(var i=0;i<l.length;i++){var t=String(l[i]||'').toLowerCase(),b=t.split('-')[0],c=null;
+if(b==='zh')c=/hant|tw|hk|mo/.test(t)?'zh-hant':'zh-hans';else if(p[b])c=b;
+if(!c)continue;if(c==='en')return;
+location.replace(p[c]+location.search+location.hash);return;}
+}catch(e){}})();`;
+}

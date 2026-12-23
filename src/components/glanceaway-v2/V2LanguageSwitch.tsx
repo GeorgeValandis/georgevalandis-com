@@ -2,6 +2,7 @@
 
 import {
   glanceAwayLandingPath,
+  glanceAwayLanguageChoiceKey,
   glanceAwayLocales,
   type GlanceAwayLocale,
 } from "@/content/glanceawayLanding";
@@ -76,6 +77,11 @@ export default function V2LanguageSwitch({
                 hrefLang={item.hreflang}
                 lang={item.hreflang}
                 aria-current={isCurrent ? "page" : undefined}
+                onClick={() => {
+                  try {
+                    localStorage.setItem(glanceAwayLanguageChoiceKey, item.code);
+                  } catch {}
+                }}
                 className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-white/10 active:opacity-60 ${
                   isCurrent ? "font-semibold text-white" : "text-white/80"
                 }`}
