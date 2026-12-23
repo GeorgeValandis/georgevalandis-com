@@ -14,6 +14,8 @@ export type GuideSection = {
   steps?: { title: string; text: string }[];
   /** Emit this section's steps as HowTo structured data. */
   howTo?: boolean;
+  /** A real screenshot shown at the end of the section. */
+  image?: { src: string; alt: string; width: number; height: number; caption?: string };
 };
 
 export type GuideComparisonRow = {
@@ -611,7 +613,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     eyebrow: 'iPhone reminder every 20 minutes',
     headline: 'How to set a repeating reminder every 20 minutes on iPhone.',
     intro:
-      'Short answer: iPhone cannot repeat a reminder every 20 minutes out of the box. Reminders repeats every hour at most, and the Clock timer does not repeat at all. The easiest workaround: create three hourly reminders, at :00, :20, and :40. Alarms and Shortcuts automations work too, but you need one per time.',
+      'Short answer: iPhone cannot repeat a reminder every 20 minutes out of the box. Reminders repeats every hour at most (and only on some lists), and the Clock timer does not repeat at all. The easiest workaround: create three hourly reminders, at :00, :20, and :40. Alarms and Shortcuts automations work too, but you need one per time.',
     primaryKeyword: 'repeating reminder every 20 minutes iphone',
     secondaryKeywords: [
       'iphone reminder every 20 minutes',
@@ -635,12 +637,12 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         howTo: true,
         steps: [
           { title: 'Create the first reminder', text: 'Open Reminders, add “Look away for 20 seconds,” tap the info button, turn on Date and Time, and set it to the full hour, for example 9:00.' },
-          { title: 'Repeat it hourly', text: 'Tap Repeat and choose Hourly. The option only appears once the reminder has a time.' },
+          { title: 'Repeat it hourly', text: 'Tap Repeat and choose Hourly. The option only appears once the reminder has a time, and only on some lists (see below).' },
           { title: 'Add two more', text: 'Create the same reminder for 9:20 and 9:40, both repeating hourly.' },
           { title: 'Tick each one off', text: 'Mark a reminder as completed after your break. Only then does it schedule the next hour.' },
         ],
         paragraphs: [
-          'Three reminders, 20 minutes apart and each repeating hourly, add up to one every 20 minutes. The catch: a reminder you do not tick off does not come back. That keeps your evening quiet, but the next morning you need to set the times again. On some work or Exchange accounts the Hourly option is missing; use a list stored in iCloud instead.',
+          'Three reminders, 20 minutes apart and each repeating hourly, add up to one every 20 minutes. The catch: a reminder you do not tick off does not come back. That keeps your evening quiet, but the next morning you need to set the times again. Hourly is not offered everywhere: users report it is missing on work (Exchange) lists, and in my test on iOS 27 a list stored only on the iPhone offered Daily and longer, nothing shorter. Try a list stored in iCloud; if Hourly still does not appear, use workaround 3.',
         ],
       },
       {
@@ -655,6 +657,13 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
           'In Shortcuts, open Automation, tap the plus button, and choose Time of Day. Pick a time, set it to repeat daily, choose Run Immediately, and add a Show Notification action. Repeat for every break time.',
           'Like alarms, each automation covers one time. Apple notes that some automations need you to unlock your iPhone first. This route fits a few fixed breaks better than one every 20 minutes.',
         ],
+        image: {
+          src: '/apps/glanceaway/guides/iphone-shortcuts-time-of-day.webp',
+          alt: 'Shortcuts on iPhone: a Time of Day automation set to 09:20, repeating daily, with Run Immediately selected.',
+          width: 804,
+          height: 1434,
+          caption: 'One automation per break time: 09:20, daily, Run Immediately.',
+        },
       },
       {
         heading: 'Simpler: a timer or an app',
@@ -686,7 +695,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       {
         question: 'How do I set an hourly reminder on iPhone?',
         answer:
-          'Create a reminder, turn on Date and Time, then tap Repeat and choose Hourly. If Hourly is missing, move the reminder to a list stored in iCloud.',
+          'Create a reminder, turn on Date and Time, then tap Repeat and choose Hourly. If Hourly is missing, move the reminder to a list stored in iCloud. Lists on work accounts or stored only on the iPhone may not offer it; a Shortcuts automation per time works on any iPhone.',
       },
       {
         question: 'What should I do every 20 minutes for my eyes?',

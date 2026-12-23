@@ -250,6 +250,22 @@ function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][n
           ))}
         </ol>
       ) : null}
+      {section.image ? (
+        <figure className="mt-8 max-w-[18rem] first:mt-0">
+          <Image
+            src={section.image.src}
+            alt={section.image.alt}
+            width={section.image.width}
+            height={section.image.height}
+            loading="lazy"
+            sizes="18rem"
+            className="block h-auto w-full rounded-[1.5rem] bg-[#f2f2f7] shadow-[0_24px_60px_rgba(2,12,18,0.14)]"
+          />
+          {section.image.caption ? (
+            <figcaption className="mt-3 text-sm leading-6 text-slate-500">{section.image.caption}</figcaption>
+          ) : null}
+        </figure>
+      ) : null}
     </EditorialRow>
   );
 }
