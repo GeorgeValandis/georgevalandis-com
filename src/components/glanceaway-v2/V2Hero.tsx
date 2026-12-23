@@ -2,20 +2,25 @@
 
 import GlanceAwayHorizon from "@/components/GlanceAwayHorizon";
 import V2Device from "@/components/glanceaway-v2/V2Device";
+import V2LanguageSwitch from "@/components/glanceaway-v2/V2LanguageSwitch";
+import type {
+  GlanceAwayLandingCopy,
+  GlanceAwayLocale,
+} from "@/content/glanceawayLanding";
 import { Play } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const BREAK_SECONDS = 20;
 const ACCENT = "#00cfc0";
-const PRODUCT_PATH = "/apps/glanceaway/";
 
 type V2HeroProps = {
   appTitle: string;
   appLogo: string;
-  headline: string;
-  intro: string;
-  fact: string;
+  copy: GlanceAwayLandingCopy["hero"];
+  locale: GlanceAwayLocale;
+  languageLabel: string;
+  productPath: string;
   storeHref: string;
 };
 
@@ -26,9 +31,10 @@ type V2HeroProps = {
 export default function V2Hero({
   appTitle,
   appLogo,
-  headline,
-  intro,
-  fact,
+  copy,
+  locale,
+  languageLabel,
+  productPath,
   storeHref,
 }: V2HeroProps) {
   const [running, setRunning] = useState(false);
@@ -76,7 +82,7 @@ export default function V2Hero({
       <GlanceAwayHorizon bright={running} className="-z-10" />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#06131c]/85 via-[#06131c]/40 to-transparent transition-opacity duration-[1600ms] ${
+        className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#06131c]/85 rtl:bg-gradient-to-l via-[#06131c]/40 to-transparent transition-opacity duration-[1600ms] ${
           running ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -89,7 +95,7 @@ export default function V2Hero({
       >
         {/* Plain link on purpose: a full page load lets campaign.js tag the store links. */}
         <a
-          href={PRODUCT_PATH}
+          href={productPath}
           className="inline-flex cursor-pointer items-center gap-3 transition active:opacity-60"
         >
           <Image
@@ -103,15 +109,18 @@ export default function V2Hero({
             {appTitle}
           </span>
         </a>
-        <a
-          href={storeHref}
-          target="_blank"
-          suppressHydrationWarning
-          rel="nofollow noopener noreferrer"
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-semibold backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
-        >
-          Download
-        </a>
+        <div className="flex items-center gap-2">
+          <V2LanguageSwitch locale={locale} label={languageLabel} />
+          <a
+            href={storeHref}
+            target="_blank"
+            suppressHydrationWarning
+            rel="nofollow noopener noreferrer"
+            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-semibold backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
+          >
+            {copy.download}
+          </a>
+        </div>
       </header>
 
       <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-16 pt-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:px-8 lg:pb-24">
@@ -122,16 +131,16 @@ export default function V2Hero({
           }`}
         >
           <h1 className="ga-rise max-w-[13ch] text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem]">
-            {headline}
+            {copy.headline}
           </h1>
           <p className="ga-rise mt-7 max-w-[34rem] text-lg leading-8 text-white/80 [animation-delay:120ms]">
-            {intro}
+            {copy.intro}
           </p>
           <p
             className="ga-rise mt-4 text-sm font-semibold [animation-delay:200ms]"
             style={{ color: ACCENT }}
           >
-            {fact.split(" · ").map((part, index) => (
+            {copy.fact.split(" · ").map((part, index) => (
               <span key={part} className="whitespace-nowrap">
                 {index > 0 ? " · " : ""}
                 {part}
@@ -146,7 +155,7 @@ export default function V2Hero({
               rel="nofollow noopener noreferrer"
               className="inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-slate-950 shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition hover:-translate-y-px hover:bg-white/90 active:translate-y-0 active:scale-[0.97]"
             >
-              Download on the App Store
+              {copy.storeCta}
             </a>
             <button
               ref={tryButtonRef}
@@ -165,7 +174,7 @@ export default function V2Hero({
                   className="translate-x-px"
                 />
               </span>
-              {breaksTaken > 0 ? "Take another break" : "Try a 20-second break"}
+              {breaksTaken > 0 ? copy.tryAnother : copy.tryBreak}
             </button>
           </div>
           {/* Reserved space (two lines on phones), so the layout does not move when it appears. */}
@@ -175,7 +184,7 @@ export default function V2Hero({
           >
             {breaksTaken > 0 ? (
               <span className="ga-rise inline-block">
-                That was one break. Want one every 20 minutes?{" "}
+                {copy.afterBreak}{" "}
                 <a
                   href={storeHref}
                   target="_blank"
@@ -183,7 +192,7 @@ export default function V2Hero({
                   rel="nofollow noopener noreferrer"
                   className="cursor-pointer font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white active:opacity-60"
                 >
-                  Get GlanceAway
+                  {copy.getApp}
                 </a>
               </span>
             ) : null}
@@ -202,7 +211,7 @@ export default function V2Hero({
           <div className="ga-rise mx-auto w-[64%] max-w-[17.5rem] [animation-delay:160ms] sm:w-[48%] lg:w-[62%] lg:max-w-[19rem]">
             <V2Device
               src="/apps/glanceaway/screens/ios-home.webp"
-              alt="GlanceAway on iPhone with the next 20-minute eye break ready to start."
+              alt={copy.phoneAlt}
               sizes="(min-width: 1024px) 19rem, 64vw"
               priority
               className="shadow-[0_40px_90px_rgba(0,0,0,0.45)]"
@@ -225,10 +234,10 @@ export default function V2Hero({
               {secondsLeft}
             </p>
             <p className="mt-6 text-balance text-xl font-semibold tracking-tight sm:text-2xl">
-              Look at the farthest thing you can see.
+              {copy.breakTitle}
             </p>
             <p className="mt-2 text-balance text-base text-white/75">
-              Out of a window, down a hallway. Blink a few times.
+              {copy.breakHint}
             </p>
             <button
               ref={endButtonRef}
@@ -236,12 +245,12 @@ export default function V2Hero({
               onClick={() => setRunning(false)}
               className="mt-10 inline-flex h-11 cursor-pointer items-center rounded-full bg-white/10 px-5 text-sm font-semibold backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
             >
-              End break
+              {copy.endBreak}
             </button>
           </div>
         </div>
         <p aria-live="polite" className="sr-only">
-          {running ? "20-second break started." : ""}
+          {running ? copy.breakStarted : ""}
         </p>
       </div>
     </section>

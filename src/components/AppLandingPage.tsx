@@ -325,10 +325,15 @@ function PhoneShot({
   );
 }
 
-export function appJsonLd(app: AppEntry, content: AppLandingPageContent) {
-  const inLanguage = content.lang ?? 'en';
+export function appJsonLd(
+  app: AppEntry,
+  content: AppLandingPageContent,
+  /** For translated copies of a product page that live under a language prefix. */
+  page?: { path: string; inLanguage: string }
+) {
+  const inLanguage = page?.inLanguage ?? content.lang ?? 'en';
   const seo = getAppSeoMetadata(app.slug);
-  const pageUrl = absoluteUrl(`/apps/${app.slug}/`);
+  const pageUrl = absoluteUrl(page?.path ?? `/apps/${app.slug}/`);
   const supportUrl = absoluteUrl(`/apps/${app.slug}/support/`);
   const supportPage = getAppSupportPage(app.slug);
   const keywords = seo

@@ -8,6 +8,7 @@ import GlanceAwayLandingV2 from '@/components/glanceaway-v2/GlanceAwayLandingV2'
 import { getAppLandingPage } from '@/content/appLandingPages';
 import { getAppSeoMetadata } from '@/content/appSeo';
 import { appSlugs, getAppBySlug } from '@/content/apps';
+import { glanceAwayLandingAlternates } from '@/content/glanceawayLanding';
 import { canonicalPath } from '@/lib/seo';
 
 type AppPageProps = {
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: AppPageProps): Promise<Metada
       : [...app.tags],
     alternates: {
       canonical: canonicalPath(`/apps/${app.slug}`),
+      ...(app.slug === 'glanceaway' ? { languages: glanceAwayLandingAlternates() } : {}),
     },
     openGraph: landingPage
       ? {

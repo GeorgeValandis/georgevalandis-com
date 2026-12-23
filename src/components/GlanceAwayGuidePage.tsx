@@ -412,7 +412,20 @@ export function GlanceAwayClosingCta({
 }
 
 /** Legal footer shared by the GlanceAway landing page and guides. */
-export function GlanceAwayFooter({ app }: { app: AppEntry }) {
+const defaultFooterLabels = {
+  websitePrivacy: 'Website Privacy & Cookies',
+  appPrivacy: 'App Privacy',
+  terms: 'Terms',
+  imprint: 'Imprint',
+};
+
+export function GlanceAwayFooter({
+  app,
+  labels = defaultFooterLabels,
+}: {
+  app: AppEntry;
+  labels?: typeof defaultFooterLabels;
+}) {
   return (
     <footer className="mx-auto max-w-7xl px-6 lg:px-8">
       <div className="flex flex-col gap-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
@@ -421,16 +434,16 @@ export function GlanceAwayFooter({ app }: { app: AppEntry }) {
         </p>
         <nav aria-label={`${app.title} legal links`} className="flex flex-wrap gap-x-5 gap-y-2">
           <a href={absoluteUrl(app.legal.privacyPath)} className={linkClass}>
-            Website Privacy &amp; Cookies
+            {labels.websitePrivacy}
           </a>
           <a href={absoluteUrl(`/apps/${app.slug}/privacy/`)} className={linkClass}>
-            App Privacy
+            {labels.appPrivacy}
           </a>
           <a href={absoluteUrl(app.legal.termsPath)} className={linkClass}>
-            Terms
+            {labels.terms}
           </a>
           <a href={absoluteUrl('/imprint/')} className={linkClass}>
-            Imprint
+            {labels.imprint}
           </a>
         </nav>
       </div>

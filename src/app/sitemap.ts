@@ -3,6 +3,7 @@ import { appSeoMetadata, supportSeoMetadata } from '@/content/appSeo';
 import { appSupportSlugs } from '@/content/appSupportPages';
 import { blogPosts } from '@/content/blogPosts';
 import { glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
+import { glanceAwayLandingPath, glanceAwayLocales } from '@/content/glanceawayLanding';
 import { glanceAwayMacPage, glanceAwayMacPath } from '@/content/glanceawayMacPage';
 import { absoluteUrl, canonicalPath } from '@/lib/seo';
 import type { MetadataRoute } from 'next';
@@ -116,6 +117,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
 
+  const glanceAwayTranslations = glanceAwayLocales
+    .filter((locale) => locale.code !== 'en')
+    .map((locale) =>
+      sitemapEntry(glanceAwayLandingPath(locale.code), {
+        lastModified: dateFromIsoDate(appSeoMetadata.glanceaway?.updatedAt),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      })
+    );
+
   const supportPages = appSupportSlugs.map((slug) =>
     sitemapEntry(`/apps/${slug}/support/`, {
       lastModified: dateFromIsoDate(supportSeoMetadata[slug]?.updatedAt),
@@ -140,5 +151,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticPages, ...blogPages, ...appPages, ...macPages, ...guidePages, ...supportPages];
+  return [...staticPages, ...blogPages, ...appPages, ...glanceAwayTranslations, ...macPages, ...guidePages, ...supportPages];
 }

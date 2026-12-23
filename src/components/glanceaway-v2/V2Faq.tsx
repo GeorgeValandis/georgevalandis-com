@@ -29,7 +29,7 @@ export default function V2Faq({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left text-xl font-semibold tracking-tight transition active:opacity-60"
+                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-start text-xl font-semibold tracking-tight transition active:opacity-60"
               >
                 <span>{keepTogether(item.question)}</span>
                 <ChevronDown

@@ -63,7 +63,7 @@ function sanitizeScope(scope: string): string {
 }
 
 function getNoticeScope(pathname: string | null): string {
-  const appPathMatch = pathname?.match(/^\/apps\/([^/]+)(?:\/|$)/);
+  const appPathMatch = pathname?.match(/^(?:\/[a-z]{2}(?:-[a-z]+)?)?\/apps\/([^/]+)(?:\/|$)/);
 
   if (appPathMatch) {
     return `app:${appPathMatch[1]}`;
@@ -151,7 +151,7 @@ function getPrivacyPath(
   pathname: string | null,
   locale: ReturnType<typeof detectLocaleFromPathname>
 ): string {
-  const appPathMatch = pathname?.match(/^\/apps\/([^/]+)(?:\/|$)/);
+  const appPathMatch = pathname?.match(/^(?:\/[a-z]{2}(?:-[a-z]+)?)?\/apps\/([^/]+)(?:\/|$)/);
 
   if (appPathMatch) {
     if (appPathMatch[1] === 'one-sentence') {
