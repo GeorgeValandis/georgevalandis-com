@@ -203,7 +203,7 @@ export function EditorialRow({ heading, children, id }: { heading: string; child
       <h2 className="text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-slate-950 sm:text-4xl lg:sticky lg:top-12 lg:self-start">
         {keepTogether(heading)}
       </h2>
-      <div>{children}</div>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
@@ -216,6 +216,11 @@ function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][n
           {renderInline(paragraph)}
         </p>
       ))}
+      {section.code ? (
+        <pre className="mt-6 whitespace-pre-wrap break-words rounded-2xl bg-slate-950 px-5 py-4 text-sm leading-6 text-slate-100 first:mt-0">
+          <code>{section.code}</code>
+        </pre>
+      ) : null}
       {section.bullets ? (
         <ul className="mt-6 grid gap-4 first:mt-0">
           {section.bullets.map((bullet) => (

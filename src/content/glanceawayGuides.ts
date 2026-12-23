@@ -8,6 +8,8 @@
 export type GuideSection = {
   heading: string;
   paragraphs?: string[];
+  /** A command shown as a copyable code block, between paragraphs and bullets. */
+  code?: string;
   bullets?: string[];
   steps?: { title: string; text: string }[];
   /** Emit this section's steps as HowTo structured data. */
@@ -78,6 +80,26 @@ const studyJohnson: GuideSource = {
 const aaoBlueLight: GuideSource = {
   label: 'American Academy of Ophthalmology: Should you be worried about blue light?',
   url: 'https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light',
+};
+
+const appleMacAutomations: GuideSource = {
+  label: 'Apple Support: Create an automation in Shortcuts on Mac',
+  url: 'https://support.apple.com/en-us/125148',
+};
+
+const appleShortcutsTriggers: GuideSource = {
+  label: 'Apple Shortcuts User Guide: Event triggers on iPhone or iPad',
+  url: 'https://support.apple.com/guide/shortcuts/apd932ff833f/ios',
+};
+
+const appleScriptNotifications: GuideSource = {
+  label: 'Apple Mac Automation Scripting Guide: Displaying notifications and alerts',
+  url: 'https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/DisplayNotifications.html',
+};
+
+const howToGeekHourly: GuideSource = {
+  label: 'How-To Geek: How to set hourly recurring reminders on iPhone and iPad',
+  url: 'https://www.howtogeek.com/663389/how-to-set-hourly-recurring-reminders-on-iphone-and-ipad/',
 };
 
 export const glanceAwayGuides: GlanceAwayGuide[] = [
@@ -469,6 +491,210 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       },
     ],
     sources: [aaoComputerUsage, aoaComputerVision, aaoBlueLight],
+  },
+  {
+    slug: 'mac-break-reminder-without-app',
+    navLabel: 'Mac break reminder, no app',
+    title: 'How to Set a Break Reminder on Mac Without Installing an App',
+    description:
+      'Four ways to get a break reminder on your Mac without installing anything: a browser timer, Reminders, a one-line Terminal command, and Shortcuts automations. What each one can and cannot do.',
+    eyebrow: 'Break reminder on Mac',
+    headline: 'How to set a break reminder on Mac without installing an app.',
+    intro:
+      'Short answer: macOS has no built-in alarm that repeats every 20 minutes. Without installing anything, the quickest option is a browser timer. Built into the Mac, Reminders can repeat every hour, a one-line Terminal command can pop up a reminder every 20 minutes, and Shortcuts can run at set times of day.',
+    primaryKeyword: 'break reminder mac',
+    secondaryKeywords: [
+      'how to set a break reminder on mac',
+      'mac reminder every 20 minutes',
+      'repeating reminder mac',
+      'mac break timer without app',
+      'hourly reminder mac',
+    ],
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    campaign: 'seo_mac_reminder',
+    sections: [
+      {
+        heading: 'The four options at a glance',
+        bullets: [
+          'Browser timer: every 20 minutes, set up in seconds. Only runs while the tab stays open.',
+          'Reminders app: repeats every hour at most, and only after you tick off the last one.',
+          'Terminal command: any interval, including 20 minutes. Stops when you close the Terminal window.',
+          'Shortcuts automations: run at fixed times of day. Every 20 minutes means one automation per time.',
+        ],
+      },
+      {
+        heading: 'Option 1: a free timer in your browser',
+        paragraphs: [
+          'Open the [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/), press start, and keep the tab open. It chimes every 20 minutes and counts the 20 second break for you. Pin the tab so you do not close it by accident.',
+          'The catch: close the tab or quit the browser, and the reminders stop. It also does not remember your streak or pause during video calls.',
+        ],
+      },
+      {
+        heading: 'Option 2: an hourly reminder in the Reminders app',
+        howTo: true,
+        steps: [
+          { title: 'Create a reminder', text: 'Open Reminders and add a new reminder, for example “Look away for 20 seconds.”' },
+          { title: 'Give it a time', text: 'Add a date and a time. The repeat options for hours only appear once the reminder has a time.' },
+          { title: 'Repeat every hour', text: 'Under Repeat, choose Custom and set it to every 1 hour.' },
+          { title: 'Tick it off after each break', text: 'A repeating reminder only schedules the next one after you mark the current one as completed.' },
+        ],
+        paragraphs: [
+          'Hourly is the shortest interval Reminders offers, so this fits a regular stand-up or water break better than the 20-20-20 rule. If you forget to tick one off, the next one will not come.',
+        ],
+      },
+      {
+        heading: 'Option 3: one line in Terminal',
+        paragraphs: [
+          'Open Terminal (in Applications, Utilities) and paste this line. Every 20 minutes (1,200 seconds), it shows a small window that stays until you click OK, so it is hard to miss:',
+        ],
+        code: 'while true; do sleep 1200; osascript -e \'display alert "Eye break" message "Look at something 20 feet away for 20 seconds."\'; done',
+        bullets: [
+          'The next 20 minutes start after you click OK.',
+          'Change 1200 to 1800 for every 30 minutes, or to 3600 for every hour.',
+          'To stop it, press Control-C in Terminal or close the window. After a restart, paste it again.',
+        ],
+      },
+      {
+        heading: 'Option 4: Shortcuts automations',
+        paragraphs: [
+          'Since macOS Tahoe, the Shortcuts app on Mac has automations. In Shortcuts, open Automations, create a new one, and choose Time of Day. Pick a time, repeat it daily, choose Run Immediately, and add a Show Notification action with your break message.',
+          'Each automation runs at one time of day. That works well for a few fixed breaks, like lunch and mid-afternoon. For every 20 minutes over an eight-hour day you would need 24 of them, which is when a dedicated app starts to make sense.',
+        ],
+      },
+      {
+        heading: 'When an app is worth it',
+        paragraphs: [
+          'The built-in options all remind you. None of them makes the break hard to skip, waits until your video call ends, or shows whether you actually took your breaks. That is what break apps add. GlanceAway is mine: it shows a calm full-screen break on your Mac every 20 minutes and keeps the same rhythm on your iPhone. If you want to compare first, see [20-20-20 rule apps for iPhone and Mac](/apps/glanceaway/20-20-20-rule-app/).',
+        ],
+      },
+    ],
+    midCta: {
+      afterSection: 2,
+      title: 'Rather have it run by itself?',
+      text: 'GlanceAway sits in your Mac menu bar and shows a full-screen break every 20 minutes, without a tab to keep open.',
+    },
+    cta: {
+      title: 'A break reminder that keeps running.',
+      text: 'GlanceAway reminds you to look away every 20 minutes on Mac and iPhone, waits during video calls, and tracks your streak. Free to try with 3 breaks a day.',
+    },
+    faq: [
+      {
+        question: 'Can I set a reminder every 20 minutes on a Mac?',
+        answer:
+          'Not with Reminders or Calendar; their shortest repeat is one hour. A browser timer such as the [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/), a one-line Terminal command, or a break app can remind you every 20 minutes.',
+      },
+      {
+        question: 'Why did my hourly Mac reminder stop repeating?',
+        answer:
+          'A repeating reminder only creates the next one after you mark the current one as completed. Tick off the overdue reminder and it continues.',
+      },
+      {
+        question: 'Does the Terminal reminder keep running after a restart?',
+        answer:
+          'No. It runs as long as that Terminal window is open. After a restart or logging out, paste the line again.',
+      },
+      {
+        question: 'Is there a built-in break reminder in macOS?',
+        answer:
+          'No. Screen Time tracks how long you use your Mac, but it does not remind you to take regular breaks. For eye breaks, use one of the options above or see [how to get rid of eye strain from screens](/apps/glanceaway/eye-strain-from-screens/).',
+      },
+    ],
+    sources: [appleMacAutomations, appleScriptNotifications, howToGeekHourly, aaoComputerUsage],
+  },
+  {
+    slug: 'iphone-reminder-every-20-minutes',
+    navLabel: 'iPhone reminder every 20 min',
+    title: 'How to Set a Repeating Reminder Every 20 Minutes on iPhone',
+    description:
+      'iPhone has no built-in reminder that repeats every 20 minutes. Three workarounds with Reminders, Clock alarms, and Shortcuts, what each one cannot do, and when an app is simpler.',
+    eyebrow: 'iPhone reminder every 20 minutes',
+    headline: 'How to set a repeating reminder every 20 minutes on iPhone.',
+    intro:
+      'Short answer: iPhone cannot repeat a reminder every 20 minutes out of the box. Reminders repeats every hour at most, and the Clock timer does not repeat at all. The easiest workaround: create three hourly reminders, at :00, :20, and :40. Alarms and Shortcuts automations work too, but you need one per time.',
+    primaryKeyword: 'repeating reminder every 20 minutes iphone',
+    secondaryKeywords: [
+      'iphone reminder every 20 minutes',
+      'how to set a recurring timer on iphone',
+      'repeat timer iphone',
+      'iphone hourly reminder',
+      '20 20 20 rule reminder iphone',
+    ],
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    campaign: 'seo_iphone_20min',
+    sections: [
+      {
+        heading: 'Why there is no 20 minute option',
+        paragraphs: [
+          'Reminders can repeat hourly, daily, weekly, and longer, but not by the minute. The Clock timer counts down once and stops. Alarms ring at a fixed time of day. So every built-in route to “every 20 minutes” combines several reminders or alarms.',
+        ],
+      },
+      {
+        heading: 'Workaround 1: three hourly reminders',
+        howTo: true,
+        steps: [
+          { title: 'Create the first reminder', text: 'Open Reminders, add “Look away for 20 seconds,” tap the info button, turn on Date and Time, and set it to the full hour, for example 9:00.' },
+          { title: 'Repeat it hourly', text: 'Tap Repeat and choose Hourly. The option only appears once the reminder has a time.' },
+          { title: 'Add two more', text: 'Create the same reminder for 9:20 and 9:40, both repeating hourly.' },
+          { title: 'Tick each one off', text: 'Mark a reminder as completed after your break. Only then does it schedule the next hour.' },
+        ],
+        paragraphs: [
+          'Three reminders, 20 minutes apart and each repeating hourly, add up to one every 20 minutes. The catch: a reminder you do not tick off does not come back. That keeps your evening quiet, but the next morning you need to set the times again. On some work or Exchange accounts the Hourly option is missing; use a list stored in iCloud instead.',
+        ],
+      },
+      {
+        heading: 'Workaround 2: alarms in the Clock app',
+        paragraphs: [
+          'Create an alarm for each break time, for example 9:20, 9:40, 10:00, and so on, and give each a label. Alarms ring even in silent mode, which makes them hard to miss, but also loud in a meeting. For an eight-hour day you need 24 alarms, and you switch them on and off together by hand.',
+        ],
+      },
+      {
+        heading: 'Workaround 3: Shortcuts automations',
+        paragraphs: [
+          'In Shortcuts, open Automation, tap the plus button, and choose Time of Day. Pick a time, set it to repeat daily, choose Run Immediately, and add a Show Notification action. Repeat for every break time.',
+          'Like alarms, each automation covers one time. Apple notes that some automations need you to unlock your iPhone first. This route fits a few fixed breaks better than one every 20 minutes.',
+        ],
+      },
+      {
+        heading: 'Simpler: a timer or an app',
+        paragraphs: [
+          'For a single session, open the [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) in Safari and keep it on screen. For every day, an app is less work than 24 alarms. GlanceAway is mine: it reminds you every 20 minutes on iPhone and Mac with the same rhythm. Other options are compared in [20-20-20 rule apps for iPhone and Mac](/apps/glanceaway/20-20-20-rule-app/).',
+        ],
+      },
+    ],
+    midCta: {
+      afterSection: 1,
+      title: 'Skip the setup.',
+      text: 'GlanceAway reminds you every 20 minutes on iPhone and Mac, no reminders to tick off.',
+    },
+    cta: {
+      title: 'One reminder every 20 minutes, set once.',
+      text: 'GlanceAway keeps the 20-20-20 rhythm on your iPhone and Mac, shows a full-screen break on Mac, and tracks your streak. Free to try with 3 breaks a day.',
+    },
+    faq: [
+      {
+        question: 'Can the iPhone timer repeat automatically?',
+        answer:
+          'No. The Clock timer stops after one countdown, and you start it again by hand. For a repeating rhythm, use hourly reminders, several alarms, or an app.',
+      },
+      {
+        question: 'Why does my repeating reminder on iPhone not repeat?',
+        answer:
+          'A repeating reminder only schedules the next one after you mark the current one as completed. Overdue reminders stay where they are until you tick them off.',
+      },
+      {
+        question: 'How do I set an hourly reminder on iPhone?',
+        answer:
+          'Create a reminder, turn on Date and Time, then tap Repeat and choose Hourly. If Hourly is missing, move the reminder to a list stored in iCloud.',
+      },
+      {
+        question: 'What should I do every 20 minutes for my eyes?',
+        answer:
+          'Look at something about 20 feet (6 meters) away for at least 20 seconds and blink slowly. More habits are in [how to get rid of eye strain from screens](/apps/glanceaway/eye-strain-from-screens/).',
+      },
+    ],
+    sources: [appleShortcutsTriggers, howToGeekHourly, aaoComputerUsage],
   },
 ];
 
