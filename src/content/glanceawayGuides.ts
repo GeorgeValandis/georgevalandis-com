@@ -661,8 +661,8 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
           src: '/apps/glanceaway/guides/iphone-shortcuts-time-of-day.webp',
           alt: 'Shortcuts on iPhone: a Time of Day automation set to 09:20, repeating daily, with Run Immediately selected.',
           width: 804,
-          height: 1434,
-          caption: 'One automation per break time: 09:20, daily, Run Immediately.',
+          height: 1748,
+          caption: 'The Shortcuts app on iPhone: one automation per break time, here 09:20, daily.',
         },
       },
       {
