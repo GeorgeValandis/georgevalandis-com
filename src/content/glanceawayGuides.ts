@@ -359,15 +359,17 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
   {
     slug: 'eye-strain-from-screens',
     navLabel: 'Eye strain from screens',
-    title: 'How to Reduce Eye Strain From Screens: 8 Habits That Help',
+    title: 'How to Get Rid of Eye Strain From Screens: 8 Fixes',
     description:
-      'Tired, dry, or aching eyes after a day at the computer or on your phone? Eight practical habits to reduce eye strain from screens, based on advice from eye care organizations.',
+      'Get rid of eye strain fast: look 20 feet away for 20 seconds, blink slowly, and move your screen back. 8 fixes from eye care organizations, and when to see a doctor.',
     eyebrow: 'eye strain from screens',
-    headline: 'How to reduce eye strain from screens.',
+    headline: 'How to get rid of eye strain from screens.',
     intro:
-      'Eye strain from screens, also called digital eye strain or computer vision syndrome, usually eases with a few habits: take a break every 20 minutes, blink more, and keep your screen at arm’s length and slightly below eye level. Here are eight habits eye care organizations recommend, and when to see an eye doctor.',
-    primaryKeyword: 'how to reduce eye strain from screens',
+      'To get rid of eye strain from screens, rest your eyes first: look at something far away and blink slowly for a minute. Eye strain from screens, also called digital eye strain or computer vision syndrome, usually eases with a few habits: take a break every 20 minutes, blink more, and keep your screen at arm’s length and slightly below eye level. Here are eight habits eye care organizations recommend, and when to see an eye doctor.',
+    primaryKeyword: 'how to get rid of eye strain',
     secondaryKeywords: [
+      'how to reduce eye strain from screens',
+      'how to fix eye strain',
       'eye strain from computer',
       'eye strain from phone',
       'dry eyes from screen time',
@@ -375,7 +377,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       'digital eye strain',
     ],
     publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-23',
     campaign: 'seo_strain',
     sections: [
       {
@@ -386,7 +388,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         ],
       },
       {
-        heading: '8 habits that reduce eye strain',
+        heading: '8 fixes that get rid of eye strain',
         steps: [
           {
             title: 'Follow the 20-20-20 rule',

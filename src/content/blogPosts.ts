@@ -4,6 +4,7 @@ export type BlogContentBlock =
   | { type: 'list'; items: string[] };
 
 export const blogSlugs = [
+  'glanceaway-featured-in-a-german-eye-break-app-roundup',
   'finding-a-better-rhythm-while-the-app-list-keeps-growing',
   'juggling-7-apps-taking-a-breath-and-creating-more-long-form-content',
   'focus-on-marketing',
@@ -26,6 +27,44 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'glanceaway-featured-in-a-german-eye-break-app-roundup',
+    title: 'GlanceAway Was Featured in a German Eye Break App Roundup',
+    date: 'December 23, 2026',
+    publishedAt: '2026-12-23',
+    excerpt:
+      'Frag Fitty compared nine apps for eye breaks at the screen, and GlanceAway is one of them. A short note on why that small mention made my day.',
+    content: [
+      { type: 'paragraph', text: 'Hey friends,' },
+      { type: 'paragraph', text: 'A small but nice surprise from me today.' },
+      {
+        type: 'paragraph',
+        text: 'Frag Fitty published a German article comparing nine apps for eye breaks at the screen: [Augenpausen am Bildschirm: 9 Apps und was sie bringen](https://fragfitty.de/artikel/augen-pausen-apps-bildschirm-training). GlanceAway is one of them, introduced as the app for mixing different kinds of breaks.',
+      },
+      {
+        type: 'paragraph',
+        text: 'They picked up exactly the part I care about most. Besides looking into the distance every 20 minutes, you can plan breaks to drink some water, stand up, or relax your shoulders, each on its own rhythm. On the Mac, GlanceAway also waits until your video call is over.',
+      },
+      {
+        type: 'paragraph',
+        text: 'For an indie app, being found and described accurately by someone I never pitched means a lot. It tells me the idea comes across, even without a big launch.',
+      },
+      { type: 'heading', text: 'What I am working on next:' },
+      {
+        type: 'list',
+        items: [
+          'More practical guides for screen breaks on Mac and iPhone.',
+          'An updated [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) in your browser.',
+          'Small polish in [GlanceAway](/apps/glanceaway/) based on your feedback.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Thanks to the Frag Fitty team for including GlanceAway, and thanks to all of you for following along.',
+      },
+      { type: 'paragraph', text: 'Until next time, George' },
+    ],
+  },
   {
     slug: 'finding-a-better-rhythm-while-the-app-list-keeps-growing',
     title: 'Finding a Better Rhythm While the App List Keeps Growing',
