@@ -218,6 +218,8 @@ const OPTION_ICONS = {
 } as const;
 
 /** Option cards: icon, name, what it takes and a three-step effort meter. */
+const EFFORT_LABELS = { 1: 'Easy', 2: 'Some effort', 3: 'A lot of effort' } as const;
+
 function OptionCards({ options }: { options: GuideOption[] }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
@@ -235,7 +237,11 @@ function OptionCards({ options }: { options: GuideOption[] }) {
               >
                 <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
               </span>
-              <span className="flex gap-1" aria-label={`Effort ${option.level} of 3`}>
+              <span className="flex items-center gap-2.5">
+                <span className={`text-xs font-medium ${option.ours ? 'text-white/70' : 'text-slate-500'}`}>
+                  {EFFORT_LABELS[option.level]}
+                </span>
+                <span className="flex gap-1" aria-hidden="true">
                 {[1, 2, 3].map((step) => (
                   <span
                     key={step}
@@ -243,6 +249,7 @@ function OptionCards({ options }: { options: GuideOption[] }) {
                     style={step <= option.level ? { backgroundColor: option.level === 1 ? ACCENT : option.level === 2 ? '#f5b84a' : '#f08a6c' } : undefined}
                   />
                 ))}
+                </span>
               </span>
             </div>
             <h3 className="mt-5 text-lg font-semibold tracking-tight">{option.name}</h3>
