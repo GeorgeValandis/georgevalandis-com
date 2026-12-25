@@ -2,9 +2,9 @@ import GlanceAwayGuideHero from '@/components/GlanceAwayGuideHero';
 import GlanceAwayHorizon from '@/components/GlanceAwayHorizon';
 import { AppEntry } from '@/content/apps';
 import { glanceAwayMacPath } from '@/content/glanceawayMacPage';
-import { GlanceAwayGuide, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
+import { GlanceAwayGuide, GuideOption, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
 import { absoluteUrl } from '@/lib/seo';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { AlarmClock, ArrowRight, ExternalLink, Eye, Globe, ListChecks, SquareTerminal, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import { Fragment, ReactNode } from 'react';
 
@@ -208,6 +208,55 @@ export function EditorialRow({ heading, children, id }: { heading: string; child
   );
 }
 
+const OPTION_ICONS = {
+  browser: Globe,
+  reminders: ListChecks,
+  alarm: AlarmClock,
+  shortcuts: Workflow,
+  terminal: SquareTerminal,
+  app: Eye,
+} as const;
+
+/** Option cards: icon, name, what it takes and a three-step effort meter. */
+function OptionCards({ options }: { options: GuideOption[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {options.map((option) => {
+        const Icon = OPTION_ICONS[option.icon];
+        return (
+          <li
+            key={option.name}
+            className={`rounded-3xl p-6 ${option.ours ? 'bg-[#071a20] text-white' : 'bg-slate-50 text-slate-950'}`}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <span
+                className={`flex h-11 w-11 items-center justify-center rounded-full ${option.ours ? 'bg-white/10' : 'bg-white'}`}
+                style={{ color: ACCENT }}
+              >
+                <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+              </span>
+              <span className="flex gap-1" aria-label={`Effort ${option.level} of 3`}>
+                {[1, 2, 3].map((step) => (
+                  <span
+                    key={step}
+                    className={`h-1.5 w-5 rounded-full ${step <= option.level ? '' : option.ours ? 'bg-white/15' : 'bg-slate-200'}`}
+                    style={step <= option.level ? { backgroundColor: option.level === 1 ? ACCENT : option.level === 2 ? '#f5b84a' : '#f08a6c' } : undefined}
+                  />
+                ))}
+              </span>
+            </div>
+            <h3 className="mt-5 text-lg font-semibold tracking-tight">{option.name}</h3>
+            <p className="mt-1 text-2xl font-semibold tracking-[-0.02em]" style={{ color: option.ours ? ACCENT : undefined }}>
+              {option.effort}
+            </p>
+            <p className={`mt-3 text-base leading-7 ${option.ours ? 'text-white/70' : 'text-slate-600'}`}>{option.note}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][number] }) {
   return (
     <EditorialRow heading={section.heading}>
@@ -216,6 +265,7 @@ function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][n
           {renderInline(paragraph)}
         </p>
       ))}
+      {section.options ? <OptionCards options={section.options} /> : null}
       {section.code ? (
         <pre className="mt-6 whitespace-pre-wrap break-words rounded-2xl bg-slate-950 px-5 py-4 text-sm leading-6 text-slate-100 first:mt-0">
           <code>{section.code}</code>

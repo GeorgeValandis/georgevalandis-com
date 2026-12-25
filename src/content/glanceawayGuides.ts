@@ -14,8 +14,20 @@ export type GuideSection = {
   steps?: { title: string; text: string }[];
   /** Emit this section's steps as HowTo structured data. */
   howTo?: boolean;
+  /** Visual option cards with an effort meter (1 = set once, 3 = most work). */
+  options?: GuideOption[];
   /** A real screenshot shown at the end of the section. */
   image?: { src: string; alt: string; width: number; height: number; caption?: string };
+};
+
+export type GuideOption = {
+  icon: 'browser' | 'reminders' | 'alarm' | 'shortcuts' | 'terminal' | 'app';
+  name: string;
+  /** What it takes, in a few words, e.g. "24 alarms". */
+  effort: string;
+  level: 1 | 2 | 3;
+  note: string;
+  ours?: boolean;
 };
 
 export type GuideComparisonRow = {
@@ -518,11 +530,11 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     sections: [
       {
         heading: 'The four options at a glance',
-        bullets: [
-          'Browser timer: every 20 minutes, set up in seconds. Only runs while the tab stays open.',
-          'Reminders app: repeats every hour at most, and only after you tick off the last one.',
-          'Terminal command: any interval, including 20 minutes. Stops when you close the Terminal window.',
-          'Shortcuts automations: run at fixed times of day. Every 20 minutes means one automation per time.',
+        options: [
+          { icon: 'browser', name: 'Browser timer', effort: 'One open tab', level: 1, note: 'Every 20 minutes, set up in seconds. Stops when you close the tab.' },
+          { icon: 'reminders', name: 'Reminders app', effort: 'Tick off each one', level: 2, note: 'Repeats every hour at most, and only after you tick off the last one.' },
+          { icon: 'terminal', name: 'Terminal', effort: 'One command', level: 2, note: 'Any interval, including 20 minutes. Stops when you close the window.' },
+          { icon: 'shortcuts', name: 'Shortcuts', effort: 'One per break time', level: 3, note: 'Runs at fixed times of day, so every 20 minutes means many automations.' },
         ],
       },
       {
@@ -627,6 +639,15 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     campaign: 'seo_iphone_20min',
     sections: [
       {
+        heading: 'Your options at a glance',
+        options: [
+          { icon: 'reminders', name: 'Reminders', effort: '3 reminders', level: 2, note: 'Hourly at :00, :20 and :40. Only on some lists, and you tick off each one.' },
+          { icon: 'alarm', name: 'Clock alarms', effort: '24 alarms', level: 3, note: 'One alarm per break. Loud, even in silent mode.' },
+          { icon: 'shortcuts', name: 'Shortcuts', effort: '24 automations', level: 3, note: 'One automation per break time, each set up by hand.' },
+          { icon: 'app', name: 'GlanceAway', effort: 'Set once', level: 1, note: 'A reminder every 20 minutes on iPhone and Mac.', ours: true },
+        ],
+      },
+      {
         heading: 'Why there is no 20 minute option',
         paragraphs: [
           'Reminders can repeat hourly, daily, weekly, and longer, but not by the minute. The Clock timer counts down once and stops. Alarms ring at a fixed time of day. So every built-in route to “every 20 minutes” combines several reminders or alarms.',
@@ -673,7 +694,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       },
     ],
     midCta: {
-      afterSection: 1,
+      afterSection: 2,
       title: 'Skip the setup.',
       text: 'GlanceAway reminds you every 20 minutes on iPhone and Mac, no reminders to tick off.',
     },
