@@ -4,7 +4,7 @@ import { AppEntry } from '@/content/apps';
 import { glanceAwayMacPath } from '@/content/glanceawayMacPage';
 import { GlanceAwayGuide, GuideOption, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
 import { absoluteUrl } from '@/lib/seo';
-import { AlarmClock, ArrowRight, ExternalLink, Eye, Globe, ListChecks, SquareTerminal, Workflow } from 'lucide-react';
+import { AlarmClock, ArrowRight, Download, ExternalLink, Eye, Globe, ListChecks, SquareTerminal, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import { Fragment, ReactNode } from 'react';
 
@@ -324,6 +324,35 @@ function GuideSectionBlock({ section }: { section: GlanceAwayGuide['sections'][n
             <figcaption className="mt-3 text-sm leading-6 text-slate-500">{section.image.caption}</figcaption>
           ) : null}
         </figure>
+      ) : null}
+      {section.downloads ? (
+        <div className="mt-8 grid items-start gap-8 first:mt-0 sm:grid-cols-[minmax(0,15rem)_1fr]">
+          <Image
+            src={section.downloads.preview.src}
+            alt={section.downloads.preview.alt}
+            width={section.downloads.preview.width}
+            height={section.downloads.preview.height}
+            sizes="15rem"
+            className="block h-auto w-full max-w-[15rem] rounded-xl shadow-[0_24px_60px_rgba(2,12,18,0.18)]"
+          />
+          <ul className="grid gap-3">
+            {section.downloads.files.map((file) => (
+              <li key={file.href}>
+                <a
+                  href={file.href}
+                  download
+                  className="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 px-5 py-4 text-slate-950 transition hover:bg-slate-100 active:scale-[0.99]"
+                >
+                  <span>
+                    <span className="block text-base font-semibold">{file.label}</span>
+                    <span className="block text-sm text-slate-500">{file.detail}</span>
+                  </span>
+                  <Download size={20} strokeWidth={2.2} aria-hidden="true" style={{ color: ACCENT }} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </EditorialRow>
   );

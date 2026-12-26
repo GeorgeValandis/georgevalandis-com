@@ -18,6 +18,11 @@ export type GuideSection = {
   options?: GuideOption[];
   /** A real screenshot shown at the end of the section. */
   image?: { src: string; alt: string; width: number; height: number; caption?: string };
+  /** Printable files with a flat preview image (no phone frame). */
+  downloads?: {
+    preview: { src: string; alt: string; width: number; height: number };
+    files: { label: string; detail: string; href: string }[];
+  };
 };
 
 export type GuideOption = {
@@ -725,6 +730,97 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       },
     ],
     sources: [appleShortcutsTriggers, howToGeekHourly, aaoComputerUsage],
+  },
+  {
+    slug: '20-20-20-rule-poster',
+    navLabel: '20-20-20 poster',
+    title: 'Free 20-20-20 Rule Poster (PDF) for Office, School and Home',
+    description:
+      'Free printable 20-20-20 rule poster as a PDF: A4 and US Letter, in color or black and white. With a QR code that opens a free 20-20-20 timer. No sign-up.',
+    eyebrow: 'Free 20-20-20 rule poster',
+    headline: 'A free 20-20-20 rule poster to print and hang next to your screen.',
+    intro:
+      'Every 20 minutes, look at something about 20 feet (6 meters) away for 20 seconds. This poster puts the rule where you see it: on the office wall, in a classroom, or next to the monitor at home. Download it free as a PDF, in A4 or US Letter, in color or in black and white. The QR code opens a [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) on any phone.',
+    primaryKeyword: '20 20 20 rule poster',
+    secondaryKeywords: [
+      '20 20 20 rule poster pdf',
+      '20-20-20 rule printable',
+      '20 20 20 rule eye poster',
+      'eye strain poster office',
+      '20 20 20 rule handout',
+    ],
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    campaign: 'seo_poster_202020',
+    sections: [
+      {
+        heading: 'Download the poster',
+        paragraphs: [
+          'Free to print and share, no sign-up. The black and white version saves ink and prints well on any office printer.',
+        ],
+        downloads: {
+          preview: {
+            src: '/apps/glanceaway/poster/20-20-20-rule-poster-preview.webp',
+            alt: '20-20-20 rule poster: every 20 minutes, look 20 feet away for 20 seconds, with three steps and a QR code to a free timer.',
+            width: 800,
+            height: 1132,
+          },
+          files: [
+            { label: 'A4, color', detail: 'PDF, 260 KB', href: '/apps/glanceaway/poster/20-20-20-rule-poster-a4-color.pdf' },
+            { label: 'A4, black and white', detail: 'PDF, 115 KB', href: '/apps/glanceaway/poster/20-20-20-rule-poster-a4-mono.pdf' },
+            { label: 'US Letter, color', detail: 'PDF, 260 KB', href: '/apps/glanceaway/poster/20-20-20-rule-poster-letter-color.pdf' },
+            { label: 'US Letter, black and white', detail: 'PDF, 115 KB', href: '/apps/glanceaway/poster/20-20-20-rule-poster-letter-mono.pdf' },
+          ],
+        },
+      },
+      {
+        heading: 'What the poster says',
+        steps: [
+          { title: 'Every 20 minutes', text: 'Pause your screen work for a moment.' },
+          { title: 'Look 20 feet away', text: 'Pick something about 6 meters away, like a window or the far end of the room.' },
+          { title: 'For 20 seconds', text: 'Let your eyes relax and blink slowly, then go back to work.' },
+        ],
+      },
+      {
+        heading: 'Where to hang it',
+        bullets: [
+          'Next to or just above your monitor, where you look many times an hour.',
+          'In shared offices and meeting rooms, as a quiet reminder for the whole team.',
+          'In classrooms and computer labs, where students spend long stretches on screens.',
+          'At a home desk, for remote work and homework.',
+        ],
+        paragraphs: [
+          'A poster reminds you when you happen to look at it. If you want a reminder that actually interrupts you every 20 minutes, use the [free timer](/apps/glanceaway/20-20-20-rule-timer/) or an app.',
+        ],
+      },
+    ],
+    cta: {
+      title: 'A reminder that comes to you.',
+      text: 'GlanceAway reminds you every 20 minutes on iPhone and Mac, shows a calm full-screen break on Mac, and tracks your streak. Free to try with 3 breaks a day.',
+    },
+    faq: [
+      {
+        question: 'Can I print and share the poster for free?',
+        answer:
+          'Yes. Print it as often as you like and hang it at work, at school, or at home. You can also share the PDF or link to this page.',
+      },
+      {
+        question: 'Which size should I choose?',
+        answer:
+          'A4 for printers in Europe and most other countries, US Letter for the United States and Canada. Both fit on one sheet without scaling.',
+      },
+      {
+        question: 'What does the QR code open?',
+        answer:
+          'The free [20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) in the browser. It chimes every 20 minutes and counts the 20 seconds for you.',
+      },
+      {
+        question: 'Does the 20-20-20 rule work?',
+        answer:
+          'Small studies show less eye strain while people follow the reminders, and the benefit fades once they stop. More in [how to get rid of eye strain from screens](/apps/glanceaway/eye-strain-from-screens/).',
+      },
+    ],
+    sources: [aaoComputerUsage, aoaComputerVision],
   },
 ];
 
