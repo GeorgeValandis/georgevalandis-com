@@ -122,7 +122,7 @@ export const glanceAwayMacPage = {
   ],
   privacyTitle: 'Private by design',
   privacyDescription:
-    'GlanceAway keeps timer settings, session history, statistics, and reminder preferences on your device. After a cancelled session, an optional anonymous Tally survey may collect the answers you choose to submit, without asking for your name or email address. Purchase validation and privacy-focused product analytics may be handled by Apple, RevenueCat, and TelemetryDeck without advertising tracking.',
+    'GlanceAway keeps timer settings, session history, statistics, and reminder preferences on your device. After a cancelled session, an optional Tally survey may collect the answers you choose to submit, plus your email address if you choose to leave it for a reply. Purchase validation and privacy-focused product analytics may be handled by Apple, RevenueCat, and TelemetryDeck without advertising tracking.',
   finalCtaDescription:
     'Install the break reminder for Mac and iPhone from the App Store and start with a simple 20-20-20 rhythm.',
   faq: [
