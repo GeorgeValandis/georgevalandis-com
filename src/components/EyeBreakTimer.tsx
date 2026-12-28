@@ -71,7 +71,7 @@ function notifyBreak() {
   try {
     new Notification('Time to look away', {
       body: 'Look at something about 20 feet away for 20 seconds.',
-      icon: '/apps/glanceaway-icon.png',
+      icon: '/apps/glanceaway-app-icon.png',
       tag: 'eye-break',
     });
   } catch {

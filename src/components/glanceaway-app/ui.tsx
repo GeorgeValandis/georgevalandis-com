@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ReactNode } from 'react';
 import styles from './app.module.css';
 
-/** The store icon; app.logo still holds an older one. */
+/** The store icon at the small size these pages need. */
 export const APP_ICON = '/apps/glanceaway/art/app-icon.webp';
 
 /** Eye, dots and window from the app's break screen. */
