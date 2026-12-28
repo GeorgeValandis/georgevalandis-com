@@ -86,7 +86,7 @@ const baseApps = [
     accentBorder: 'group-hover:border-sky-500/40',
     appStoreLink: 'https://apps.apple.com/us/app/eye-break-glanceaway/id6751297230?uo=4',
     websitePath: '/apps/glanceaway/',
-    logo: '/apps/glanceaway-icon.png',
+    logo: '/apps/glanceaway-app-icon.png',
   },
   {
     slug: 'perfect-day',

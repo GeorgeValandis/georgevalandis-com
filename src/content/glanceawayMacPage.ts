@@ -15,12 +15,9 @@ export const glanceAwayMacPage = {
   eyebrow: 'break reminder for Mac',
   headline: 'A break reminder for Mac that actually makes you look away.',
   intro:
-    'GlanceAway is a break reminder for Mac and iPhone: 20-20-20 eye breaks, a calm full-screen overlay, menu bar controls, and breaks that wait during video calls.',
+    'GlanceAway is a break reminder for Mac and iPhone: 20-20-20 eye breaks, a calm full-screen overlay, menu bar controls, and breaks that wait while your camera is on.',
   primaryCta: 'View in the App Store',
-  secondaryCta: 'See the app',
   availability: 'Free with 3 breaks a day. Premium unlocks unlimited breaks for $9.99 a year or $24.99 once.',
-  accent: '#00cfc0',
-  background: 'from-[#ecfff7] via-[#f7fbf8] to-[#eef7ff]',
   primaryKeyword: 'break reminder for Mac',
   secondaryKeywords: [
     'eye break app mac',
@@ -29,10 +26,10 @@ export const glanceAwayMacPage = {
     'screen break reminder',
     'eye rest reminder',
   ],
-  updatedAt: '2026-11-06',
+  updatedAt: '2026-12-28',
   highlights: [
     'Break reminder for Mac with menu bar controls',
-    'Full-screen breaks that pause during video calls',
+    'Full-screen breaks that wait during video calls',
     'Eye break timer for the 20-20-20 rule',
     'Custom work and break intervals',
     'Session stats, streaks, and trends',
@@ -82,9 +79,6 @@ export const glanceAwayMacPage = {
       height: 1337,
     },
   ] satisfies MacScreenshot[],
-  featureTitle: 'A small break reminder for healthier screen habits.',
-  featureIntro:
-    'The app is intentionally simple: set a rhythm, stay in your flow, and let GlanceAway create moments where your eyes can reset.',
   features: [
     {
       title: 'Lives in your Mac menu bar',
@@ -94,7 +88,7 @@ export const glanceAwayMacPage = {
     {
       title: 'Take the break when it matters',
       description:
-        'A calm full-screen break makes the reminder obvious, so you actually look away instead of dismissing another tiny alert. During video calls, breaks wait until you are done.',
+        'A calm full-screen break makes the reminder obvious, so you actually look away instead of dismissing another tiny alert. In a video call, breaks wait until your camera is off.',
     },
     {
       title: 'Track consistency over time',
@@ -105,21 +99,57 @@ export const glanceAwayMacPage = {
   workflowTitle: 'How GlanceAway fits into your day',
   workflow: [
     {
-      title: 'Choose your rhythm',
-      description:
-        'Start with the classic 20 minute focus and 20 second eye break cadence, or adjust the interval to match your work.',
+      title: 'Work',
+      description: 'The timer runs in your menu bar. 20 minutes is the default, and you can change it.',
+      image: '/apps/glanceaway/art/desk.webp',
+      alt: 'Drawing from the GlanceAway app: a person working on a laptop at a desk.',
+      width: 1536,
+      height: 1293,
     },
     {
-      title: 'Work without babysitting a timer',
-      description:
-        'Let gentle reminders do the timing while you keep reading, coding, writing, studying, or working at your desk.',
+      title: 'Look away',
+      description: 'For 20 seconds the screen goes calm and your eyes get something far away.',
+      image: '/apps/glanceaway/art/lookaway.webp',
+      alt: 'Drawing from the GlanceAway app: a person with a mug looking out of the window.',
+      width: 1536,
+      height: 1024,
     },
     {
-      title: 'Review your progress',
-      description:
-        'Use the stats view to see whether you are actually taking breaks and where your screen routine can improve.',
+      title: 'Stand up',
+      description: 'After an hour of sitting, a longer break gets you out of the chair.',
+      image: '/apps/glanceaway/art/standup.webp',
+      alt: 'Drawing from the GlanceAway app: a person stretching next to a window.',
+      width: 1536,
+      height: 1144,
     },
   ],
+  breakKinds: [
+    { id: 'look', title: 'Look away', text: 'Look at the farthest thing you can see.' },
+    { id: 'move', title: 'Move', text: 'Get up, walk a few steps and stretch.' },
+    { id: 'drink', title: 'Drink', text: 'Drink a few sips of water.' },
+    { id: 'breathe', title: 'Breathe', text: 'Breathe in slowly, then out even slower.' },
+  ] satisfies { id: 'look' | 'move' | 'drink' | 'breathe'; title: string; text: string }[],
+  fitTitle: 'Is it the right break reminder for you?',
+  fit: [
+    {
+      title: 'A good fit if you',
+      points: [
+        'ignore small notifications and want a break that fills the screen',
+        'use a Mac and an iPhone and want one app for both',
+        'want to see streaks and how many breaks you really take',
+      ],
+    },
+    {
+      title: 'Look at another app if you',
+      points: [
+        'want unlimited breaks for free: the free version stops at 3 a day',
+        'have many calls without video: breaks only wait while a camera is on',
+        'work on Windows or Linux: GlanceAway runs on Mac and iPhone only',
+      ],
+    },
+  ],
+  compareText: 'See how it compares with LookAway, Time Out, Intermission, and Stretchly',
+  compareHref: '/apps/glanceaway/20-20-20-rule-app/#mac',
   privacyTitle: 'Private by design',
   privacyDescription:
     'GlanceAway keeps timer settings, session history, statistics, and reminder preferences on your device. After a cancelled session, an optional Tally survey may collect the answers you choose to submit, plus your email address if you choose to leave it for a reply. Purchase validation and privacy-focused product analytics may be handled by Apple, RevenueCat, and TelemetryDeck without advertising tracking.',
@@ -129,7 +159,21 @@ export const glanceAwayMacPage = {
     {
       question: 'Does GlanceAway work as a break reminder on Mac?',
       answer:
-        'Yes. On Mac, GlanceAway runs from the menu bar, shows a full-screen break overlay, warns you 30 seconds before a break, and holds breaks while you are in a video call. The same app also runs on iPhone.',
+        'Yes. On Mac, GlanceAway runs from the menu bar, shows a full-screen break overlay, warns you 30 seconds before a break, and holds breaks while your camera is in use. The same app also runs on iPhone.',
+    },
+    {
+      question: 'Is GlanceAway free?',
+      answer:
+        'You can take 3 breaks a day for free. Unlimited breaks cost $9.99 a year or $24.99 once (US prices).',
+    },
+    {
+      question: 'Can I skip a break?',
+      answer:
+        'Yes. Hold the skip button for 3 seconds. You can also snooze a break by 5 or 10 minutes from the heads-up, up to twice per break.',
+    },
+    {
+      question: 'Which macOS version do I need?',
+      answer: 'macOS 13 Ventura or later.',
     },
     {
       question: 'What is the 20-20-20 rule?',

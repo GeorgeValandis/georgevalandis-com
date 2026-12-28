@@ -47,6 +47,15 @@ export type GuideComparisonRow = {
   urlLabel?: string;
 };
 
+/** Feature table with one row per app; every row has one cell per column. */
+export type GuideFeatureTable = {
+  id: string;
+  title: string;
+  intro: string;
+  columns: string[];
+  rows: { name: string; cells: string[]; ours?: boolean }[];
+};
+
 export type GuideSource = { label: string; url: string };
 
 export type GlanceAwayGuide = {
@@ -65,7 +74,16 @@ export type GlanceAwayGuide = {
   /** App Store Connect campaign token (ct) for clicks from this page. */
   campaign: string;
   hasTimer?: boolean;
+  /** Page language; English when unset. German guides live under /de/ and set their own path. */
+  locale?: 'en' | 'de';
+  path?: string;
+  /** Path of the same page in the other language (hreflang). */
+  alternatePath?: string;
   sections: GuideSection[];
+  featureTable?: GuideFeatureTable;
+  /** One need per app, in the order of the feature table; shown as a picker. */
+  picksTitle?: string;
+  picks?: { need: string; app: string; text: string }[];
   comparisonTitle?: string;
   comparisonIntro?: string;
   comparison?: GuideComparisonRow[];
@@ -76,22 +94,22 @@ export type GlanceAwayGuide = {
   sources: GuideSource[];
 };
 
-const aaoComputerUsage: GuideSource = {
+export const aaoComputerUsage: GuideSource = {
   label: 'American Academy of Ophthalmology: Computers, Digital Devices and Eye Strain',
   url: 'https://www.aao.org/eye-health/tips-prevention/computer-usage',
 };
 
-const aoaComputerVision: GuideSource = {
+export const aoaComputerVision: GuideSource = {
   label: 'American Optometric Association: Computer vision syndrome',
   url: 'https://www.aoa.org/healthy-eyes/eye-and-vision-conditions/computer-vision-syndrome',
 };
 
-const studyTalens: GuideSource = {
+export const studyTalens: GuideSource = {
   label: 'Talens-Estarelles et al. (2023): Testing the 20-20-20 rule, Contact Lens and Anterior Eye',
   url: 'https://pubmed.ncbi.nlm.nih.gov/35963776/',
 };
 
-const studyJohnson: GuideSource = {
+export const studyJohnson: GuideSource = {
   label: 'Johnson and Rosenfield (2023): 20-20-20 rule, are these numbers justified? Optometry and Vision Science',
   url: 'https://pubmed.ncbi.nlm.nih.gov/36473088/',
 };
@@ -127,7 +145,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     navLabel: '20-20-20 timer',
     title: '20-20-20 Rule Timer: Free Online Eye Break Timer',
     description:
-      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and a 30 minute option.',
+      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and longer breaks if you want them.',
     eyebrow: '20-20-20 rule timer',
     headline: 'The free 20-20-20 rule timer that tells you when to look away.',
     intro:
@@ -135,6 +153,8 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     primaryKeyword: '20 20 20 rule timer',
     secondaryKeywords: [
       '20-20-20 timer online',
+      'eye break timer online',
+      'break timer for work',
       'look away from screen every 20 minutes',
       '20 20 20 rule for eye strain',
       '20 20 20 rule for screen time',
@@ -142,9 +162,10 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       '20 20 20 rule reminder',
     ],
     publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-28',
     campaign: 'seo_timer',
     hasTimer: true,
+    alternatePath: '/de/apps/glanceaway/20-20-20-regel-timer/',
     sections: [
       {
         heading: 'What is the 20-20-20 rule for eyes?',
@@ -158,7 +179,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         paragraphs: [
           'The research is thinner than the rule’s popularity suggests. In one 2023 study, 29 computer users with eye strain got 20-20-20 reminders on their laptops for two weeks. Their eye strain and dry eye symptoms went down, but came back within a week after the reminders stopped.',
           'Another 2023 study had 30 young adults read on a tablet for 40 minutes, with a 20 second break every 5, 10, or 20 minutes, or no break at all. The breaks made no measurable difference to their symptoms, and the authors concluded that 20 second breaks are not supported as a treatment for digital eye strain.',
-          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, look away for longer. And if your eyes keep bothering you, see an eye doctor.',
+          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, set the timer to a 1 or 5 minute break. And if your eyes keep bothering you, see an eye doctor. This timer is a habit tool, not medical advice.',
         ],
       },
       {
@@ -167,15 +188,15 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         steps: [
           {
             title: 'Start the timer and go back to work',
-            text: 'Pick 20 or 30 minutes and press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
+            text: 'Pick 20, 30, 45 or 60 minutes and a break of 20 seconds, 1 minute or 5 minutes, then press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
           },
           {
             title: 'Look away when it chimes',
-            text: 'Find something far away: a window, the end of a hallway, a tree outside. Let your eyes rest on it until the 20 seconds are up.',
+            text: 'Find something far away: a window, the end of a hallway, a tree outside. Let your eyes rest on it until the break is over.',
           },
           {
             title: 'Repeat for the rest of the day',
-            text: 'The next focus block starts automatically after each break. The habit only helps if it repeats.',
+            text: 'The next focus block starts automatically after each break, and the timer counts the breaks you take today. The habit only helps if it repeats.',
           },
         ],
       },
@@ -192,7 +213,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
           'Look as far as you can. A window is better than the wall behind your monitor.',
           'Blink slowly a few times during the break.',
           'Stand up every second or third break. Your neck and back will thank you too.',
-          'If 20 minutes feels too often at first, switch the timer to 30 minutes and work your way down. A break you actually take beats a perfect schedule you skip.',
+          'If 20 minutes feels too often at first, switch the timer to 30 or 45 minutes and work your way down. A break you actually take beats a perfect schedule you skip.',
         ],
       },
     ],
@@ -242,11 +263,11 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
   {
     slug: '20-20-20-rule-app',
     navLabel: '20-20-20 apps',
-    title: '20-20-20 Rule Apps for iPhone and Mac: 8 Compared',
+    title: 'Break Reminder and 20-20-20 Rule Apps for Mac and iPhone',
     description:
-      'Eight 20-20-20 rule apps for iPhone and Mac compared: what each app does well, what it costs, and which one fits how you work. Plus options for Windows.',
-    eyebrow: '20-20-20 rule apps',
-    headline: '20-20-20 rule apps for iPhone and Mac, compared.',
+      'Five break reminder apps for Mac side by side: full-screen breaks, video calls, skipping, and price. Plus 20-20-20 rule apps for iPhone and a free option for Windows.',
+    eyebrow: 'break reminder apps',
+    headline: 'Break reminder and 20-20-20 apps, compared.',
     intro:
       'Short answer: for one rhythm on iPhone and Mac, try GlanceAway (my own app, disclosed below). On a Mac alone, LookAway, Time Out, and Intermission are good picks, and Stretchly is free on every desktop system. For a simple phone reminder, Eye Care 20 20 20 or 20.20.20 will do.',
     primaryKeyword: '20-20-20 rule app',
@@ -256,9 +277,11 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       'best app for eye strain',
       'eye break app',
       'break reminder app mac',
+      'best break reminder app mac',
+      'mac break reminder',
     ],
     publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-28',
     campaign: 'seo_apps',
     sections: [
       {
@@ -272,39 +295,126 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         ],
       },
       {
-        heading: 'How I picked these apps',
+        heading: 'How I compared these apps',
         paragraphs: [
-          'I looked at the apps that show up when you search the App Store and Google for 20-20-20, eye break, and break reminder, and checked their official listings and websites in November 2026. Prices and features change, so check before you decide. No app at all yet? The [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) runs in your browser.',
-          'Full disclosure: GlanceAway is my own app. I built it because I wanted full-screen breaks on my Mac and the same rhythm on my iPhone in one app. I still list the others because one of them may fit you better. Most of them differ less in the timer itself than in how hard the reminder is to ignore and which devices it covers. If you mainly want a [break reminder app for Mac](/apps/glanceaway/mac/), start there.',
+          'I looked at the apps that show up when you search the App Store and Google for 20-20-20, eye break, and break reminder, and checked their official listings and websites in December 2026. I compared what the makers state there and did not test the other apps side by side. Prices and features change, so check before you decide. No app at all yet? The [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) runs in your browser.',
+          'Full disclosure: GlanceAway is my own app. I built it because I wanted full-screen breaks on my Mac and the same rhythm on my iPhone in one app. I still list the others because one of them may fit you better. Most of them differ less in the timer itself than in how hard the reminder is to ignore and which devices it covers. More about mine: [GlanceAway for Mac](/apps/glanceaway/mac/).',
         ],
       },
     ],
-    comparisonTitle: 'The apps at a glance',
-    comparisonIntro: 'Listing details as of November 2026.',
+    picksTitle: 'Which break reminder app for Mac fits you?',
+    picks: [
+      {
+        need: 'Mac and iPhone in one app',
+        app: 'GlanceAway',
+        text: 'This one is mine. The free version stops at 3 breaks a day, and it only recognizes a call while your camera is on.',
+      },
+      {
+        need: 'The most automatic pausing',
+        app: 'LookAway',
+        text: 'It waits for calls, videos, screen sharing, and full-screen games. It is also one of the pricier options.',
+      },
+      {
+        need: 'A schedule in every detail',
+        app: 'Time Out',
+        text: 'Several kinds of breaks, themes, and scripts. The current version needs macOS 26.',
+      },
+      {
+        need: 'Low one-time price, strict breaks',
+        app: 'Intermission',
+        text: '$7.99 once, and you can switch skipping off completely.',
+      },
+      {
+        need: 'Free and open source',
+        app: 'Stretchly',
+        text: 'It also runs on Windows and Linux. macOS may ask you to confirm the first launch in System Settings.',
+      },
+    ],
+    featureTable: {
+      id: 'mac',
+      title: 'Break reminder apps for Mac compared',
+      intro: 'From official listings and websites, December 2026. US prices.',
+      columns: ['Break style', 'During calls', 'Skipping', 'Price', 'Needs'],
+      rows: [
+        {
+          name: 'GlanceAway',
+          cells: [
+            'Full screen on every display',
+            'Waits while a camera is on. Audio-only calls are not recognized',
+            'Hold for 3 seconds, or snooze up to twice',
+            'Free for 3 breaks a day. $9.99 a year or $24.99 once',
+            'macOS 13',
+          ],
+          ours: true,
+        },
+        {
+          name: 'LookAway',
+          cells: [
+            'Covers the screen or slides your desktop apart',
+            'Waits during meetings and calls, videos, and screen sharing',
+            'Skip and snooze, with snooze limits',
+            'From $19 once on its website, with one year of updates',
+            'macOS 13',
+          ],
+        },
+        {
+          name: 'Time Out',
+          cells: [
+            'Themed breaks with a progress bar',
+            'Rules for FaceTime, Teams, and Zoom meetings',
+            'Buttons to postpone or skip',
+            'Free, some features need Premium: $1.99 a month, $19.99 a year, or $79.99 once',
+            'macOS 26',
+          ],
+        },
+        {
+          name: 'Intermission',
+          cells: [
+            'Full screen on every display, or a notification',
+            'Waits during calls, videos, screen sharing, and full-screen apps',
+            'Right away, after a short wait, or not at all',
+            '7 days free, then $7.99 once',
+            'macOS 13',
+          ],
+        },
+        {
+          name: 'Stretchly',
+          cells: [
+            'A window, or full screen if you turn it on',
+            'No call detection listed. Pauses during Do Not Disturb',
+            'Postpone once, then skip. Strict mode available',
+            'Free, open source',
+            'macOS 13, Windows, or Linux',
+          ],
+        },
+      ],
+    },
+    comparisonTitle: 'All eight apps at a glance',
+    comparisonIntro: 'Mac and iPhone. Listing details as of December 2026.',
     comparison: [
       {
         name: 'GlanceAway',
         platforms: 'iPhone, Mac',
         price: 'Free: 3 breaks a day. Premium $9.99 a year or $24.99 once',
         bestFor: 'One rhythm across iPhone and Mac',
-        note: 'Full-screen breaks on Mac, menu bar timer, a heads-up before each break, waits during video calls, streaks and stats. No account.',
+        note: 'Full-screen breaks on Mac, menu bar timer, a heads-up before each break, waits while your camera is on, streaks and stats. No account.',
         ours: true,
       },
       {
         name: 'LookAway',
         platforms: 'Mac (iPhone and iPad through the LookAway Mirror companion)',
-        price: 'One-time purchase from $19',
+        price: 'From $19 once on its website, subscription or lifetime in the App Store',
         bestFor: 'A polished Mac break app',
-        note: 'Waits for a natural moment before a break and adds posture and blink reminders.',
+        note: 'Waits for calls, videos, and games to end, and adds posture and blink reminders.',
         url: 'https://lookaway.com',
         urlLabel: 'lookaway.com',
       },
       {
         name: 'Time Out',
         platforms: 'Mac',
-        price: 'Free, optional supporter purchases',
+        price: 'Free, optional Premium',
         bestFor: 'Customizable Mac breaks',
-        note: 'A long-running Mac app with short and long breaks and many options for how they look and behave.',
+        note: 'Short and long breaks with many options for how they look and behave. The current version needs macOS 26.',
         url: 'https://www.dejal.com/timeout/',
         urlLabel: 'dejal.com',
       },
@@ -349,7 +459,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         platforms: 'iPhone',
         price: 'Free, no in-app purchases',
         bestFor: 'A free phone reminder',
-        note: 'Simple break reminders on iPhone without any purchases.',
+        note: 'Simple break reminders on iPhone without any purchases. Last updated in February 2020.',
         url: 'https://apps.apple.com/us/app/eye-reliever/id1451148741',
         urlLabel: 'App Store',
       },
@@ -368,6 +478,16 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         question: 'What is the best app for the 20-20-20 rule?',
         answer:
           'It depends on your setup. If you only want a phone reminder, a simple free app is enough. If you work at a Mac and also use an iPhone, an app that runs on both and shows a full-screen break, such as GlanceAway, makes the habit much harder to skip.',
+      },
+      {
+        question: 'What is the best break reminder app for Mac?',
+        answer:
+          'It depends on what bothers you most. For Mac and iPhone together, GlanceAway (my own app). For the most automatic pausing, LookAway. For a one-time price under $10, Intermission. For zero cost, Stretchly. The [table above](#mac) shows how they differ.',
+      },
+      {
+        question: 'Which Mac break apps wait during video calls?',
+        answer:
+          'LookAway and Intermission list automatic pausing for meetings and calls. Time Out has rules for FaceTime, Teams, and Zoom meetings. GlanceAway waits while a camera is in use, so it does not recognize audio-only calls. Stretchly lists no call detection, but it pauses during Do Not Disturb.',
       },
       {
         question: 'Is there a 20-20-20 app for Mac?',
@@ -826,6 +946,10 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
 
 export function glanceAwayGuidePath(slug: string): string {
   return `/apps/glanceaway/${slug}/`;
+}
+
+export function glanceAwayGuidePagePath(guide: GlanceAwayGuide): string {
+  return guide.path ?? glanceAwayGuidePath(guide.slug);
 }
 
 export function getGlanceAwayGuide(slug: string): GlanceAwayGuide | undefined {
