@@ -1,4 +1,5 @@
 import GlanceAwayGuideLinks from '@/components/GlanceAwayGuideLinks';
+import { dartsScorerPaths } from '@/content/dartsScorerPage';
 import { AppEntry } from '@/content/apps';
 import { getAppLegalContentBySlug } from '@/content/appLegalContent';
 import { AppLandingPageContent } from '@/content/appLandingPages';
@@ -982,6 +983,15 @@ export default function AppLandingPage({ app, content }: AppLandingPageProps) {
 
         <footer className="mx-auto mt-12 max-w-7xl px-6 lg:px-8">
           {usesGlanceAwayCampaignMeasurement ? <GlanceAwayGuideLinks /> : null}
+          {app.slug === 'darts-scorekeeper' ? (
+            <p className="mb-6 text-base text-slate-700">
+              No iPhone at hand?{' '}
+              <a href={dartsScorerPaths.en} className="font-semibold text-slate-950 underline underline-offset-4">
+                Use the free darts scorer online
+              </a>
+              .
+            </p>
+          ) : null}
           <div className="flex flex-col gap-5 border-t border-slate-950/10 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <p>
               &copy; {new Date().getFullYear()} George Valandis. {app.title}{ui.appBySuffix}

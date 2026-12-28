@@ -626,9 +626,9 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
     headline: 'A ring size finder and converter before you buy online.',
     intro:
       'Ring Sizer is a ring size finder app for estimating, converting, and saving ring sizes before checkout, whether you have a ring that fits, need a paper or string guide, or want to compare US, EU, and UK sizes.',
-    primaryCta: 'App Store coming soon',
+    primaryCta: 'View in the App Store',
     secondaryCta: 'See the app',
-    availability: 'Designed for iPhone. The App Store link will be added when the listing is live.',
+    availability: 'Available for iPhone with iOS 17 or later. Free to download.',
     accent: '#d49a31',
     background: 'from-[#f7efe2] via-[#fbfaf7] to-[#eaf7fb]',
     category: 'ShoppingApplication',
@@ -1424,10 +1424,10 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
     headline: 'A bedtime app blocker for stopping late-night scrolling.',
     intro:
       'NightLock is a bedtime app blocker and screen time pause for protecting a bedtime window, choosing late-night scroll apps, and adding one deliberate pause before they open.',
-    primaryCta: 'Store links coming soon',
+    primaryCta: 'View in the App Store',
     secondaryCta: 'See the app',
     availability:
-      'Built for iOS and Android. Store links will be added here when the public listings are live.',
+      'Available for iPhone with iOS 17 or later. Free to download.',
     accent: '#ffc24b',
     background: 'from-[#080b18] via-[#121827] to-[#241a32]',
     heroTone: 'dark',
@@ -1514,7 +1514,7 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
     privacyDescription:
       'NightLock stores your bedtime window, selected app-blocking preferences, friction mode, language preference, local morning reports, and app settings on your device. App blocking depends on platform permissions such as Screen Time on iOS or Usage Access and Accessibility on Android.',
     finalCtaDescription:
-      'NightLock store links will be added here as soon as the public iOS and Android listings are available.',
+      'Download NightLock from the App Store and set your first bedtime window.',
     faq: [
       {
         question: 'What is NightLock for?',
@@ -1987,10 +1987,10 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
     headline: 'A fast darts scorekeeper for 301 and 501 matches.',
     intro:
       'Darts Scorekeeper is an iPhone scoreboard for X01 darts with quick visit entry, bust handling, checkout hints, undo, legs, and clean match stats.',
-    primaryCta: 'App Store coming soon',
+    primaryCta: 'View in the App Store',
     secondaryCta: 'See the scorer',
     availability:
-      'Prepared for iPhone. Pricing is planned as a free download with an optional lifetime Pro unlock.',
+      'Available for iPhone with iOS 17 or later. Free to download.',
     accent: '#34d399',
     background: 'from-[#081611] via-[#10261d] to-[#321517]',
     heroTone: 'dark',
@@ -2062,7 +2062,7 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
     privacyDescription:
       'Darts Scorekeeper is designed around local match scoring. The landing page privacy policy covers website hosting, cookies, consent records, and outbound App Store links separately from app behavior.',
     finalCtaDescription:
-      'Follow Darts Scorekeeper as the App Store release is prepared.',
+      'Download Darts Scorekeeper from the App Store and set up a 301 or 501 match in seconds.',
     faq: [
       {
         question: 'What is Darts Scorekeeper for?',
@@ -2072,17 +2072,17 @@ export const appLandingPages: Record<string, AppLandingPageContent> = {
       {
         question: 'Does it support 301 and 501?',
         answer:
-          'Yes. The initial release is built around X01 scoring with 301 and 501 match setup.',
+          'Yes. The app is built around X01 scoring with 301 and 501 match setup.',
       },
       {
         question: 'Does it need an account?',
         answer:
-          'No. The app is planned as a local-first scorer for match data on the device.',
+          'No. You can set up a match and start scoring without an account.',
       },
       {
-        question: 'How will Pro work?',
+        question: 'How much does it cost?',
         answer:
-          'The planned model is a free download with an optional lifetime Pro unlock for advanced scoring and history features.',
+          'The app is free to download. Any optional in-app purchases are listed on its App Store page.',
       },
     ],
   },
