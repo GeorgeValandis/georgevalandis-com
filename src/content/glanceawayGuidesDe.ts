@@ -16,7 +16,7 @@ export const glanceAwayTimerGuideDe: GlanceAwayGuide = {
   navLabel: '20-20-20-Timer',
   title: '20-20-20-Regel Timer: Kostenlose Augenpause-Erinnerung online',
   description:
-    'Kostenloser 20-20-20-Timer im Browser: 20 Minuten arbeiten, dann 20 Sekunden lang 6 Meter weit wegschauen. Mit Ton, Benachrichtigung, Countdown im Tab und 30, 45 oder 60 Minuten.',
+    'Kostenloser 20-20-20-Timer im Browser: 20 Minuten arbeiten, dann 20 Sekunden lang 6 Meter weit wegschauen. Mit Ton, Benachrichtigung, Countdown im Tab und auf Wunsch längeren Pausen.',
   eyebrow: '20-20-20-Regel Timer',
   headline: 'Der kostenlose 20-20-20-Timer, der dir sagt, wann du wegschauen sollst.',
   intro:
@@ -31,7 +31,7 @@ export const glanceAwayTimerGuideDe: GlanceAwayGuide = {
     '20-20-20 Timer online',
   ],
   publishedAt: '2026-12-11',
-  updatedAt: '2026-12-11',
+  updatedAt: '2026-12-28',
   campaign: 'seo_timer_de',
   hasTimer: true,
   sections: [
@@ -47,7 +47,7 @@ export const glanceAwayTimerGuideDe: GlanceAwayGuide = {
       paragraphs: [
         'Die Studienlage ist dünner, als die Bekanntheit der Regel vermuten lässt. In einer Studie von 2023 bekamen 29 Menschen mit Augenbeschwerden am Computer zwei Wochen lang 20-20-20-Erinnerungen auf ihren Laptop. Ihre Beschwerden und trockene Augen gingen zurück, kamen aber innerhalb einer Woche nach dem Ende der Erinnerungen wieder.',
         'In einer zweiten Studie von 2023 lasen 30 junge Erwachsene 40 Minuten auf einem Tablet, mit 20 Sekunden Pause alle 5, 10 oder 20 Minuten oder ganz ohne Pause. Die Pausen machten bei den Beschwerden keinen messbaren Unterschied.',
-        'Meine Einschätzung: Nimm die Regel als einfache Gedächtnisstütze für regelmäßige Pausen, nicht als Heilmittel. Wenn dir 20 Sekunden zu kurz vorkommen, schau länger weg. Und wenn deine Augen dauerhaft Probleme machen, geh zum Augenarzt. Dieser Timer ist eine Gewohnheitshilfe und ersetzt keinen ärztlichen Rat.',
+        'Meine Einschätzung: Nimm die Regel als einfache Gedächtnisstütze für regelmäßige Pausen, nicht als Heilmittel. Wenn dir 20 Sekunden zu kurz vorkommen, stell 1 oder 5 Minuten Pause ein. Und wenn deine Augen dauerhaft Probleme machen, geh zum Augenarzt. Dieser Timer ist eine Gewohnheitshilfe und ersetzt keinen ärztlichen Rat.',
       ],
     },
     {
@@ -56,11 +56,11 @@ export const glanceAwayTimerGuideDe: GlanceAwayGuide = {
       steps: [
         {
           title: 'Timer starten und weiterarbeiten',
-          text: 'Wähle 20, 30, 45 oder 60 Minuten und drück auf Start. Lass den Tab offen; im Tab-Titel läuft der Countdown mit, so siehst du die Zeit, ohne das Fenster zu wechseln.',
+          text: 'Wähle 20, 30, 45 oder 60 Minuten und eine Pause von 20 Sekunden, 1 Minute oder 5 Minuten. Dann drück auf Start. Lass den Tab offen; im Tab-Titel läuft der Countdown mit, so siehst du die Zeit, ohne das Fenster zu wechseln.',
         },
         {
           title: 'Wegschauen, wenn der Ton kommt',
-          text: 'Such dir etwas weit Entferntes: ein Fenster, das Ende eines Flurs, einen Baum draußen. Lass den Blick dort ruhen, bis die 20 Sekunden vorbei sind.',
+          text: 'Such dir etwas weit Entferntes: ein Fenster, das Ende eines Flurs, einen Baum draußen. Lass den Blick dort ruhen, bis die Pause vorbei ist.',
         },
         {
           title: 'Den Rest des Tages wiederholen',
