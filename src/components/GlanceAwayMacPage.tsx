@@ -310,6 +310,33 @@ export default function GlanceAwayMacPage({ app }: GlanceAwayMacPageProps) {
             </div>
           </div>
 
+          <div className="mt-20 border-t border-slate-950/10 pt-16">
+            <h2 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">{content.fitTitle}</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+              {content.fit.map((group) => (
+                <div key={group.title}>
+                  <h3 className="text-2xl font-bold tracking-tight">{group.title}</h3>
+                  <ul className="mt-5 grid gap-4">
+                    {group.points.map((point) => (
+                      <li key={point} className="grid grid-cols-[1.25rem_1fr] text-base leading-7 text-slate-600">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.65rem] h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: content.accent }}
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <a href={content.compareHref} className={`mt-10 inline-flex items-center gap-2 text-base ${linkClass}`}>
+              {content.compareText}
+              <ArrowRight size={16} className="shrink-0" />
+            </a>
+          </div>
+
           <div className="mt-20 grid gap-8 rounded-[2rem] border border-slate-950/10 bg-slate-50 p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
             <div
               className="flex h-14 w-14 items-center justify-center rounded-full"
