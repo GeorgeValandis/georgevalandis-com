@@ -16,14 +16,14 @@ const inlineLinkClass =
 type StorePosition = 'nav' | 'hero' | 'timer' | 'mid' | 'compare' | 'cta';
 
 /** Static download link; the PHP redirect counts the click per page and position. */
-function storeHref(guide: GlanceAwayGuide, position: StorePosition): string {
+export function storeHref(guide: GlanceAwayGuide, position: StorePosition): string {
   return `${DOWNLOAD_PATH}?campaign=${guide.campaign}&pos=${position}`;
 }
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 /** Renders [text](url) links inside guide copy; internal paths stay in the same tab. */
-function renderInline(text: string, className = inlineLinkClass): ReactNode {
+export function renderInline(text: string, className = inlineLinkClass): ReactNode {
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(INLINE_LINK)) {
@@ -78,7 +78,7 @@ const ctaShot = {
   height: 1002,
 };
 
-function formatDate(isoDate: string): string {
+export function formatDate(isoDate: string): string {
   return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
@@ -87,7 +87,7 @@ function formatDate(isoDate: string): string {
   });
 }
 
-function guideJsonLd(app: AppEntry, guide: GlanceAwayGuide) {
+export function guideJsonLd(app: AppEntry, guide: GlanceAwayGuide) {
   const pageUrl = absoluteUrl(glanceAwayGuidePath(guide.slug));
   const author = { '@type': 'Person', name: 'George Valandis', url: absoluteUrl('/') };
   const howTo = guide.sections.find((section) => section.howTo);
@@ -404,60 +404,6 @@ function MidArticleCta({ guide }: { guide: GlanceAwayGuide }) {
   );
 }
 
-/** One table for every width: rows stack into labelled lists on small screens. */
-function FeatureTable({ guide }: { guide: GlanceAwayGuide }) {
-  const table = guide.featureTable;
-  if (!table) return null;
-  return (
-    <section id={table.id} className="ga-reveal scroll-mt-8 py-14 lg:py-20">
-      <h2 className="max-w-2xl text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-slate-950 sm:text-4xl">
-        {keepTogether(table.title)}
-      </h2>
-      <p className="mt-4 text-base leading-7 text-slate-500">{table.intro}</p>
-      <table className="mt-10 w-full border-collapse text-left text-base leading-6 max-lg:block">
-        <thead className="max-lg:sr-only">
-          <tr>
-            <th scope="col" className="px-4 pb-4 text-sm font-medium text-slate-500">
-              App
-            </th>
-            {table.columns.map((column) => (
-              <th key={column} scope="col" className="px-4 pb-4 text-sm font-medium text-slate-500">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="max-lg:grid max-lg:gap-3">
-          {table.rows.map((row) => (
-            <tr
-              key={row.name}
-              className={`align-top max-lg:block max-lg:rounded-3xl max-lg:p-5 lg:border-t lg:border-slate-950/10 ${
-                row.ours ? '' : 'max-lg:bg-slate-50'
-              }`}
-              style={row.ours ? { backgroundColor: `${ACCENT}1a` } : undefined}
-            >
-              <th scope="row" className="text-xl font-semibold tracking-tight text-slate-950 max-lg:block lg:px-4 lg:py-5 lg:text-lg">
-                {row.name}
-              </th>
-              {row.cells.map((cell, index) => (
-                <td
-                  key={table.columns[index]}
-                  className="text-slate-700 max-lg:mt-3 max-lg:grid max-lg:grid-cols-[6.5rem_1fr] max-lg:gap-3 lg:px-4 lg:py-5"
-                >
-                  <span aria-hidden="true" className="text-sm leading-6 text-slate-500 lg:hidden">
-                    {table.columns[index]}
-                  </span>
-                  <span>{cell}</span>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
-}
-
 function Comparison({ guide }: { guide: GlanceAwayGuide }) {
   if (!guide.comparison) return null;
   return (
@@ -637,7 +583,6 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
             {index === midIndex ? <MidArticleCta guide={guide} /> : null}
           </Fragment>
         ))}
-        <FeatureTable guide={guide} />
         <Comparison guide={guide} />
       </article>
 

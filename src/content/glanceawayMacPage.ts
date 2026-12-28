@@ -17,10 +17,7 @@ export const glanceAwayMacPage = {
   intro:
     'GlanceAway is a break reminder for Mac and iPhone: 20-20-20 eye breaks, a calm full-screen overlay, menu bar controls, and breaks that wait while your camera is on.',
   primaryCta: 'View in the App Store',
-  secondaryCta: 'See the app',
   availability: 'Free with 3 breaks a day. Premium unlocks unlimited breaks for $9.99 a year or $24.99 once.',
-  accent: '#00cfc0',
-  background: 'from-[#ecfff7] via-[#f7fbf8] to-[#eef7ff]',
   primaryKeyword: 'break reminder for Mac',
   secondaryKeywords: [
     'eye break app mac',
@@ -82,9 +79,6 @@ export const glanceAwayMacPage = {
       height: 1337,
     },
   ] satisfies MacScreenshot[],
-  featureTitle: 'A small break reminder for healthier screen habits.',
-  featureIntro:
-    'The app is intentionally simple: set a rhythm, stay in your flow, and let GlanceAway create moments where your eyes can reset.',
   features: [
     {
       title: 'Lives in your Mac menu bar',
@@ -105,21 +99,36 @@ export const glanceAwayMacPage = {
   workflowTitle: 'How GlanceAway fits into your day',
   workflow: [
     {
-      title: 'Choose your rhythm',
-      description:
-        'Start with the classic 20 minute focus and 20 second eye break cadence, or adjust the interval to match your work.',
+      title: 'Work',
+      description: 'The timer runs in your menu bar. 20 minutes is the default, and you can change it.',
+      image: '/apps/glanceaway/art/desk.webp',
+      alt: 'Drawing from the GlanceAway app: a person working on a laptop at a desk.',
+      width: 1536,
+      height: 1293,
     },
     {
-      title: 'Work without babysitting a timer',
-      description:
-        'Let gentle reminders do the timing while you keep reading, coding, writing, studying, or working at your desk.',
+      title: 'Look away',
+      description: 'For 20 seconds the screen goes calm and your eyes get something far away.',
+      image: '/apps/glanceaway/art/lookaway.webp',
+      alt: 'Drawing from the GlanceAway app: a person with a mug looking out of the window.',
+      width: 1536,
+      height: 1024,
     },
     {
-      title: 'Review your progress',
-      description:
-        'Use the stats view to see whether you are actually taking breaks and where your screen routine can improve.',
+      title: 'Stand up',
+      description: 'After an hour of sitting, a longer break gets you out of the chair.',
+      image: '/apps/glanceaway/art/standup.webp',
+      alt: 'Drawing from the GlanceAway app: a person stretching next to a window.',
+      width: 1536,
+      height: 1144,
     },
   ],
+  breakKinds: [
+    { id: 'look', title: 'Look away', text: 'Look at the farthest thing you can see.' },
+    { id: 'move', title: 'Move', text: 'Get up, walk a few steps and stretch.' },
+    { id: 'drink', title: 'Drink', text: 'Drink a few sips of water.' },
+    { id: 'breathe', title: 'Breathe', text: 'Breathe in slowly, then out even slower.' },
+  ] satisfies { id: 'look' | 'move' | 'drink' | 'breathe'; title: string; text: string }[],
   fitTitle: 'Is it the right break reminder for you?',
   fit: [
     {

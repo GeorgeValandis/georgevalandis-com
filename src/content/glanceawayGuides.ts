@@ -76,6 +76,9 @@ export type GlanceAwayGuide = {
   hasTimer?: boolean;
   sections: GuideSection[];
   featureTable?: GuideFeatureTable;
+  /** One need per app, in the order of the feature table; shown as a picker. */
+  picksTitle?: string;
+  picks?: { need: string; app: string; text: string }[];
   comparisonTitle?: string;
   comparisonIntro?: string;
   comparison?: GuideComparisonRow[];
@@ -284,21 +287,39 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         ],
       },
       {
-        heading: 'Which break reminder app for Mac fits you?',
-        bullets: [
-          'Mac and iPhone in one app: GlanceAway. This one is mine. The free version stops at 3 breaks a day, and it only recognizes a call while your camera is on.',
-          'The most automatic pausing: LookAway. It waits for calls, videos, screen sharing, and full-screen games. It is also one of the pricier options.',
-          'A schedule you can shape in detail: Time Out. Several kinds of breaks, themes, and scripts. The current version needs macOS 26.',
-          'A low one-time price and strict breaks: Intermission. $7.99 once, and you can switch skipping off completely.',
-          'Free and open source: Stretchly. It also runs on Windows and Linux. macOS may ask you to confirm the first launch in System Settings.',
-        ],
-      },
-      {
         heading: 'How I compared these apps',
         paragraphs: [
           'I looked at the apps that show up when you search the App Store and Google for 20-20-20, eye break, and break reminder, and checked their official listings and websites in December 2026. I compared what the makers state there and did not test the other apps side by side. Prices and features change, so check before you decide. No app at all yet? The [free 20-20-20 timer](/apps/glanceaway/20-20-20-rule-timer/) runs in your browser.',
           'Full disclosure: GlanceAway is my own app. I built it because I wanted full-screen breaks on my Mac and the same rhythm on my iPhone in one app. I still list the others because one of them may fit you better. Most of them differ less in the timer itself than in how hard the reminder is to ignore and which devices it covers. More about mine: [GlanceAway for Mac](/apps/glanceaway/mac/).',
         ],
+      },
+    ],
+    picksTitle: 'Which break reminder app for Mac fits you?',
+    picks: [
+      {
+        need: 'Mac and iPhone in one app',
+        app: 'GlanceAway',
+        text: 'This one is mine. The free version stops at 3 breaks a day, and it only recognizes a call while your camera is on.',
+      },
+      {
+        need: 'The most automatic pausing',
+        app: 'LookAway',
+        text: 'It waits for calls, videos, screen sharing, and full-screen games. It is also one of the pricier options.',
+      },
+      {
+        need: 'A schedule in every detail',
+        app: 'Time Out',
+        text: 'Several kinds of breaks, themes, and scripts. The current version needs macOS 26.',
+      },
+      {
+        need: 'Low one-time price, strict breaks',
+        app: 'Intermission',
+        text: '$7.99 once, and you can switch skipping off completely.',
+      },
+      {
+        need: 'Free and open source',
+        app: 'Stretchly',
+        text: 'It also runs on Windows and Linux. macOS may ask you to confirm the first launch in System Settings.',
       },
     ],
     featureTable: {
@@ -436,7 +457,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       },
     ],
     midCta: {
-      afterSection: 2,
+      afterSection: 1,
       title: 'Want to try mine first?',
       text: 'GlanceAway runs on iPhone and Mac, shows a full-screen break on Mac, and needs no account.',
     },
