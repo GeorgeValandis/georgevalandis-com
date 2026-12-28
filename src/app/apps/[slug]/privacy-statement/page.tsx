@@ -144,7 +144,7 @@ export default async function AppPrivacyStatementPage({
               </p>
               {app.slug === 'glanceaway' ? (
                 <p>
-                  The optional anonymous feedback survey shown after a cancelled timer session is
+                  The optional feedback survey shown after a cancelled timer session is
                   part of the GlanceAway app flow and opens a form hosted by Tally. This landing
                   page does not send survey answers to Tally. The survey and its data processing are
                   described in the{' '}

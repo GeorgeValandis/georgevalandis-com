@@ -532,7 +532,7 @@ export default function PrivacyStatementContent({
               <p>
                 Diese Datenschutzerklärung gilt für die Hauptwebsite georgevalandis.com. Einzelne
                 Apps können zusätzliche Dienste verwenden. GlanceAway bietet beispielsweise nach
-                dem Abbruch einer aktiven Timer-Session freiwillig einen anonymen, von Tally
+                dem Abbruch einer aktiven Timer-Session freiwillig einen von Tally
                 gehosteten Feedback-Fragebogen an. Die Hauptwebsite sendet keine Antworten an
                 Tally. Einzelheiten stehen in der jeweiligen{' '}
                 <Link
@@ -547,7 +547,7 @@ export default function PrivacyStatementContent({
               <p>
                 This Privacy Statement applies to the main georgevalandis.com website. Individual
                 apps may use additional services. For example, after an active timer session is
-                cancelled, GlanceAway may offer a voluntary anonymous feedback survey hosted by
+                cancelled, GlanceAway may offer a voluntary feedback survey hosted by
                 Tally. The main website does not send survey answers to Tally. Details are provided
                 in the relevant{' '}
                 <Link

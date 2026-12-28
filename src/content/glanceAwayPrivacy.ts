@@ -1,8 +1,8 @@
 export const glanceAwayPrivacyHtml = `
 <h3 class="wp-block-heading"><strong>Privacy Policy for GlanceAway</strong></h3>
 
-<h5 class="wp-block-heading"><strong>Effective Date: October 25, 2026</strong></h5>
-<h5 class="wp-block-heading"><strong>Version: 1.5</strong></h5>
+<h5 class="wp-block-heading"><strong>Effective Date: December 28, 2026</strong></h5>
+<h5 class="wp-block-heading"><strong>Version: 1.6</strong></h5>
 
 <h5 class="wp-block-heading"><strong>Controller</strong></h5>
 <p>Georgios Andi Avenidis<br>Berliner Strasse 235<br>65205 Wiesbaden, Germany<br>Email: <a href="mailto:info@georgevalandis.com">info@georgevalandis.com</a></p>
@@ -28,11 +28,11 @@ export const glanceAwayPrivacyHtml = `
 <p>Apart from these short event parameters, GlanceAway does not send your session history, stored statistics, reminder contents, screen contents from other apps, names, email addresses, precise location, or advertising identifiers to TelemetryDeck. It does not set a custom TelemetryDeck user ID based on your email address or name.</p>
 <p>These analytics are used only to understand product usage, diagnose drop-off points, and improve GlanceAway. The app does not use third-party advertising SDKs and is not designed to track you across apps, websites, or services for advertising purposes.</p>
 
-<h5 class="wp-block-heading"><strong>5. Optional Anonymous Feedback Survey</strong></h5>
-<p>After you cancel an active timer session, GlanceAway may offer a short, optional feedback survey hosted by Tally BV. The survey asks what you wanted to achieve and what made you stop the session.</p>
+<h5 class="wp-block-heading"><strong>5. Optional Feedback Survey</strong></h5>
+<p>After you cancel an active timer session, GlanceAway may offer a short, optional feedback survey hosted by Tally BV. The survey asks what you wanted to achieve and what made you stop the session. You may also leave your email address if you would like a reply; this field is optional.</p>
 <p>GlanceAway does not send your name, email address, account information, device identifier, timer settings, or session history to the survey. The app does not add hidden user identifiers to the survey link. You can answer without providing contact information, and choosing not to participate does not affect the app.</p>
-<p>If you open or submit the survey, Tally processes the answers you provide, a Tally-generated respondent identifier, and technical connection data needed to deliver its website, such as browser information and timestamps, under <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">Tally's privacy policy</a>. Survey answers are used only to understand why sessions are cancelled and to improve GlanceAway. Responses are retained for up to 12 months and then deleted, unless they are no longer needed and deleted sooner or must be retained for a legal reason.</p>
-<p>You can withdraw consent before submitting by closing the survey. After submission, you may contact <a href="mailto:info@georgevalandis.com">info@georgevalandis.com</a> to request access or deletion. Because the survey does not ask for contact information, an individual response can only be located if you provide enough information to identify it without identifying another respondent's response.</p>
+<p>If you open or submit the survey, Tally processes the answers you provide, a Tally-generated respondent identifier, and technical connection data needed to deliver its website, such as browser information and timestamps, under <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">Tally's privacy policy</a>. Survey answers are used only to understand why sessions are cancelled and to improve GlanceAway. If you choose to enter your email address, it is processed on the basis of your consent (Article 6(1)(a) GDPR) and used only to reply to your feedback or ask follow-up questions about it, not for newsletters or advertising. Your answers are then no longer anonymous to the developer. Responses are retained for up to 12 months and then deleted, unless they are no longer needed and deleted sooner or must be retained for a legal reason.</p>
+<p>You can withdraw consent before submitting by closing the survey. After submission, you may withdraw it at any time with effect for the future by contacting <a href="mailto:info@georgevalandis.com">info@georgevalandis.com</a>, and request access or deletion. If you did not leave an email address, an individual response can only be located if you provide enough information to identify it without identifying another respondent's response.</p>
 <p>GlanceAway may record whether the survey invitation was shown, accepted, or dismissed through the product analytics described above. It does not send survey answers to TelemetryDeck.</p>
 
 <h5 class="wp-block-heading"><strong>6. Notifications and Optional Permissions</strong></h5>
