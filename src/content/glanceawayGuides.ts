@@ -145,7 +145,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     navLabel: '20-20-20 timer',
     title: '20-20-20 Rule Timer: Free Online Eye Break Timer',
     description:
-      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and 30, 45 or 60 minute options.',
+      'Free 20-20-20 rule timer in your browser: work for 20 minutes, then look 20 feet away for 20 seconds. With a chime, a countdown in the tab, and longer breaks if you want them.',
     eyebrow: '20-20-20 rule timer',
     headline: 'The free 20-20-20 rule timer that tells you when to look away.',
     intro:
@@ -153,6 +153,8 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
     primaryKeyword: '20 20 20 rule timer',
     secondaryKeywords: [
       '20-20-20 timer online',
+      'eye break timer online',
+      'break timer for work',
       'look away from screen every 20 minutes',
       '20 20 20 rule for eye strain',
       '20 20 20 rule for screen time',
@@ -160,7 +162,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
       '20 20 20 rule reminder',
     ],
     publishedAt: '2026-11-20',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-28',
     campaign: 'seo_timer',
     hasTimer: true,
     alternatePath: '/de/apps/glanceaway/20-20-20-regel-timer/',
@@ -177,7 +179,7 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         paragraphs: [
           'The research is thinner than the rule’s popularity suggests. In one 2023 study, 29 computer users with eye strain got 20-20-20 reminders on their laptops for two weeks. Their eye strain and dry eye symptoms went down, but came back within a week after the reminders stopped.',
           'Another 2023 study had 30 young adults read on a tablet for 40 minutes, with a 20 second break every 5, 10, or 20 minutes, or no break at all. The breaks made no measurable difference to their symptoms, and the authors concluded that 20 second breaks are not supported as a treatment for digital eye strain.',
-          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, look away for longer. And if your eyes keep bothering you, see an eye doctor. This timer is a habit tool, not medical advice.',
+          'My take: treat the rule as an easy way to remember regular breaks, not as a cure. If 20 seconds feels too short, set the timer to a 1 or 5 minute break. And if your eyes keep bothering you, see an eye doctor. This timer is a habit tool, not medical advice.',
         ],
       },
       {
@@ -186,11 +188,11 @@ export const glanceAwayGuides: GlanceAwayGuide[] = [
         steps: [
           {
             title: 'Start the timer and go back to work',
-            text: 'Pick 20, 30, 45 or 60 minutes and press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
+            text: 'Pick 20, 30, 45 or 60 minutes and a break of 20 seconds, 1 minute or 5 minutes, then press start. Keep this tab open; the tab title shows the countdown, so you can check it without switching windows.',
           },
           {
             title: 'Look away when it chimes',
-            text: 'Find something far away: a window, the end of a hallway, a tree outside. Let your eyes rest on it until the 20 seconds are up.',
+            text: 'Find something far away: a window, the end of a hallway, a tree outside. Let your eyes rest on it until the break is over.',
           },
           {
             title: 'Repeat for the rest of the day',
