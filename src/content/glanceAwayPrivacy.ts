@@ -1,7 +1,7 @@
 export const glanceAwayPrivacyHtml = `
 <h3 class="wp-block-heading"><strong>Privacy Policy for GlanceAway</strong></h3>
 
-<h5 class="wp-block-heading"><strong>Effective Date: December 27, 2026</strong></h5>
+<h5 class="wp-block-heading"><strong>Effective Date: December 28, 2026</strong></h5>
 <h5 class="wp-block-heading"><strong>Version: 1.6</strong></h5>
 
 <h5 class="wp-block-heading"><strong>Controller</strong></h5>
