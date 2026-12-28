@@ -2,6 +2,7 @@ import { appSlugs } from '@/content/apps';
 import { appSeoMetadata, supportSeoMetadata } from '@/content/appSeo';
 import { appSupportSlugs } from '@/content/appSupportPages';
 import { blogPosts } from '@/content/blogPosts';
+import { dartsScorerPaths, dartsScorerUpdatedAt } from '@/content/dartsScorerPage';
 import { glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
 import { glanceAwayMacPage, glanceAwayMacPath } from '@/content/glanceawayMacPage';
 import { absoluteUrl, canonicalPath } from '@/lib/seo';
@@ -140,5 +141,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticPages, ...blogPages, ...appPages, ...macPages, ...guidePages, ...supportPages];
+  const toolPages = Object.values(dartsScorerPaths).map((path) =>
+    sitemapEntry(path, {
+      lastModified: dateFromIsoDate(dartsScorerUpdatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })
+  );
+
+  return [...staticPages, ...blogPages, ...appPages, ...toolPages, ...macPages, ...guidePages, ...supportPages];
 }

@@ -120,7 +120,7 @@ export const appSeoMetadata: Record<string, AppSeoMetadata> = {
     searchIntent:
       'Find a ring size finder and converter before buying rings online.',
     group: 'utilities-tools',
-    updatedAt: '2026-05-23',
+    updatedAt: '2026-12-28',
   },
   quitergy: {
     primaryKeyword: 'energy drink tracker',
@@ -152,7 +152,7 @@ export const appSeoMetadata: Record<string, AppSeoMetadata> = {
     searchIntent:
       'Find a local inbox for App Store reviews, customer feedback triage, notes, and lightweight analytics.',
     group: 'utilities-tools',
-    updatedAt: '2026-05-23',
+    updatedAt: '2026-12-28',
   },
   medimemo: {
     primaryKeyword: 'medication reminder app',
@@ -184,7 +184,7 @@ export const appSeoMetadata: Record<string, AppSeoMetadata> = {
     searchIntent:
       'Find a bedtime app blocker that adds a deliberate pause before late-night scrolling apps open.',
     group: 'habits-focus-wellbeing',
-    updatedAt: '2026-05-23',
+    updatedAt: '2026-12-28',
   },
   'darts-scorekeeper': {
     primaryKeyword: 'darts scorekeeper',
@@ -192,7 +192,7 @@ export const appSeoMetadata: Record<string, AppSeoMetadata> = {
     searchIntent:
       'Find a darts scorekeeper and scoreboard for 301, 501, quick visit entry, checkout hints, bust handling, and match stats.',
     group: 'utilities-tools',
-    updatedAt: '2026-05-27',
+    updatedAt: '2026-12-28',
   },
   'padel-scorekeeper': {
     primaryKeyword: 'padel scorekeeper',
@@ -257,7 +257,7 @@ export const supportSeoMetadata: Record<string, { updatedAt: string }> = {
     updatedAt: '2026-06-04',
   },
   'darts-scorekeeper': {
-    updatedAt: '2026-05-27',
+    updatedAt: '2026-12-28',
   },
   'padel-scorekeeper': {
     updatedAt: '2026-09-07',

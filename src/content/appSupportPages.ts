@@ -124,19 +124,19 @@ export const appSupportPages: Record<string, AppSupportPageContent> = {
       {
         title: 'X01 match flow',
         description:
-          'The initial release focuses on 301 and 501 scoring with quick visit entry, bust handling, undo, checkout hints, and two to four players.',
+          'The app focuses on 301 and 501 scoring with quick visit entry, bust handling, undo, checkout hints, and two to four players.',
       },
       {
         title: 'Purchase support',
         description:
-          'The planned Pro model is a one-time lifetime unlock. Purchase and restore behavior will be handled through Apple In-App Purchase after release.',
+          'Purchases and restores are handled by Apple through your App Store account.',
       },
     ],
     faq: [
       {
         question: 'Which darts modes are supported?',
         answer:
-          'The initial version is built for X01 scoring with 301 and 501 match setup.',
+          'The app is built for X01 scoring with 301 and 501 match setup.',
       },
       {
         question: 'Can I undo a wrong score?',
@@ -151,12 +151,12 @@ export const appSupportPages: Record<string, AppSupportPageContent> = {
       {
         question: 'Does it require an account?',
         answer:
-          'No. The app is planned as a local-first match scorer without account setup.',
+          'No. You can score matches without setting up an account.',
       },
       {
-        question: 'How will Pro purchases work?',
+        question: 'How do purchases work?',
         answer:
-          'The planned model is a free download with an optional lifetime Pro unlock through Apple In-App Purchase.',
+          'The app is free to download. Any optional in-app purchases are listed on its App Store page and handled by Apple.',
       },
     ],
     contact:
