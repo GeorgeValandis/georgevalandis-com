@@ -4,6 +4,28 @@ import type { SiteLocale } from '@/lib/siteLocale';
 type LocalizedBlogPost = Pick<BlogPost, 'title' | 'excerpt' | 'content'>;
 
 export const germanBlogPostTranslations: Record<BlogSlug, LocalizedBlogPost> = {
+  'getting-my-apps-found': {
+    title: "Damit meine Apps gefunden werden",
+    excerpt:
+      "Ein erster Newsletter, eine kleine Reddit-Community und ein paar kostenlose Werkzeuge. Woran ich in den letzten Wochen gearbeitet habe.",
+    content: [
+      { type: 'paragraph', text: "Hallo zusammen," },
+      { type: 'paragraph', text: "eine App zu bauen ist für mich inzwischen der einfache Teil. Dass Leute sie finden, ist es nicht. Daran habe ich zuletzt gearbeitet." },
+      { type: 'paragraph', text: "Letzten Sonntag habe ich die erste Ausgabe von [After Work](/after-work/) verschickt, meinem Newsletter auf Englisch. Einige hatten sich schon vor einer Weile angemeldet und nie etwas von mir gehört. Tut mir leid." },
+      { type: 'paragraph', text: "Außerdem habe ich auf Reddit eine kleine Community gestartet, [r/TalkToAgents](https://www.reddit.com/r/TalkToAgents/), für Leute, die mit ihren KI-Agenten sprechen, statt zu tippen." },
+      { type: 'paragraph', text: "Darum geht es auch in meiner nächsten App. Swush läuft auf dem Mac, und ich spreche damit mit Claude Code und Codex. Diesen Monat habe ich in einem Chat etwas markiert, meine Antwort diktiert, und sie landete im Chat daneben. Das ist inzwischen behoben." },
+      { type: 'heading', text: "Darum geht es gerade:" },
+      {
+        type: 'list',
+        items: [
+          "Kostenlose Werkzeuge im Browser: ein [Timer für Augenpausen](/de/apps/glanceaway/20-20-20-regel-timer/) und ein [Darts-Zähler](/de/darts-zaehler/).",
+          "Eine neue [Mac-Seite für GlanceAway](/apps/glanceaway/mac/) auf Englisch, die endlich so aussieht wie die App.",
+          "Swush für eine erste Beta fertig machen. Leser von After Work bekommen sie zuerst.",
+        ],
+      },
+      { type: 'paragraph', text: "Bis zum nächsten Mal, George" },
+    ],
+  },
   'finding-a-better-rhythm-while-the-app-list-keeps-growing': {
     title: 'Einen besseren Rhythmus finden, während die App-Liste wächst',
     excerpt:

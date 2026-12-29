@@ -4,6 +4,7 @@ export type BlogContentBlock =
   | { type: 'list'; items: string[] };
 
 export const blogSlugs = [
+  'getting-my-apps-found',
   'finding-a-better-rhythm-while-the-app-list-keeps-growing',
   'juggling-7-apps-taking-a-breath-and-creating-more-long-form-content',
   'focus-on-marketing',
@@ -26,6 +27,31 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'getting-my-apps-found',
+    title: "Getting My Apps Found",
+    date: 'December 29, 2026',
+    publishedAt: '2026-12-29',
+    excerpt:
+      "A first newsletter, a small Reddit community and a few free tools. What I've been doing these past weeks.",
+    content: [
+      { type: 'paragraph', text: "Hey friends," },
+      { type: 'paragraph', text: "Building an app is the easy part for me now. Getting people to find it isn't. So that's what I've been working on lately." },
+      { type: 'paragraph', text: "Last Sunday I sent the first issue of [After Work](/after-work/), my newsletter. Some people had signed up a while ago and never heard from me. Sorry about that." },
+      { type: 'paragraph', text: "I also started a small community on Reddit, [r/TalkToAgents](https://www.reddit.com/r/TalkToAgents/), for people who talk to their AI agents instead of typing." },
+      { type: 'paragraph', text: "That's what my next app is about too. Swush is for the Mac, and I use it to talk to Claude Code and Codex. This month I highlighted something in one chat, dictated my reply, and it landed in the chat next to it. That's fixed now." },
+      { type: 'heading', text: "So right now, it is all about:" },
+      {
+        type: 'list',
+        items: [
+          "Free tools in the browser: an [eye break timer](/apps/glanceaway/20-20-20-rule-timer/) and a [darts scorer](/apps/darts-scorekeeper/online-scorer/).",
+          "A new [Mac page for GlanceAway](/apps/glanceaway/mac/) that finally looks like the app.",
+          "Getting Swush ready for a first beta. After Work readers get it first.",
+        ],
+      },
+      { type: 'paragraph', text: "Until next time, George" },
+    ],
+  },
   {
     slug: 'finding-a-better-rhythm-while-the-app-list-keeps-growing',
     title: 'Finding a Better Rhythm While the App List Keeps Growing',

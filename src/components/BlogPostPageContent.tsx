@@ -6,6 +6,35 @@ import type { SiteLocale } from '@/lib/siteLocale';
 import { localizedPath } from '@/lib/siteLocale';
 import { ArrowLeft, Calendar } from 'lucide-react';
 import Link from 'next/link';
+import { Fragment, type ReactNode } from 'react';
+
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const inlineLinkClass = 'text-white underline underline-offset-4 hover:text-gray-200';
+
+/** Renders [text](url) links inside post copy; external links open in a new tab. */
+function renderInline(text: string): ReactNode {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const [whole, label, url] = match;
+    const index = match.index ?? 0;
+    if (index > last) parts.push(text.slice(last, index));
+    const external = /^https?:\/\//.test(url);
+    parts.push(
+      <a
+        key={`${index}-${url}`}
+        href={url}
+        className={inlineLinkClass}
+        {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+      >
+        {label}
+      </a>
+    );
+    last = index + whole.length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts.length === 1 ? parts[0] : <Fragment>{parts}</Fragment>;
+}
 
 function renderBlock(block: BlogContentBlock, index: number) {
   if (block.type === 'heading') {
@@ -20,7 +49,7 @@ function renderBlock(block: BlogContentBlock, index: number) {
     return (
       <ul key={index} className="list-disc pl-6 space-y-2 text-gray-300 leading-relaxed mb-6">
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInline(item)}</li>
         ))}
       </ul>
     );
@@ -28,7 +57,7 @@ function renderBlock(block: BlogContentBlock, index: number) {
 
   return (
     <p key={index} className="text-gray-300 leading-relaxed mb-5">
-      {block.text}
+      {renderInline(block.text)}
     </p>
   );
 }
