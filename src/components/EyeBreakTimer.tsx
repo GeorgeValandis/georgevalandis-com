@@ -1,14 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Bell, Check, Droplet, Footprints, Pause, Play, RotateCcw, Volume2, VolumeX, Wind } from 'lucide-react';
+import Image from 'next/image';
+import { type CSSProperties, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import app from './glanceaway-app/app.module.css';
+import styles from './glanceaway-app/timer.module.css';
+import { APP_ICON, Arc, BreakArtwork } from './glanceaway-app/ui';
 
 const FOCUS_OPTIONS = [20, 30, 45, 60] as const;
 const BREAK_OPTIONS = [20, 60, 300] as const;
 /** A break that ended this long ago was missed (laptop asleep, tab frozen), so it does not count. */
 const MISSED_BREAK_GRACE_SECONDS = 10;
 const TICK_MS = 250;
-const RING_RADIUS = 92;
-const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+/** How long "break complete" stays before the page returns to the running timer. */
+const DONE_SCREEN_MS = 6000;
+const GOAL_PILLS = 6;
 const BREAKS_STORAGE_KEY = 'glanceaway-timer-breaks';
 const BREAKS_EVENT = 'glanceaway-timer-breaks';
 
@@ -22,16 +28,21 @@ type FocusMinutes = (typeof FOCUS_OPTIONS)[number];
 type BreakSeconds = (typeof BREAK_OPTIONS)[number];
 type TimerLocale = 'en' | 'de';
 
-export type EyeBreakPhase = Phase;
+type BreakKind = 'look' | 'move' | 'drink' | 'breathe';
 
 type EyeBreakTimerProps = {
-  accent: string;
-  /** Download link for the app line under the timer. */
+  /** Download link for the quiet app line under the timer. */
   storeHref?: string;
-  /** Lets the page react to breaks (the hero horizon lights up). */
-  onPhaseChange?: (phase: Phase) => void;
   locale?: TimerLocale;
 };
+
+/** Longer breaks change what they ask for, like the breaks in the app. */
+const BREAK_STEPS: Record<BreakSeconds, BreakKind[]> = {
+  20: ['look'],
+  60: ['move', 'look'],
+  300: ['move', 'drink', 'breathe', 'look'],
+};
+const STEP_ICONS = { move: Footprints, drink: Droplet, breathe: Wind };
 
 const formatBreak = (seconds: number) => (seconds < 60 ? `${seconds} s` : `${seconds / 60} min`);
 
@@ -46,19 +57,31 @@ const STRINGS = {
     resume: 'Resume',
     pause: 'Pause',
     reset: 'Reset',
-    breakStatus: 'Look at something 20 feet away',
-    focusStatus: 'Until your next break',
-    idleStatus: (minutes: number, length: string) => `${minutes} min focus, ${length} break`,
-    breaksToday: (count: number) => (count === 1 ? '1 break today.' : `${count} breaks today.`),
+    ready: 'Ready',
+    breaksToday: (count: number) => (count === 1 ? '1 break today' : `${count} breaks today`),
+    notify: 'Notify me',
     notifyOn: 'Notifications on',
-    notifyBlocked: 'Notifications blocked in this browser',
-    notifyAsk: 'Notify me at breaks',
+    notifyBlocked: 'Notifications blocked',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
     intervalGroup: 'Time between breaks',
     breakGroup: 'Break length',
+    intervalShort: 'Every',
     breakShort: 'Break',
-    tryBreak: (length: string) => `Try a ${length} break now`,
-    storeLine: 'Get eye break reminders on iPhone and Mac',
-    storeButton: 'Get GlanceAway for iPhone and Mac',
+    tryBreak: 'Try a break now',
+    resetTitle: { 20: '20-SECOND RESET', 60: '1-MINUTE RESET', 300: '5-MINUTE RESET' },
+    steps: {
+      look: ['Look at the farthest thing you can see', 'A window is ideal'],
+      move: ['Get up, walk a few steps and stretch', 'Leave the screen for a moment'],
+      drink: ['Drink a few sips of water', 'Take your time'],
+      breathe: ['Breathe in slowly, then out even slower', 'Let your shoulders drop'],
+    },
+    skip: 'Skip break',
+    doneTitle: 'BREAK COMPLETE',
+    done: 'Reset complete',
+    doneText: 'Your eyes had a moment to refocus.',
+    continue: 'Continue',
+    storeLine: 'No open tab needed: GlanceAway for iPhone and Mac',
   },
   de: {
     notifyTitle: 'Zeit, wegzuschauen',
@@ -68,21 +91,33 @@ const STRINGS = {
     paused: 'Pausiert',
     start: 'Start',
     resume: 'Weiter',
-    pause: 'Pause',
+    pause: 'Anhalten',
     reset: 'Zurücksetzen',
-    breakStatus: 'Schau 6 Meter weit weg',
-    focusStatus: 'Bis zur nächsten Pause',
-    idleStatus: (minutes: number, length: string) => `${minutes} min Fokus, ${length} Pause`,
-    breaksToday: (count: number) => (count === 1 ? '1 Pause heute.' : `${count} Pausen heute.`),
-    notifyOn: 'Benachrichtigungen an',
-    notifyBlocked: 'Benachrichtigungen in diesem Browser blockiert',
-    notifyAsk: 'Bei Pausen benachrichtigen',
+    ready: 'Bereit',
+    breaksToday: (count: number) => (count === 1 ? '1 Pause heute' : `${count} Pausen heute`),
+    notify: 'Benachrichtigen',
+    notifyOn: 'Benachrichtigung an',
+    notifyBlocked: 'Benachrichtigung blockiert',
+    soundOn: 'Ton an',
+    soundOff: 'Ton aus',
     intervalGroup: 'Zeit zwischen den Pausen',
     breakGroup: 'Länge der Pause',
+    intervalShort: 'Alle',
     breakShort: 'Pause',
-    tryBreak: (length: string) => `Jetzt ${length} Pause testen`,
-    storeLine: 'Augenpausen-Erinnerungen auf iPhone und Mac',
-    storeButton: 'GlanceAway für iPhone und Mac',
+    tryBreak: 'Pause ausprobieren',
+    resetTitle: { 20: '20 SEKUNDEN PAUSE', 60: '1 MINUTE PAUSE', 300: '5 MINUTEN PAUSE' },
+    steps: {
+      look: ['Schau auf das Entfernteste, das du siehst', 'Am besten aus dem Fenster'],
+      move: ['Steh auf, geh ein paar Schritte, streck dich', 'Kurz weg vom Bildschirm'],
+      drink: ['Trink ein paar Schlucke Wasser', 'Lass dir Zeit'],
+      breathe: ['Atme langsam ein und noch langsamer aus', 'Lass die Schultern sinken'],
+    },
+    skip: 'Pause überspringen',
+    doneTitle: 'PAUSE GESCHAFFT',
+    done: 'Geschafft',
+    doneText: 'Deine Augen hatten einen Moment Ruhe.',
+    continue: 'Weiter',
+    storeLine: 'Auch ohne offenen Tab: GlanceAway für iPhone und Mac',
   },
 } as const;
 
@@ -198,7 +233,7 @@ function startTicker(onTick: () => void): () => void {
   };
 }
 
-export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale = 'en' }: EyeBreakTimerProps) {
+export default function EyeBreakTimer({ storeHref, locale = 'en' }: EyeBreakTimerProps) {
   const text = STRINGS[locale];
   const [focusMinutes, setFocusMinutes] = useState<FocusMinutes>(20);
   const [breakSeconds, setBreakSeconds] = useState<BreakSeconds>(20);
@@ -210,6 +245,12 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
   const [answeredPermission, setAnsweredPermission] = useState<NotifyState | null>(null);
   const notifyState = answeredPermission ?? browserPermission;
 
+  const [sound, setSound] = useState(true);
+  const [justDone, setJustDone] = useState(false);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  /** A break tried before pressing start returns to the stopped timer. */
+  const tryoutRef = useRef(false);
   const deadlineRef = useRef<number | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
   const originalTitleRef = useRef<string | null>(null);
@@ -231,6 +272,19 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
     [breakSeconds, focusSeconds]
   );
 
+  const stop = useCallback(() => {
+    deadlineRef.current = null;
+    setPhase('idle');
+    setPaused(false);
+    setRemaining(focusSeconds);
+  }, [focusSeconds]);
+
+  const leaveBreak = useCallback(() => {
+    if (tryoutRef.current) stop();
+    else startPhase('focus');
+    tryoutRef.current = false;
+  }, [startPhase, stop]);
+
   // Tick against the wall clock; the worker keeps ticking in background tabs.
   useEffect(() => {
     if (!running) return;
@@ -246,13 +300,14 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
 
       if (phase === 'focus') {
         startPhase('break');
-        void playChime(audioRef.current, [660, 880]);
+        if (sound) void playChime(audioRef.current, [660, 880]);
         notifyBreak(text, breakSeconds);
       } else {
-        startPhase('focus');
-        void playChime(audioRef.current, [880, 660]);
+        leaveBreak();
+        if (sound) void playChime(audioRef.current, [880, 660]);
         if (left > -MISSED_BREAK_GRACE_SECONDS) {
           addBreakToday();
+          setJustDone(true);
         }
       }
     };
@@ -264,11 +319,22 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
       stopTicker();
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [running, phase, startPhase, text, breakSeconds]);
+  }, [running, phase, startPhase, leaveBreak, text, breakSeconds, sound]);
 
   useEffect(() => {
-    onPhaseChange?.(phase);
-  }, [phase, onPhaseChange]);
+    if (!justDone) return;
+    const timer = window.setTimeout(() => setJustDone(false), DONE_SCREEN_MS);
+    return () => window.clearTimeout(timer);
+  }, [justDone]);
+
+  // The break covers the whole page; a modal dialog also keeps focus and Escape in one place.
+  const showBreak = phase === 'break' || justDone;
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (showBreak && !dialog.open) dialog.showModal();
+    if (!showBreak && dialog.open) dialog.close();
+  }, [showBreak]);
 
   // Countdown in the tab title, restored when the timer stops.
   useEffect(() => {
@@ -323,17 +389,16 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
     }
   };
 
-  const handleReset = () => {
-    deadlineRef.current = null;
-    setPhase('idle');
-    setPaused(false);
-    setRemaining(focusSeconds);
-  };
-
   const handleTryBreak = () => {
     ensureAudio();
-    void playChime(audioRef.current, [660, 880]);
+    if (sound) void playChime(audioRef.current, [660, 880]);
+    tryoutRef.current = phase === 'idle';
     startPhase('break');
+  };
+
+  const handleLeaveBreak = () => {
+    if (justDone) setJustDone(false);
+    else leaveBreak();
   };
 
   const handleNotify = () => {
@@ -350,189 +415,138 @@ export default function EyeBreakTimer({ accent, storeHref, onPhaseChange, locale
   };
 
   const primaryLabel = phase === 'idle' ? text.start : paused ? text.resume : text.pause;
-  const statusLabel =
-    phase === 'break'
-      ? text.breakStatus
-      : phase === 'focus'
-        ? paused
-          ? text.paused
-          : text.focusStatus
-        : text.idleStatus(focusMinutes, formatBreak(breakSeconds));
-  const isBreak = phase === 'break';
-  const breakLead = text.breaksToday(breaksDone);
+  const idle = phase === 'idle';
+  const steps = BREAK_STEPS[breakSeconds];
+  const step = steps[Math.min(steps.length - 1, Math.floor((phase === 'break' ? progress : 0) * steps.length))];
+  const StepIcon = step === 'look' ? null : STEP_ICONS[step];
+  const [instruction, hint] = text.steps[step];
   const notifyLabel =
-    notifyState === 'granted' ? text.notifyOn : notifyState === 'denied' ? text.notifyBlocked : text.notifyAsk;
+    notifyState === 'granted' ? text.notifyOn : notifyState === 'denied' ? text.notifyBlocked : text.notify;
 
   return (
-    <div
-      className="relative overflow-hidden rounded-[2.25rem] px-7 py-8 text-white shadow-[0_40px_100px_rgba(2,12,18,0.45)] backdrop-blur-2xl transition-colors duration-[1600ms] sm:px-10 sm:py-10"
-      style={{ backgroundColor: isBreak ? 'rgba(8,36,42,0.62)' : 'rgba(8,28,36,0.55)' }}
-    >
-      <div className="flex flex-col items-center">
-        <div
-          role="group"
-          aria-label={text.intervalGroup}
-          className={`mb-3 inline-flex rounded-full bg-white/[0.08] p-1 transition-opacity duration-300 ${
-            phase === 'idle' ? 'opacity-100' : 'opacity-35'
-          }`}
-        >
-          {FOCUS_OPTIONS.map((minutes) => {
-            const selected = minutes === focusMinutes;
-            return (
-              <button
-                key={minutes}
-                type="button"
-                aria-pressed={selected}
-                disabled={phase !== 'idle'}
-                onClick={() => handleChooseFocus(minutes)}
-                className={`h-9 w-[3.75rem] cursor-pointer sm:w-20 rounded-full text-sm font-semibold transition-colors duration-200 active:scale-[0.96] disabled:cursor-default disabled:active:scale-100 ${
-                  selected ? 'bg-white text-slate-950' : 'text-white/75 hover:text-white'
-                }`}
-              >
-                {minutes} min
-              </button>
-            );
-          })}
-        </div>
+    <div className={`${app.dark} ${styles.timer}`}>
+      <div className={styles.status}>
+        <span aria-live="polite">
+          <i data-on={running} />
+          {idle ? text.ready : paused ? text.paused : text.titleFocus}
+        </span>
+        <span className="text-(--soft)">{text.breaksToday(breaksDone)}</span>
+      </div>
 
-        <div
-          role="group"
-          aria-label={text.breakGroup}
-          className={`mb-7 flex items-center gap-1 text-sm transition-opacity duration-300 ${
-            phase === 'idle' ? 'opacity-100' : 'opacity-35'
-          }`}
-        >
-          <span className="mr-1 text-white/75" aria-hidden="true">
-            {text.breakShort}
-          </span>
-          {BREAK_OPTIONS.map((seconds) => {
-            const selected = seconds === breakSeconds;
-            return (
-              <button
-                key={seconds}
-                type="button"
-                aria-pressed={selected}
-                disabled={phase !== 'idle'}
-                onClick={() => setBreakSeconds(seconds)}
-                className={`h-9 cursor-pointer whitespace-nowrap rounded-full px-3 font-semibold transition-colors duration-200 active:scale-[0.96] disabled:cursor-default disabled:active:scale-100 ${
-                  selected ? 'bg-white/20 text-white' : 'text-white/75 hover:text-white'
-                }`}
-              >
-                {formatBreak(seconds)}
-              </button>
-            );
-          })}
-        </div>
+      <p className={styles.clock} role="timer" aria-live="off">
+        {formatTime(phase === 'focus' ? remaining : focusSeconds)}
+      </p>
 
-        <div className="relative h-60 w-60 sm:h-72 sm:w-72">
-          <div
-            className={`absolute inset-6 rounded-full blur-2xl transition-opacity duration-1000 ${
-              isBreak ? 'ga-breathe opacity-100' : 'opacity-0'
-            }`}
-            style={{ backgroundColor: `${accent}55` }}
-          />
-          <svg viewBox="0 0 200 200" className="relative h-full w-full -rotate-90" aria-hidden="true">
-            <circle cx="100" cy="100" r={RING_RADIUS} fill="none" stroke="rgba(255,255,255,0.10)" strokeWidth="6" />
-            <circle
-              cx="100"
-              cy="100"
-              r={RING_RADIUS}
-              fill="none"
-              stroke={accent}
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray={RING_LENGTH}
-              strokeDashoffset={RING_LENGTH * (1 - progress)}
-              style={{ transition: 'stroke-dashoffset 300ms linear', filter: `drop-shadow(0 0 6px ${accent}aa)` }}
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <p
-              className="text-6xl font-semibold tabular-nums tracking-[-0.04em] text-white sm:text-7xl"
-              role="timer"
-              aria-live="off"
-            >
-              {formatTime(phase === 'idle' ? focusSeconds : remaining)}
-            </p>
-            <p className="mt-2 text-sm font-medium text-white/80" aria-live="polite">
-              {statusLabel}
-            </p>
-          </div>
-        </div>
+      <div className={styles.eye} data-running={running}>
+        <Arc progress={phase === 'focus' ? progress : 0} width={5} />
+        <Image src={APP_ICON} alt="" width={256} height={256} priority />
+      </div>
 
-        <div className="mt-8 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrimary}
-            className="inline-flex h-12 w-32 cursor-pointer items-center justify-center rounded-full bg-white text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-white/90 active:scale-[0.96]"
-          >
-            {primaryLabel}
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={phase === 'idle'}
-            className="inline-flex h-12 w-28 cursor-pointer items-center justify-center rounded-full bg-white/[0.08] text-sm font-semibold text-white transition hover:bg-white/[0.14] active:scale-[0.96] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white/[0.08] disabled:active:scale-100"
-          >
-            {text.reset}
-          </button>
-        </div>
+      <div className={styles.pills} aria-hidden="true">
+        {Array.from({ length: GOAL_PILLS }, (_, index) => (
+          <i key={index} data-on={index < breaksDone} />
+        ))}
+      </div>
 
-        <button
-          type="button"
-          onClick={handleTryBreak}
-          disabled={isBreak}
-          className="mt-4 cursor-pointer text-sm font-medium text-white/75 underline-offset-4 transition hover:text-white hover:underline active:scale-[0.97] disabled:cursor-default disabled:opacity-0"
-        >
-          {text.tryBreak(formatBreak(breakSeconds))}
-        </button>
-
-        {/* Fixed height: the switch appears after mount without moving anything. */}
-        <div className="mt-2 flex h-6 items-center justify-center">
-          {notifyState !== 'unsupported' ? (
+      <div className={styles.options} data-locked={!idle}>
+        <div role="group" aria-label={text.intervalGroup}>
+          <span aria-hidden="true">{text.intervalShort}</span>
+          {FOCUS_OPTIONS.map((minutes) => (
             <button
+              key={minutes}
               type="button"
-              onClick={handleNotify}
-              disabled={notifyState !== 'default'}
-              className="ga-rise inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-white/75 underline-offset-4 transition hover:text-white hover:underline active:scale-[0.97] disabled:cursor-default disabled:no-underline disabled:hover:text-white/75 disabled:active:scale-100"
+              aria-pressed={minutes === focusMinutes}
+              disabled={!idle}
+              onClick={() => handleChooseFocus(minutes)}
             >
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full transition-colors duration-300"
-                style={{ backgroundColor: notifyState === 'granted' ? accent : 'rgba(255,255,255,0.35)' }}
-              />
-              {notifyLabel}
+              {minutes} min
             </button>
-          ) : null}
+          ))}
         </div>
+        <div role="group" aria-label={text.breakGroup}>
+          <span aria-hidden="true">{text.breakShort}</span>
+          {BREAK_OPTIONS.map((seconds) => (
+            <button
+              key={seconds}
+              type="button"
+              aria-pressed={seconds === breakSeconds}
+              disabled={!idle}
+              onClick={() => setBreakSeconds(seconds)}
+            >
+              {formatBreak(seconds)}
+            </button>
+          ))}
+        </div>
+      </div>
 
-        {storeHref ? (
-          <div className="mt-5 flex min-h-[5.5rem] max-w-sm flex-col items-center justify-center text-center text-sm leading-6 text-white/80">
-            {breaksDone === 0 ? (
-              <a
-                href={storeHref}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white active:opacity-60"
-              >
-                {text.storeLine}
-              </a>
-            ) : (
-              <div key="done" className="ga-rise flex flex-col items-center gap-3">
-                <span>{breakLead}</span>
-                <a
-                  href={storeHref}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-white/90 active:scale-[0.96]"
-                >
-                  {text.storeButton}
-                </a>
-              </div>
-            )}
-          </div>
+      <div className={styles.controls}>
+        <button type="button" onClick={handlePrimary} className={`${app.button} ${app.primary} flex-1`}>
+          {running ? <Pause size={18} fill="currentColor" strokeWidth={0} /> : <Play size={18} fill="currentColor" strokeWidth={0} />}
+          {primaryLabel}
+        </button>
+        {idle ? null : (
+          <button type="button" onClick={stop} aria-label={text.reset} title={text.reset} className={`${app.button} ${app.quiet} !w-14 !px-0`}>
+            <RotateCcw size={18} />
+          </button>
+        )}
+      </div>
+
+      <div className={styles.extras}>
+        <button type="button" onClick={handleTryBreak}>
+          {text.tryBreak}
+        </button>
+        <button type="button" onClick={() => setSound((on) => !on)}>
+          {sound ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+          {sound ? text.soundOn : text.soundOff}
+        </button>
+        {notifyState !== 'unsupported' ? (
+          <button type="button" onClick={handleNotify} disabled={notifyState !== 'default'}>
+            <Bell size={16} aria-hidden="true" />
+            {notifyLabel}
+          </button>
         ) : null}
       </div>
+
+      {storeHref ? (
+        <a href={storeHref} target="_blank" rel="nofollow noopener noreferrer" className={styles.appLine}>
+          {text.storeLine}
+        </a>
+      ) : null}
+
+      <dialog
+        ref={dialogRef}
+        aria-label={text.titleBreak}
+        className={`${app.dark} ${styles.break}`}
+        style={{ '--kind': justDone ? 'var(--look)' : `var(--${step})` } as CSSProperties}
+        onCancel={(event) => {
+          event.preventDefault();
+          handleLeaveBreak();
+        }}
+      >
+        <p className={styles.breakTitle}>{justDone ? text.doneTitle : text.resetTitle[breakSeconds]}</p>
+        <div className={styles.art} key={step}>
+          {StepIcon && !justDone ? <StepIcon strokeWidth={1.7} aria-hidden="true" /> : <BreakArtwork />}
+        </div>
+        <div className={styles.ring}>
+          <Arc progress={justDone ? 1 : progress} width={5} dot />
+          <span>
+            {justDone ? (
+              <Check strokeWidth={3} aria-hidden="true" />
+            ) : breakSeconds < 60 ? (
+              Math.max(1, Math.ceil(remaining))
+            ) : (
+              formatTime(remaining)
+            )}
+          </span>
+        </div>
+        <p className={styles.instruction} aria-live="polite">
+          {justDone ? text.done : instruction}
+        </p>
+        <p className={styles.hint}>{justDone ? text.doneText : hint}</p>
+        <button type="button" onClick={handleLeaveBreak} className={`${app.button} ${justDone ? app.primary : styles.skip}`}>
+          {justDone ? text.continue : text.skip}
+        </button>
+      </dialog>
     </div>
   );
 }

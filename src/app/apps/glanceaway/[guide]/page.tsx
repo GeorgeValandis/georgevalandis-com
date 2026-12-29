@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import GlanceAwayComparePage from '@/components/GlanceAwayComparePage';
 import GlanceAwayGuidePage from '@/components/GlanceAwayGuidePage';
+import GlanceAwayTimerPage from '@/components/GlanceAwayTimerPage';
 import { getAppBySlug } from '@/content/apps';
 import { getGlanceAwayGuide, glanceAwayGuidePath, glanceAwayGuides } from '@/content/glanceawayGuides';
 import { canonicalPath, localizedAlternates } from '@/lib/seo';
@@ -72,6 +73,10 @@ export default async function GlanceAwayGuideRoute({ params }: GuideRouteProps) 
 
   if (guide.featureTable) {
     return <GlanceAwayComparePage app={app} guide={guide} />;
+  }
+
+  if (guide.hasTimer) {
+    return <GlanceAwayTimerPage app={app} guide={guide} />;
   }
 
   return <GlanceAwayGuidePage app={app} guide={guide} />;

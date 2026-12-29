@@ -5,7 +5,7 @@ import { Check, ExternalLink, Footprints, Pause } from 'lucide-react';
 import Image from 'next/image';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './app.module.css';
-import { BreakArtwork } from './ui';
+import { Arc, BreakArtwork } from './ui';
 
 const BREAK_SECONDS = 20;
 const SKIP_HOLD_MS = 3000;
@@ -13,31 +13,6 @@ const SESSION_SECONDS = 20 * 60;
 const SESSION_START = 14 * 60 + 18;
 
 type Phase = 'work' | 'break' | 'done';
-
-function Arc({ progress, width, dot = false }: { progress: number; width: number; dot?: boolean }) {
-  const radius = 50 - width / 2;
-  const length = 2 * Math.PI * radius;
-  const angle = progress * 2 * Math.PI;
-  return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--track)" strokeWidth={width} />
-      <circle
-        cx="50"
-        cy="50"
-        r={radius}
-        fill="none"
-        stroke="#2bc39c"
-        strokeWidth={width}
-        strokeLinecap="round"
-        strokeDasharray={length}
-        strokeDashoffset={length * (1 - progress)}
-      />
-      {dot && progress > 0.01 && progress < 1 ? (
-        <circle cx={50 + radius * Math.cos(angle)} cy={50 + radius * Math.sin(angle)} r="4" fill="#fff" />
-      ) : null}
-    </svg>
-  );
-}
 
 /** Hero whose Mac display runs GlanceAway: a ticking session and, on request, a real 20-second break. */
 export default function MacHero({

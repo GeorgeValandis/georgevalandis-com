@@ -82,7 +82,6 @@ export default function GlanceAwayLandingPage({ app, content }: { app: AppEntry;
         }
         navHref={storeLink}
         heroHref={storeLink}
-        timerHref={storeLink}
         phone={heroPhone}
       />
 
