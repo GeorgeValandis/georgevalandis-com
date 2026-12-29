@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import GlanceAwayGuidePage from '@/components/GlanceAwayGuidePage';
+import GlanceAwayTimerPage from '@/components/GlanceAwayTimerPage';
 import { getAppBySlug } from '@/content/apps';
 import { glanceAwayGuidePagePath } from '@/content/glanceawayGuides';
 import { glanceAwayTimerGuideDe as guide } from '@/content/glanceawayGuidesDe';
@@ -49,5 +49,5 @@ export default function GermanTimerGuideRoute() {
     notFound();
   }
 
-  return <GlanceAwayGuidePage app={app} guide={guide} />;
+  return <GlanceAwayTimerPage app={app} guide={guide} />;
 }

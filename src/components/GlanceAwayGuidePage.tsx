@@ -640,12 +640,9 @@ export default function GlanceAwayGuidePage({ app, guide }: { app: AppEntry; gui
         headline={keepTogether(guide.headline)}
         intro={renderInline(guide.intro, darkInlineLinkClass)}
         byline={text.byline(formatDate(guide.updatedAt, locale))}
-        hasTimer={guide.hasTimer}
-        locale={locale}
         navLabel={text.nav}
         navHref={storeHref(guide, 'nav')}
         heroHref={storeHref(guide, 'hero')}
-        timerHref={storeHref(guide, 'timer')}
         phone={iphoneShot}
       />
 

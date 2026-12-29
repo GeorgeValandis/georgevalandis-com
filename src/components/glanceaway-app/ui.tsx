@@ -31,15 +31,43 @@ export function BreakArtwork({ className = '' }: { className?: string }) {
   );
 }
 
+/** Progress ring of the app; with `dot` a bright point marks the current position. */
+export function Arc({ progress, width, dot = false }: { progress: number; width: number; dot?: boolean }) {
+  const radius = 50 - width / 2;
+  const length = 2 * Math.PI * radius;
+  const angle = progress * 2 * Math.PI;
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--track)" strokeWidth={width} />
+      <circle
+        cx="50"
+        cy="50"
+        r={radius}
+        fill="none"
+        stroke="var(--kind, #2bc39c)"
+        strokeWidth={width}
+        strokeLinecap="round"
+        strokeDasharray={length}
+        strokeDashoffset={length * (1 - progress)}
+      />
+      {dot && progress > 0.01 && progress < 1 ? (
+        <circle cx={50 + radius * Math.cos(angle)} cy={50 + radius * Math.sin(angle)} r="4" fill="#fff" />
+      ) : null}
+    </svg>
+  );
+}
+
 export function AppHeader({
   title,
   href,
   storeHref,
+  storeLabel = 'Get the app',
   nofollow = false,
 }: {
   title: string;
   href: string;
   storeHref?: string;
+  storeLabel?: string;
   nofollow?: boolean;
 }) {
   return (
@@ -57,7 +85,7 @@ export function AppHeader({
           rel={`${nofollow ? 'nofollow ' : ''}noopener noreferrer`}
           className={`${styles.button} ${styles.quiet} !h-11 !rounded-2xl !px-4 !text-sm`}
         >
-          Get the app
+          {storeLabel}
           <ExternalLink size={14} />
         </a>
       ) : null}
@@ -95,12 +123,14 @@ export function ClosingCta({
   title,
   text,
   storeHref,
+  storeLabel = 'View in the App Store',
   nofollow = false,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   text: string;
   storeHref?: string;
+  storeLabel?: string;
   nofollow?: boolean;
   children?: ReactNode;
 }) {
@@ -122,7 +152,7 @@ export function ClosingCta({
             rel={`${nofollow ? 'nofollow ' : ''}noopener noreferrer`}
             className={`${styles.button} ${styles.primary} mt-10`}
           >
-            View in the App Store
+            {storeLabel}
             <ExternalLink size={17} />
           </a>
         ) : null}
@@ -132,7 +162,35 @@ export function ClosingCta({
   );
 }
 
-export function AppFooter({ app, children }: { app: AppEntry; children?: ReactNode }) {
+const FOOTER_TEXT = {
+  en: {
+    note: 'is an app by George Valandis.',
+    sitePrivacy: 'Website Privacy & Cookies',
+    appPrivacy: 'App Privacy',
+    terms: 'Terms',
+    imprint: 'Imprint',
+    imprintPath: '/imprint/',
+  },
+  de: {
+    note: 'ist eine App von George Valandis.',
+    sitePrivacy: 'Website-Datenschutz & Cookies',
+    appPrivacy: 'App-Datenschutz',
+    terms: 'Nutzungsbedingungen',
+    imprint: 'Impressum',
+    imprintPath: '/de/imprint/',
+  },
+};
+
+export function AppFooter({
+  app,
+  locale = 'en',
+  children,
+}: {
+  app: AppEntry;
+  locale?: 'en' | 'de';
+  children?: ReactNode;
+}) {
+  const text = FOOTER_TEXT[locale];
   const link = 'inline-flex min-h-8 items-center transition hover:text-(--ink)';
   return (
     <footer className={`${styles.light} bg-[#eef9f4]`}>
@@ -140,13 +198,13 @@ export function AppFooter({ app, children }: { app: AppEntry; children?: ReactNo
         {children}
         <div className="mt-10 flex flex-col gap-4 border-t border-(--line) pt-8 text-sm text-(--soft) sm:flex-row sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} George Valandis. {app.title} is an app by George Valandis.
+            &copy; {new Date().getFullYear()} George Valandis. {app.title} {text.note}
           </p>
           <nav aria-label={`${app.title} legal links`} className="flex flex-wrap gap-x-5">
-            <a href={absoluteUrl(app.legal.privacyPath)} className={link}>Website Privacy &amp; Cookies</a>
-            <a href={absoluteUrl(`/apps/${app.slug}/privacy/`)} className={link}>App Privacy</a>
-            <a href={absoluteUrl(app.legal.termsPath)} className={link}>Terms</a>
-            <a href={absoluteUrl('/imprint/')} className={link}>Imprint</a>
+            <a href={absoluteUrl(app.legal.privacyPath)} className={link}>{text.sitePrivacy}</a>
+            <a href={absoluteUrl(`/apps/${app.slug}/privacy/`)} className={link}>{text.appPrivacy}</a>
+            <a href={absoluteUrl(app.legal.termsPath)} className={link}>{text.terms}</a>
+            <a href={absoluteUrl(text.imprintPath)} className={link}>{text.imprint}</a>
           </nav>
         </div>
       </div>
