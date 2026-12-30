@@ -1,5 +1,8 @@
 # Interessenabwägung (LIA) – Cloudflare Web Analytics
 
+> **Überholt seit 30. Dezember 2026:** Die Webanalyse läuft nur noch mit Einwilligung (Art. 6 Abs. 1
+> lit. a DSGVO, § 25 Abs. 1 TDDDG). Dieses Dokument beschreibt den früheren Stand.
+
 **Status:** Entwurf – vor Freigabe durch den Verantwortlichen
 
 **Version:** 1.0

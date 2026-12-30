@@ -2,96 +2,45 @@
 
 import { getSiteCopy } from '@/content/siteCopy';
 import {
-  hasCloudflareAnalyticsOptOut,
-  setCloudflareAnalyticsOptOut,
+  ANALYTICS_CHOICE_EVENT,
+  type AnalyticsChoice,
+  getNoticeScope,
+  NOTICE_VERSION,
+  readAnalyticsChoice,
+  storeAnalyticsChoice,
 } from '@/lib/cloudflareWebAnalytics';
 import { detectLocaleFromPathname, localizedPath } from '@/lib/siteLocale';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const NOTICE_VERSION = '4';
-const POLICY_VERSION = 3;
-const NOTICE_COOKIE_KEY = 'gv_cookie_notice';
-const NOTICE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
+const POLICY_VERSION = 4;
 export const OPEN_COOKIE_SETTINGS_EVENT = 'gv:open-cookie-settings';
-const CLOUDFLARE_ANALYTICS_PREFERENCE_EVENT = 'gv:cloudflare-analytics-preference';
+const hasConfiguredAnalytics = Boolean(
+  process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim()
+);
 
-type AnalyticsToggleProps = {
-  enabled: boolean;
-  enabledLabel: string;
-  disabledLabel: string;
-  enableActionLabel: string;
-  disableActionLabel: string;
-  onChange: (enabled: boolean) => void;
+type ChoiceButtonsProps = {
+  declineLabel: string;
+  allowLabel: string;
+  onChoose: (choice: AnalyticsChoice) => void;
 };
 
-function AnalyticsToggle({
-  enabled,
-  enabledLabel,
-  disabledLabel,
-  enableActionLabel,
-  disableActionLabel,
-  onChange,
-}: AnalyticsToggleProps) {
-  const actionLabel = enabled ? disableActionLabel : enableActionLabel;
+// Declining must be as easy as allowing: same level, same size, same look.
+function ChoiceButtons({ declineLabel, allowLabel, onChoose }: ChoiceButtonsProps) {
+  const className =
+    'min-w-32 flex-1 rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400 sm:flex-none';
 
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={enabled}
-      aria-label={actionLabel}
-      onClick={() => onChange(!enabled)}
-      className={`inline-flex shrink-0 self-end items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 sm:self-auto ${enabled ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/15' : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'}`}
-    >
-      <span>{enabled ? enabledLabel : disabledLabel}</span>
-      <span
-        aria-hidden="true"
-        className={`relative h-5 w-9 rounded-full transition-colors ${enabled ? 'bg-emerald-400/35' : 'bg-white/15'}`}
-      >
-        <span
-          className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${enabled ? 'translate-x-[18px]' : ''}`}
-        />
-      </span>
-    </button>
+    <div className="flex w-full gap-3 sm:w-auto">
+      <button type="button" onClick={() => onChoose('no')} className={className}>
+        {declineLabel}
+      </button>
+      <button type="button" onClick={() => onChoose('yes')} className={className}>
+        {allowLabel}
+      </button>
+    </div>
   );
-}
-
-function sanitizeScope(scope: string): string {
-  return scope.replace(/[^a-z0-9_-]/gi, '_');
-}
-
-function getNoticeScope(pathname: string | null): string {
-  const appPathMatch = pathname?.match(/^\/apps\/([^/]+)(?:\/|$)/);
-
-  if (appPathMatch) {
-    return `app:${appPathMatch[1]}`;
-  }
-
-  if (
-    typeof window !== 'undefined' &&
-    window.location.hostname.toLowerCase() === 'glanceaway.georgevalandis.com'
-  ) {
-    return 'app:glanceaway';
-  }
-
-  return 'site';
-}
-
-function getCookieName(scope: string): string {
-  return `${NOTICE_COOKIE_KEY}_${sanitizeScope(scope)}`;
-}
-
-function hasAcknowledgedNotice(scope: string): boolean {
-  if (typeof document === 'undefined') {
-    return false;
-  }
-
-  const prefix = `${getCookieName(scope)}=`;
-  return document.cookie
-    .split(';')
-    .some((cookie) => cookie.trim() === `${prefix}${NOTICE_VERSION}`);
 }
 
 function createConsentId(): string {
@@ -111,25 +60,20 @@ function createConsentId(): string {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function storeAcknowledgement(scope: string): string {
-  document.cookie = `${getCookieName(scope)}=${NOTICE_VERSION}; Max-Age=${NOTICE_COOKIE_MAX_AGE_SECONDS}; Path=/; SameSite=Lax; Secure`;
-  return createConsentId();
-}
-
-function logAcknowledgement(consentId: string, scope: string, locale: string): void {
-  if (typeof window === 'undefined') {
-    return;
-  }
-
+function logChoice(scope: string, choice: AnalyticsChoice, locale: string): void {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
   const payload = {
-    consentId,
-    consentVersion: Number(NOTICE_VERSION),
+    consentId: createConsentId(),
+    consentVersion: NOTICE_VERSION,
     policyVersion: POLICY_VERSION,
     scope,
-    method: 'acknowledge_notice',
+    method: !hasConfiguredAnalytics
+      ? 'acknowledge_notice'
+      : choice === 'yes'
+        ? 'accept_all'
+        : 'reject_all',
     necessary: true,
-    analytics: false,
+    analytics: choice === 'yes',
     marketing: false,
     decidedAt: new Date().toISOString(),
     pageUrl: window.location.href,
@@ -179,21 +123,17 @@ export default function CookieConsent() {
   const privacyPath = getPrivacyPath(pathname, locale);
   // The preview homepage has the same control in its visible footer.
   const isAfterWorkPreview = /^\/(?:de\/)?after-work-preview\/?$/.test(pathname ?? '');
-  const hasConfiguredAnalytics = Boolean(process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim());
   const [isMounted, setIsMounted] = useState(false);
-  const [acknowledged, setAcknowledged] = useState(false);
+  const [choice, setChoice] = useState<AnalyticsChoice | null>(null);
   const [showBanner, setShowBanner] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
-  const [analyticsOptedOut, setAnalyticsOptedOut] = useState(false);
-  const [analyticsPreferenceChanged, setAnalyticsPreferenceChanged] = useState(false);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      const hasAcknowledged = hasAcknowledgedNotice(scope);
-      setAcknowledged(hasAcknowledged);
-      setShowBanner(!hasAcknowledged);
+      const storedChoice = readAnalyticsChoice(scope);
+      setChoice(storedChoice);
+      setShowBanner(storedChoice === null);
       setShowDetails(false);
-      setAnalyticsOptedOut(hasCloudflareAnalyticsOptOut());
       setIsMounted(true);
     }, 0);
 
@@ -210,46 +150,37 @@ export default function CookieConsent() {
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openCookieSettings);
   }, []);
 
-  const acknowledge = () => {
-    const consentId = storeAcknowledgement(scope);
-    logAcknowledgement(consentId, scope, locale);
-    setAcknowledged(true);
+  const choose = (nextChoice: AnalyticsChoice) => {
+    storeAnalyticsChoice(scope, nextChoice);
+    logChoice(scope, nextChoice, locale);
     setShowBanner(false);
     setShowDetails(false);
 
-    if (analyticsPreferenceChanged) {
+    if (choice === 'yes' && nextChoice === 'no') {
+      // A beacon that is already running can only be stopped by loading the page again.
       window.location.reload();
+      return;
     }
+
+    setChoice(nextChoice);
+    window.dispatchEvent(new Event(ANALYTICS_CHOICE_EVENT));
   };
 
-  const changeAnalyticsPreference = (optedOut: boolean) => {
-    setCloudflareAnalyticsOptOut(optedOut);
-    setAnalyticsOptedOut(optedOut);
-    setAnalyticsPreferenceChanged(true);
-    window.dispatchEvent(new Event(CLOUDFLARE_ANALYTICS_PREFERENCE_EVENT));
-  };
-
-  const analyticsDescription = !hasConfiguredAnalytics
-    ? copy.analyticsNotConfiguredDescription
-    : analyticsOptedOut
-      ? copy.analyticsDisabledDescription
-      : copy.analyticsDescription;
-  const analyticsStatus = !hasConfiguredAnalytics
-    ? copy.notUsedLabel
-    : analyticsOptedOut
-      ? copy.disabledLabel
-      : copy.enabledLabel;
-  const bannerTitle = hasConfiguredAnalytics && analyticsOptedOut
-    ? copy.bannerTitleAnalyticsDisabled
-    : copy.bannerTitle;
-  const bannerDescription = !hasConfiguredAnalytics
-    ? copy.bannerDescriptionWithoutAnalytics
-    : analyticsOptedOut
-      ? copy.bannerDescriptionAnalyticsDisabled
-      : copy.bannerDescription;
-  const bannerStorageNotice = hasConfiguredAnalytics && analyticsOptedOut
-    ? copy.analyticsDisabledStorageNotice
-    : copy.storageNotice;
+  const actions = hasConfiguredAnalytics ? (
+    <ChoiceButtons
+      declineLabel={copy.declineButton}
+      allowLabel={copy.allowButton}
+      onChoose={choose}
+    />
+  ) : (
+    <button
+      type="button"
+      onClick={() => choose('no')}
+      className="rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400"
+    >
+      {copy.continueButton}
+    </button>
+  );
 
   if (!isMounted) {
     return null;
@@ -266,13 +197,12 @@ export default function CookieConsent() {
             {copy.bannerEyebrow}
           </p>
           <h2 id="cookie-notice-title" className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            {bannerTitle}
+            {hasConfiguredAnalytics ? copy.bannerTitle : copy.bannerTitleWithoutAnalytics}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-gray-300">
-            {bannerDescription}
-          </p>
-          <p className="mt-2 text-sm font-medium text-emerald-300">
-            {bannerStorageNotice}
+            {hasConfiguredAnalytics
+              ? copy.bannerDescription
+              : copy.bannerDescriptionWithoutAnalytics}
           </p>
           <p className="mt-3 text-sm text-gray-400">
             {copy.bannerLegalPrefix}{' '}
@@ -300,23 +230,7 @@ export default function CookieConsent() {
             >
               {copy.detailsButton}
             </button>
-            {hasConfiguredAnalytics ? (
-              <AnalyticsToggle
-                enabled={!analyticsOptedOut}
-                enabledLabel={copy.enabledLabel}
-                disabledLabel={copy.disabledLabel}
-                enableActionLabel={copy.enableAnalyticsButton}
-                disableActionLabel={copy.disableAnalyticsButton}
-                onChange={(enabled) => changeAnalyticsPreference(!enabled)}
-              />
-            ) : null}
-            <button
-              type="button"
-              onClick={acknowledge}
-              className="rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400"
-            >
-              {copy.continueButton}
-            </button>
+            {actions}
           </div>
         </section>
       ) : null}
@@ -342,7 +256,7 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => {
                   setShowDetails(false);
-                  if (!acknowledged) {
+                  if (choice === null) {
                     setShowBanner(true);
                   }
                 }}
@@ -366,22 +280,21 @@ export default function CookieConsent() {
               <div className="flex flex-col gap-3 rounded-xl border border-white/10 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div className="min-w-0">
                   <p className="font-medium text-white">{copy.analyticsTitle}</p>
-                  <p className="mt-1 text-sm text-gray-400">{analyticsDescription}</p>
+                  <p className="mt-1 text-sm text-gray-400">
+                    {hasConfiguredAnalytics
+                      ? copy.analyticsDescription
+                      : copy.analyticsNotConfiguredDescription}
+                  </p>
                 </div>
-                {hasConfiguredAnalytics ? (
-                  <AnalyticsToggle
-                    enabled={!analyticsOptedOut}
-                    enabledLabel={copy.enabledLabel}
-                    disabledLabel={copy.disabledLabel}
-                    enableActionLabel={copy.enableAnalyticsButton}
-                    disableActionLabel={copy.disableAnalyticsButton}
-                    onChange={(enabled) => changeAnalyticsPreference(!enabled)}
-                  />
-                ) : (
-                  <span className="shrink-0 rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-gray-300">
-                    {analyticsStatus}
-                  </span>
-                )}
+                <span
+                  className={`shrink-0 self-start rounded-full px-3 py-1 text-xs font-semibold ${choice === 'yes' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-white/5 text-gray-300'}`}
+                >
+                  {!hasConfiguredAnalytics
+                    ? copy.notUsedLabel
+                    : choice === 'yes'
+                      ? copy.enabledLabel
+                      : copy.disabledLabel}
+                </span>
               </div>
 
               <div className="flex items-start justify-between gap-4 rounded-xl border border-white/10 p-4">
@@ -401,19 +314,13 @@ export default function CookieConsent() {
               <Link href={privacyPath} className="text-sm font-semibold text-amber-300 hover:text-amber-200">
                 {copy.privacyLink}
               </Link>
-              <button
-                type="button"
-                onClick={acknowledge}
-                className="ml-auto rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400"
-              >
-                {copy.continueButton}
-              </button>
+              <div className="w-full sm:ml-auto sm:w-auto">{actions}</div>
             </div>
           </div>
         </section>
       ) : null}
 
-      {acknowledged && !showDetails && !isAfterWorkPreview ? (
+      {choice !== null && !showBanner && !showDetails && !isAfterWorkPreview ? (
         <button
           type="button"
           onClick={() => setShowDetails(true)}

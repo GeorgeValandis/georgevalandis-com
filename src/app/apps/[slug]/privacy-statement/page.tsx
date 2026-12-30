@@ -191,23 +191,15 @@ export default async function AppPrivacyStatementPage({
               <ul className="list-disc pl-6 space-y-2">
                 <li>Technical access data required to deliver and secure the page.</li>
                 <li>
-                  The version of the cookie notice stored in a necessary first-party cookie after
-                  you acknowledge that notice.
+                  Your analytics choice and the version of the cookie notice, stored in a necessary
+                  first-party cookie and in a server-side log once you choose.
                 </li>
                 <li>
                   Data you actively send by contacting George Valandis by email or phone.
                 </li>
                 <li>
-                  Aggregated page-view, referrer, browser/device, and performance metrics processed
-                  by Cloudflare Web Analytics without cookies or Local Storage, according to
-                  Cloudflare. The integration does not use user, visitor, or device IDs for
-                  individual recognition, create individual visitor profiles, or track individual
-                  end users across websites.
-                </li>
-                <li>
-                  If you disable Cloudflare Web Analytics in Cookie Information, the necessary
-                  first-party opt-out preference is stored in <code>gv_analytics_optout</code> for up
-                  to 180 days.
+                  Only with your consent: page views, referrers, countries, browser/device
+                  information, and performance metrics through Cloudflare Web Analytics.
                 </li>
                 {usesAggregateCampaignMeasurement ? (
                   <li>
@@ -225,37 +217,37 @@ export default async function AppPrivacyStatementPage({
                   : '5. Cookies and Analytics'}
               </h2>
               <p>
-                This landing page does not use analytics or marketing cookies. It loads Cloudflare
-                Web Analytics to measure aggregated page views, referrer sources, browser/device
-                information, and technical performance. According to Cloudflare, it does not use
-                cookies or Local Storage, fingerprint visitors, or track individual end users across
-                websites. It does not use user, visitor, or device IDs for individual recognition or
-                create individual visitor profiles. It does not load advertising SDKs, Meta or TikTok
-                pixels, or other marketing trackers.
+                This landing page does not use analytics or marketing cookies and does not load
+                advertising SDKs, Meta or TikTok pixels, or other marketing trackers.
               </p>
               <p>
-                If you acknowledge the cookie notice, the page stores only the necessary
-                first-party cookie <code>gv_cookie_notice_*</code>. It contains the notice version
-                and prevents the same information from appearing on every page view. It is kept
-                for up to 180 days.
+                If you choose &quot;Allow&quot; in the cookie notice, the page loads Cloudflare Web
+                Analytics to measure page views, referrer sources, countries, browser/device
+                information, and technical performance in aggregate. Nothing is loaded from
+                Cloudflare before you choose or after &quot;Decline&quot;. Loading it technically
+                transmits your IP address to Cloudflare. According to Cloudflare, the service does
+                not use cookies or Local Storage, fingerprint visitors, or track individual end users
+                across websites. We do not use our own visitor or device IDs and do not create
+                visitor profiles.
               </p>
               <p>
-                If you disable Cloudflare Web Analytics through Cookie Information, the page stores
-                the necessary first-party cookie <code>gv_analytics_optout</code> for up to 180 days
-                solely to remember your preference. It contains no analytics data. While the
-                preference is stored, no Cloudflare Web Analytics beacon is loaded on future page
-                views.
+                Your choice is stored in the necessary first-party cookie{' '}
+                <code>gv_cookie_notice_*</code>. It contains only the notice version and your choice
+                and is kept for up to 180 days. This landing page asks separately from the main
+                website and other app pages. If you disabled analytics in an earlier version of this
+                website, the cookie <code>gv_analytics_optout</code> set at that time continues to
+                count as a refusal until it expires.
               </p>
               <p>
-                The cookie-information function does not use local storage, a consent ID, or
-                server-side consent logging. The Cloudflare Web Analytics beacon is separate from
-                the notice function and, according to Cloudflare, does not use cookies or Local
-                Storage. Acknowledging the notice is not consent to analytics or marketing.
+                Your choice is also logged on the server: a random number, time, choice, notice
+                version, scope, page address, language, time zone, user agent, and a salted hash of
+                your IP address.
               </p>
               <p>
                 The provider is Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.
                 With the manual integration used here, the beacon is loaded from{' '}
-                <code>static.cloudflareinsights.com</code>. Further information is available in
+                <code>static.cloudflareinsights.com</code>. Data may be processed in the USA. Further
+                information is available in
                 Cloudflare&apos;s{' '}
                 <a
                   href="https://www.cloudflare.com/privacypolicy/"
@@ -331,31 +323,30 @@ export default async function AppPrivacyStatementPage({
               <p>Landing page data is processed to:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>provide, display, and secure the landing page,</li>
-                <li>remember that the cookie notice was acknowledged,</li>
-                <li>remember any analytics opt-out preference,</li>
+                <li>remember and be able to document your analytics choice,</li>
                 <li>respond to direct inquiries,</li>
-                <li>measure aggregate landing-page usage and technical performance.</li>
+                <li>measure landing-page usage and technical performance, with your consent.</li>
                 {usesAggregateCampaignMeasurement ? (
                   <li>measure aggregate App Store button interest by shared campaign label.</li>
                 ) : null}
               </ul>
               <p>
-                The notice and analytics-preference cookies are used under Section 25(2) no. 2 TDDDG
-                to provide the notice-memory and analytics-preference functions you requested.
+                The necessary cookies are used under Section 25(2) no. 2 TDDDG so that you are not
+                asked again on every page view. The log of your choice is based on Art. 6 para. 1
+                lit. f GDPR and the legitimate interest in being able to document it.
                 Technical delivery and security processing is based on Art. 6 para. 1 lit. f GDPR.
                 Direct inquiries are processed under Art. 6 para. 1 lit. b GDPR where they concern
                 pre-contractual communication and otherwise under Art. 6 para. 1 lit. f GDPR.
               </p>
               <p>
-                Cloudflare Web Analytics is used, to the extent personal data is processed, under
-                Art. 6 para. 1 lit. f GDPR based on the legitimate interest in measuring and
-                improving landing-page usage and technical performance in a data-minimizing way. No
-                individual visitor or advertising profile is created.
+                Cloudflare Web Analytics is used only with your consent under Section 25(1) TDDDG and
+                Art. 6 para. 1 lit. a GDPR.
               </p>
               <p>
-                You can disable Cloudflare Web Analytics at any time through the Cookie Information
-                button. The setting applies to future page views and does not retroactively delete
-                measurement data already transmitted.
+                You can withdraw your consent at any time with effect for the future through the
+                &quot;Cookie Information&quot; button and &quot;Decline&quot;. This does not affect the
+                lawfulness of processing carried out before the withdrawal and does not retroactively
+                delete measurement data already transmitted.
               </p>
               {usesAggregateCampaignMeasurement ? (
                 <p>
@@ -377,8 +368,8 @@ export default async function AppPrivacyStatementPage({
                 retention obligations.
               </p>
               <p>
-                The necessary notice and analytics-preference cookies are kept for up to 180 days.
-                No related consent record is stored on the server.
+                The necessary cookies are kept for up to 180 days. The log of your choice is kept only
+                as long as it is needed to document that choice.
               </p>
               {usesAggregateCampaignMeasurement ? (
                 <p>

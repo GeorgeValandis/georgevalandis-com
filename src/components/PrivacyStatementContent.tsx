@@ -116,9 +116,9 @@ export default function PrivacyStatementContent({
                     Betriebssystem, Uhrzeit des Zugriffs, Referrer und IP-Adresse in Server-Logfiles.
                   </li>
                   <li>
-                    Aggregierte Seitenaufrufe, Referrer-Quellen, Browser- und Geräteinformationen
-                    sowie technische Leistungsdaten, die Cloudflare Web Analytics nach eigenen
-                    Angaben ohne Cookies oder Local Storage verarbeitet.
+                    Nur mit deiner Einwilligung: Seitenaufrufe, Referrer-Quellen, Länder, Browser-
+                    und Geräteinformationen sowie technische Leistungsdaten über Cloudflare Web
+                    Analytics.
                   </li>
                 </>
               ) : (
@@ -129,9 +129,8 @@ export default function PrivacyStatementContent({
                     access time, referrer, and IP address (server log files).
                   </li>
                   <li>
-                    Aggregated page views, referrer sources, browser/device information, and
-                    performance data processed by Cloudflare Web Analytics without cookies or Local
-                    Storage, according to Cloudflare.
+                    Only with your consent: page views, referrer sources, countries, browser/device
+                    information, and performance data through Cloudflare Web Analytics.
                   </li>
                 </>
               )}
@@ -151,16 +150,16 @@ export default function PrivacyStatementContent({
               {isGerman ? (
                 <>
                   <li>die Website bereitzustellen und abzusichern,</li>
-                  <li>die Nutzung und technische Leistung der Website aggregiert auszuwerten,</li>
+                  <li>mit deiner Einwilligung die Nutzung und technische Leistung der Website auszuwerten,</li>
                   <li>Anfragen zu beantworten,</li>
-                  <li>zu speichern, dass der Cookie-Hinweis bestätigt wurde und welche Analyse-Einstellung du gewählt hast.</li>
+                  <li>deine Auswahl zur Webanalyse zu speichern und nachweisen zu können.</li>
                 </>
               ) : (
                 <>
                   <li>Provide and secure the website.</li>
-                  <li>Measure aggregate website usage and technical performance.</li>
+                  <li>Measure website usage and technical performance, with your consent.</li>
                   <li>Respond to inquiries.</li>
-                  <li>Remember that the cookie notice was acknowledged and which analytics preference you chose.</li>
+                  <li>Remember and be able to document your analytics choice.</li>
                 </>
               )}
             </ul>
@@ -180,74 +179,62 @@ export default function PrivacyStatementContent({
             {isGerman ? (
               <>
                 <p>
-                  Diese Website verwendet keine Analyse- oder Marketing-Cookies. Sie lädt jedoch den
-                  in Abschnitt 7 beschriebenen Cloudflare-Web-Analytics-Beacon. Werbe- oder
-                  Marketing-Tracker werden nicht verwendet. Für diese Webanalyse werden keine
-                  eigenen Nutzer-, Besucher- oder Geräte-IDs zur individuellen Wiedererkennung
-                  eingesetzt und keine Nutzerprofile erstellt.
+                  Diese Website verwendet keine Analyse- oder Marketing-Cookies und keine Werbe- oder
+                  Marketing-Tracker. Die in Abschnitt 7 beschriebene Webanalyse wird erst geladen,
+                  wenn du sie erlaubst.
                 </p>
                 <p>
-                  Wenn du den Cookie-Hinweis bestätigst, speichert die Website ausschließlich das
-                  notwendige Erstanbieter-Cookie <code>gv_cookie_notice_*</code>. Es enthält nur die
-                  Version des bestätigten Hinweises und verhindert, dass derselbe Hinweis bei jedem
-                  Seitenaufruf erneut erscheint. Das Cookie wird bis zu 180 Tage gespeichert.
+                  Wenn du im Cookie-Hinweis „Erlauben“ oder „Ablehnen“ wählst, speichert die Website
+                  das notwendige Erstanbieter-Cookie <code>gv_cookie_notice_*</code>. Es enthält nur
+                  die Version des Hinweises und deine Auswahl und wird bis zu 180 Tage gespeichert.
+                  Die Hauptseite und die Landingpages der einzelnen Apps fragen getrennt.
                 </p>
                 <p>
-                  Wenn du Cloudflare Web Analytics über die Cookie-Information deaktivierst, wird
-                  zusätzlich das notwendige Erstanbieter-Cookie <code>gv_analytics_optout</code> für
-                  bis zu 180 Tage gespeichert. Es enthält keine Analysedaten, sondern merkt sich
-                  ausschließlich deinen Widerspruch. Solange diese Einstellung gespeichert ist,
-                  wird bei künftigen Seitenaufrufen kein Cloudflare-Web-Analytics-Beacon geladen.
+                  Hast du die Analyse in einer früheren Fassung dieser Website deaktiviert, gilt das
+                  dafür gesetzte Cookie <code>gv_analytics_optout</code> bis zu seinem Ablauf weiter
+                  als Ablehnung.
                 </p>
                 <p>
-                  Für die Cookie-Hinweisfunktion selbst werden kein Local Storage und keine weiteren
-                  Analyse- oder Marketing-Technologien verwendet. Der Cloudflare-Web-Analytics-Beacon
-                  ist davon getrennt und wird in Abschnitt 7 beschrieben. Wenn die serverseitige
-                  Protokollierung aktiv ist, werden die Bestätigung, Version, Geltungsbereich,
-                  Zeitpunkt, Seitenadresse, Sprache und Zeitzone sowie ein gesalzener IP-Hash und der
-                  User-Agent in einem getrennten Consent-Protokoll dokumentiert. Diese Dokumentation
-                  ist keine Einwilligung in Analyse oder Marketing.
+                  Du kannst deine Auswahl jederzeit über den Button &quot;Cookie-Information&quot;
+                  ändern. Die notwendigen Cookies werden auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG
+                  eingesetzt, damit du nicht bei jedem Seitenaufruf neu gefragt wirst.
                 </p>
                 <p>
-                  Du kannst die Angaben jederzeit über den Button &quot;Cookie-Information&quot; erneut
-                  öffnen. Die notwendigen Cookies werden auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG
-                  eingesetzt, um die von dir angeforderte Speicherung der Hinweisbestätigung und
-                  deiner Analyse-Einstellung bereitzustellen.
+                  Deine Auswahl wird auf dem Server protokolliert: eine zufällige Nummer, Zeitpunkt,
+                  Auswahl, Version des Hinweises, Geltungsbereich, Seitenadresse, Sprache, Zeitzone,
+                  User-Agent und ein gesalzener Hash deiner IP-Adresse. Rechtsgrundlage ist Art. 6
+                  Abs. 1 lit. f DSGVO; das berechtigte Interesse ist, deine Auswahl nachweisen zu
+                  können.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  This website does not use analytics or marketing cookies. It does load the Cloudflare
-                  Web Analytics beacon described in Section 7. No advertising or marketing trackers are
-                  used. This integration does not use its own user, visitor, or device IDs for individual
-                  recognition and does not create user profiles.
+                  This website does not use analytics or marketing cookies and no advertising or
+                  marketing trackers. The web analytics described in Section 7 loads only if you
+                  allow it.
                 </p>
                 <p>
-                  If you acknowledge the cookie notice, the website stores only the necessary
-                  first-party cookie <code>gv_cookie_notice_*</code>. It contains only the version of
-                  the acknowledged notice and prevents the same notice from appearing on every page
-                  view. The cookie is kept for up to 180 days.
+                  When you choose &quot;Allow&quot; or &quot;Decline&quot; in the cookie notice, the website
+                  stores the necessary first-party cookie <code>gv_cookie_notice_*</code>. It contains
+                  only the notice version and your choice and is kept for up to 180 days. The main
+                  website and the landing pages of the individual apps ask separately.
                 </p>
                 <p>
-                  If you disable Cloudflare Web Analytics through Cookie Information, the website
-                  additionally stores the necessary first-party cookie <code>gv_analytics_optout</code>
-                  for up to 180 days. It contains no analytics data and only remembers your opt-out
-                  preference. While this preference is stored, no Cloudflare Web Analytics beacon is
-                  loaded on future page views.
+                  If you disabled analytics in an earlier version of this website, the cookie{' '}
+                  <code>gv_analytics_optout</code> set at that time continues to count as a refusal
+                  until it expires.
                 </p>
                 <p>
-                  The cookie-notice function itself does not use local storage or additional analytics
-                  and marketing technologies. The Cloudflare Web Analytics beacon is separate and is
-                  described in Section 7. If server-side logging is enabled, the acknowledgement,
-                  version, scope, timestamp, page address, language and time zone, together with a
-                  salted IP hash and the user agent, are documented in a separate consent log. This
-                  documentation is not consent to analytics or marketing.
+                  You can change your choice at any time with the &quot;Cookie Information&quot; button.
+                  The necessary cookies are used under Section 25(2) no. 2 TDDDG so that you are not
+                  asked again on every page view.
                 </p>
                 <p>
-                  You can reopen this information at any time with the &quot;Cookie Information&quot;
-                  button. The necessary cookies are used under Section 25(2) no. 2 TDDDG to provide
-                  the notice-memory and analytics-preference functions you requested.
+                  Your choice is logged on the server: a random number, time, choice, notice version,
+                  scope, page address, language, time zone, user agent, and a salted hash of your IP
+                  address. The legal basis is Article 6(1)(f) GDPR; the legitimate interest is being
+                  able to document your choice.
                 </p>
               </>
             )}
@@ -260,23 +247,24 @@ export default function PrivacyStatementContent({
             {isGerman ? (
               <>
                 <p>
-                  Diese Website nutzt Cloudflare Web Analytics, einen Dienst der Cloudflare, Inc.,
-                  zur aggregierten Auswertung von Seitenaufrufen, Referrer-Quellen, Browser- und
-                  Geräteinformationen sowie technischen Leistungsdaten wie Ladezeiten.
+                  Wenn du im Cookie-Hinweis &quot;Erlauben&quot; wählst, nutzt diese Website Cloudflare Web
+                  Analytics, einen Dienst der Cloudflare, Inc., zur zusammengefassten Auswertung von
+                  Seitenaufrufen, Referrer-Quellen, Ländern, Browser- und Geräteinformationen sowie
+                  technischen Leistungsdaten wie Ladezeiten. Vor deiner Auswahl und nach
+                  &quot;Ablehnen&quot; wird nichts von Cloudflare geladen.
                 </p>
                 <p>
-                  Nach Angaben von Cloudflare verwendet Web Analytics keine Cookies oder Local
-                  Storage, kein Fingerprinting und kein Cross-Site-Tracking einzelner Endnutzer. Für
-                  diese Website werden keine eigenen Nutzer-, Besucher- oder Geräte-IDs zur
-                  individuellen Wiedererkennung eingesetzt. Cloudflare beschreibt den Dienst außerdem
-                  als Verarbeitung ohne personenbezogene Daten für Web Analytics. Es werden keine
-                  individuellen Nutzerprofile sowie keine Werbe- oder Marketingprofile erstellt.
+                  Beim Laden wird technisch bedingt deine IP-Adresse an Cloudflare übertragen. Nach
+                  Angaben von Cloudflare verwendet Web Analytics keine Cookies oder Local Storage,
+                  kein Fingerprinting und kein Cross-Site-Tracking einzelner Endnutzer. Wir setzen
+                  keine eigenen Nutzer-, Besucher- oder Geräte-IDs ein und erstellen keine
+                  Nutzerprofile.
                 </p>
                 <p>
                   In der manuellen Einbindung wird der Beacon von{' '}
                   <code>static.cloudflareinsights.com</code> geladen und übermittelt Messdaten an
                   Cloudflare. Anbieter ist Cloudflare, Inc., 101 Townsend Street, San Francisco, CA
-                  94107, USA. Weitere Informationen findest du in der{' '}
+                  94107, USA. Die Daten können in den USA verarbeitet werden. Weitere Informationen findest du in der{' '}
                   <a
                     href="https://www.cloudflare.com/privacypolicy/"
                     target="_blank"
@@ -297,38 +285,36 @@ export default function PrivacyStatementContent({
                   .
                 </p>
                 <p>
-                  Soweit durch die Nutzung personenbezogene Daten verarbeitet werden, erfolgt die
-                  Verarbeitung auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f
-                  DSGVO, die Nutzung und technische Leistung der Website datensparsam zu messen und
-                  zu verbessern.
+                  Rechtsgrundlage ist deine Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1
+                  lit. a DSGVO.
                 </p>
                 <p>
-                  Du kannst Cloudflare Web Analytics jederzeit über den Button &quot;Cookie-Information&quot;
-                  und die dortige Einstellung &quot;Analyse deaktivieren&quot; ausschalten. Die Einstellung
-                  wirkt für künftige Seitenaufrufe; bereits übermittelte Messdaten werden dadurch
-                  nicht nachträglich gelöscht.
+                  Du kannst die Einwilligung jederzeit über den Button &quot;Cookie-Information&quot; und
+                  dort &quot;Ablehnen&quot; mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der
+                  bis dahin erfolgten Verarbeitung bleibt unberührt; bereits übermittelte Messdaten
+                  werden dadurch nicht nachträglich gelöscht.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  This website uses Cloudflare Web Analytics, a service provided by Cloudflare, Inc.,
-                  to measure aggregated page views, referrer sources, browser and device information,
-                  and technical performance data such as load times.
+                  If you choose &quot;Allow&quot; in the cookie notice, this website uses Cloudflare Web
+                  Analytics, a service provided by Cloudflare, Inc., to measure page views, referrer
+                  sources, countries, browser and device information, and technical performance data
+                  such as load times in aggregate. Nothing is loaded from Cloudflare before you choose
+                  or after &quot;Decline&quot;.
                 </p>
                 <p>
-                  According to Cloudflare, Web Analytics does not use cookies or Local Storage, does
-                  not fingerprint visitors, and does not track individual end users across websites.
-                  This website does not use its own user, visitor, or device IDs for individual
-                  recognition. Cloudflare also describes the service as operating without collecting
-                  personal data for Web Analytics. No individual user profiles or advertising or
-                  marketing profiles are created.
+                  Loading it technically transmits your IP address to Cloudflare. According to
+                  Cloudflare, Web Analytics does not use cookies or Local Storage, does not fingerprint
+                  visitors, and does not track individual end users across websites. We do not use our
+                  own user, visitor, or device IDs and do not create user profiles.
                 </p>
                 <p>
                   With the manual integration used here, the beacon is loaded from{' '}
                   <code>static.cloudflareinsights.com</code> and measurement data is sent to
                   Cloudflare. The provider is Cloudflare, Inc., 101 Townsend Street, San Francisco,
-                  CA 94107, USA. Further information is available in Cloudflare’s{' '}
+                  CA 94107, USA. Data may be processed in the USA. Further information is available in Cloudflare’s{' '}
                   <a
                     href="https://www.cloudflare.com/privacypolicy/"
                     target="_blank"
@@ -349,15 +335,13 @@ export default function PrivacyStatementContent({
                   .
                 </p>
                 <p>
-                  To the extent personal data is processed, processing is based on our legitimate
-                  interest under Article 6(1)(f) GDPR in measuring and improving website usage and
-                  technical performance in a data-minimizing way.
+                  The legal basis is your consent under Section 25(1) TDDDG and Article 6(1)(a) GDPR.
                 </p>
                 <p>
-                  You can disable Cloudflare Web Analytics at any time through the &quot;Cookie
-                  Information&quot; button and the &quot;Disable analytics&quot; setting. The setting applies
-                  to future page views; it does not retroactively delete measurement data already
-                  transmitted.
+                  You can withdraw your consent at any time with effect for the future through the
+                  &quot;Cookie Information&quot; button and &quot;Decline&quot;. This does not affect the
+                  lawfulness of processing carried out before the withdrawal and does not
+                  retroactively delete measurement data already transmitted.
                 </p>
               </>
             )}

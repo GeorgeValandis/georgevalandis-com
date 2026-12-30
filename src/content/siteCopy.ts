@@ -99,12 +99,9 @@ export type SiteCopy = {
   consent: {
     bannerEyebrow: string;
     bannerTitle: string;
-    bannerTitleAnalyticsDisabled: string;
+    bannerTitleWithoutAnalytics: string;
     bannerDescription: string;
     bannerDescriptionWithoutAnalytics: string;
-    bannerDescriptionAnalyticsDisabled: string;
-    storageNotice: string;
-    analyticsDisabledStorageNotice: string;
     bannerLegalPrefix: string;
     privacyLink: string;
     imprintLink: string;
@@ -117,11 +114,9 @@ export type SiteCopy = {
     necessaryDescription: string;
     analyticsTitle: string;
     analyticsDescription: string;
-    analyticsDisabledDescription: string;
     analyticsNotConfiguredDescription: string;
-    disableAnalyticsButton: string;
-    analyticsDisabledButton: string;
-    enableAnalyticsButton: string;
+    declineButton: string;
+    allowButton: string;
     marketingTitle: string;
     marketingDescription: string;
     updateHint: string;
@@ -265,18 +260,12 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
     },
     consent: {
       bannerEyebrow: 'Cookie Information',
-      bannerTitle: 'Necessary cookie and privacy-friendly analytics.',
-      bannerTitleAnalyticsDisabled: 'Necessary cookie. Analytics disabled.',
+      bannerTitle: 'May I count visits?',
+      bannerTitleWithoutAnalytics: 'Necessary cookie only.',
       bannerDescription:
-        'This website uses one necessary first-party cookie to remember this notice and Cloudflare Web Analytics to measure aggregated page views, referrers, and performance. The analytics integration uses no own user, visitor, or device IDs, user profiles, or cross-site tracking. No advertising or marketing tracking is used.',
+        'With your permission, I use Cloudflare Web Analytics to see which pages are read and where visitors come from. No advertising, no user profiles. Nothing is loaded from Cloudflare before you allow it, and you can change your choice at any time under Cookie Information.',
       bannerDescriptionWithoutAnalytics:
         'This website uses one necessary first-party cookie to remember this notice. No analytics or marketing tracking is active in this build.',
-      bannerDescriptionAnalyticsDisabled:
-        'Cloudflare Web Analytics is disabled for this browser. Only the necessary first-party cookie will remember this notice. You can enable analytics later in Cookie Information.',
-      storageNotice:
-        'No analytics cookies, own user/visitor/device IDs, user profiles, or cross-site tracking are active. No advertising pixels or marketing trackers are active.',
-      analyticsDisabledStorageNotice:
-        'Analytics is disabled for this browser. No analytics cookies, own user/visitor/device IDs, user profiles, or cross-site tracking are active. No advertising pixels or marketing trackers are active.',
       bannerLegalPrefix: 'See',
       privacyLink: 'Website Privacy & Cookies',
       imprintLink: 'Imprint',
@@ -287,24 +276,21 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
       close: 'Close',
       necessaryTitle: 'Necessary',
       necessaryDescription:
-        'A first-party cookie remembers that you acknowledged this notice. It contains only the notice version and is kept for up to 180 days.',
+        'A first-party cookie remembers your choice. It contains only the notice version and “yes” or “no” and is kept for up to 180 days.',
       analyticsTitle: 'Analytics',
       analyticsDescription:
-        'Cloudflare Web Analytics is active for aggregated page views, referrers, and performance metrics. According to Cloudflare, it does not use cookies or Local Storage; it does not use user, visitor, or device IDs for individual recognition, create user profiles, or track individual end users across websites.',
-      analyticsDisabledDescription:
-        'Cloudflare Web Analytics is disabled for this browser. The preference is stored in a necessary first-party opt-out cookie.',
+        'Cloudflare Web Analytics loads only if you allow it. It measures page views, referrers, countries, browsers, devices, and load times in aggregate. Your IP address is transmitted to Cloudflare, which may process data in the USA. According to Cloudflare, the service uses no cookies, Local Storage, or fingerprinting.',
       analyticsNotConfiguredDescription:
         'Cloudflare Web Analytics is not configured in this build. No analytics service is active.',
-      disableAnalyticsButton: 'Disable analytics',
-      analyticsDisabledButton: 'Analytics disabled',
-      enableAnalyticsButton: 'Enable analytics',
+      declineButton: 'Decline',
+      allowButton: 'Allow',
       marketingTitle: 'Marketing',
       marketingDescription: 'Not used. No advertising pixel or marketing tracker is active.',
       updateHint:
-        'Acknowledging this notice is not consent to analytics or marketing. Cloudflare Web Analytics is used without analytics cookies or Local Storage, user/visitor/device IDs for individual recognition, user profiles, or cross-site tracking; marketing technologies are not used.',
+        'You can change your choice here at any time. If you decline later, nothing more is counted from then on; your choice is documented on the server as proof.',
       activeLabel: 'Always active',
-      enabledLabel: 'Analytics enabled',
-      disabledLabel: 'Analytics disabled',
+      enabledLabel: 'Allowed',
+      disabledLabel: 'Not active',
       notUsedLabel: 'Not used',
       settingsButton: 'Cookie Information',
     },
@@ -434,18 +420,12 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
     },
     consent: {
       bannerEyebrow: 'Cookie-Information',
-      bannerTitle: 'Notwendiges Cookie und datenschutzfreundliche Analyse.',
-      bannerTitleAnalyticsDisabled: 'Notwendiges Cookie. Analyse deaktiviert.',
+      bannerTitle: 'Darf ich Besuche zählen?',
+      bannerTitleWithoutAnalytics: 'Nur ein notwendiges Cookie.',
       bannerDescription:
-        'Diese Website verwendet ein notwendiges Erstanbieter-Cookie, um die Bestätigung dieses Hinweises zu speichern, sowie Cloudflare Web Analytics für aggregierte Seitenaufrufe, Referrer-Quellen und technische Leistungsdaten. Für die Analyse werden keine eigenen Nutzer-, Besucher- oder Geräte-IDs, Nutzerprofile oder Cross-Site-Tracking eingesetzt. Es gibt kein Werbe- oder Marketing-Tracking.',
+        'Mit deiner Erlaubnis sehe ich über Cloudflare Web Analytics, welche Seiten gelesen werden und woher Besucher kommen. Keine Werbung, keine Nutzerprofile. Vorher wird nichts von Cloudflare geladen, und du kannst deine Wahl jederzeit unter „Cookie-Information“ ändern.',
       bannerDescriptionWithoutAnalytics:
         'Diese Website verwendet ein notwendiges Erstanbieter-Cookie, um die Bestätigung dieses Hinweises zu speichern. In diesem Build ist kein Analyse- oder Marketing-Tracking aktiv.',
-      bannerDescriptionAnalyticsDisabled:
-        'Cloudflare Web Analytics ist für diesen Browser deaktiviert. Nur das notwendige Erstanbieter-Cookie merkt sich diesen Hinweis. Du kannst Analytics später über die Cookie-Information wieder aktivieren.',
-      storageNotice:
-        'Keine Analyse-Cookies, eigenen Nutzer-/Besucher-/Geräte-IDs, Nutzerprofile oder Cross-Site-Tracking sind aktiv. Keine Werbepixel oder Marketing-Tracker sind aktiv.',
-      analyticsDisabledStorageNotice:
-        'Die Analyse ist für diesen Browser deaktiviert. Keine Analyse-Cookies, eigenen Nutzer-/Besucher-/Geräte-IDs, Nutzerprofile oder Cross-Site-Tracking sind aktiv. Keine Werbepixel oder Marketing-Tracker sind aktiv.',
       bannerLegalPrefix: 'Siehe',
       privacyLink: 'Website-Datenschutz & Cookies',
       imprintLink: 'Impressum',
@@ -456,24 +436,21 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
       close: 'Schließen',
       necessaryTitle: 'Notwendig',
       necessaryDescription:
-        'Ein Erstanbieter-Cookie merkt sich, dass du diesen Hinweis bestätigt hast. Es enthält nur die Version des Hinweises und wird bis zu 180 Tage gespeichert.',
+        'Ein Erstanbieter-Cookie merkt sich deine Wahl. Es enthält nur die Version des Hinweises und „yes“ oder „no“ und wird bis zu 180 Tage gespeichert.',
       analyticsTitle: 'Analyse',
       analyticsDescription:
-        'Cloudflare Web Analytics ist für aggregierte Seitenaufrufe, Referrer-Quellen und technische Leistungsdaten aktiv. Laut Cloudflare werden dafür keine Cookies oder Local Storage verwendet; es werden keine Nutzer-, Besucher- oder Geräte-IDs zur individuellen Wiedererkennung eingesetzt, keine Nutzerprofile erstellt und kein Cross-Site-Tracking einzelner Endnutzer betrieben.',
-      analyticsDisabledDescription:
-        'Cloudflare Web Analytics ist für diesen Browser deaktiviert. Die Einstellung wird in einem notwendigen Erstanbieter-Cookie gespeichert.',
+        'Cloudflare Web Analytics wird nur geladen, wenn du es erlaubst. Gemessen werden zusammengefasst Seitenaufrufe, Referrer-Quellen, Länder, Browser, Geräte und Ladezeiten. Dabei wird deine IP-Adresse an Cloudflare übertragen; Daten können in den USA verarbeitet werden. Laut Cloudflare nutzt der Dienst keine Cookies, keinen Local Storage und kein Fingerprinting.',
       analyticsNotConfiguredDescription:
         'Cloudflare Web Analytics ist in diesem Build nicht konfiguriert. Es ist kein Analysedienst aktiv.',
-      disableAnalyticsButton: 'Analyse deaktivieren',
-      analyticsDisabledButton: 'Analyse deaktiviert',
-      enableAnalyticsButton: 'Analyse aktivieren',
+      declineButton: 'Ablehnen',
+      allowButton: 'Erlauben',
       marketingTitle: 'Marketing',
       marketingDescription: 'Nicht verwendet. Es ist kein Werbepixel oder Marketing-Tracker aktiv.',
       updateHint:
-        'Die Bestätigung dieses Hinweises ist keine Einwilligung in Analyse oder Marketing. Cloudflare Web Analytics wird ohne Analyse-Cookies oder Local Storage, Nutzer-/Besucher-/Geräte-IDs zur individuellen Wiedererkennung, Nutzerprofile oder Cross-Site-Tracking eingesetzt; Marketing-Technologien werden nicht verwendet.',
+        'Du kannst deine Wahl hier jederzeit ändern. Lehnst du später ab, wird ab dann nicht mehr gezählt. Deine Wahl wird als Nachweis auf dem Server protokolliert.',
       activeLabel: 'Immer aktiv',
-      enabledLabel: 'Analytics aktiviert',
-      disabledLabel: 'Analytics deaktiviert',
+      enabledLabel: 'Erlaubt',
+      disabledLabel: 'Nicht aktiv',
       notUsedLabel: 'Nicht verwendet',
       settingsButton: 'Cookie-Information',
     },

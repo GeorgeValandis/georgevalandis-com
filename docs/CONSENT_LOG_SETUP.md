@@ -164,7 +164,7 @@ Each decision stores:
 - IPs are not stored in plain text; only a salted hash is stored.
 - Consent storage is scoped. The main website uses `site`; app landing pages use `app:{slug}`, for example `app:glanceaway`.
 - The browser storage keys are scoped too, so a consent decision on one standalone landing page does not silently cover another app landing page on the same host.
-- The browser generates a Consent ID for each logged acknowledgement. It is sent only with the
+- The browser generates a Consent ID for each logged choice. It is sent only with the
   server record; the current notice UI does not display it.
 - CSV export supports customer lookup by `consent_id` and landing page lookup by `scope`, `page_url`, or `page_contains`.
 - If `config.php` is missing, logging fails safely and the banner still works.
