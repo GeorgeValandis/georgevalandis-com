@@ -79,7 +79,7 @@ export default async function AppPrivacyStatementPage({
 
     return (
       <main className="min-h-screen bg-gray-950 text-gray-50">
-        <article className="max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24">
+        <article className="wrap-break-word max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24">
           <Link
             href={`/apps/${app.slug}/`}
             className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
@@ -162,8 +162,8 @@ export default async function AppPrivacyStatementPage({
             <section>
               <h2 className="text-2xl font-semibold text-white mb-3">3. Hosting</h2>
               <p>
-                This website is hosted by ALL-INKL.COM - Neue Medien Munnich, Inh. Rene
-                Munnich, Hauptstrasse 68, 02742 Friedersdorf, Germany.
+                This website is hosted by ALL-INKL.COM - Neue Medien Münnich, Inh. René
+                Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany.
               </p>
               <p>
                 When you open the landing page, technical access data may be processed in server
@@ -240,13 +240,17 @@ export default async function AppPrivacyStatementPage({
               </p>
               <p>
                 Your choice is also logged on the server: a random number, time, choice, notice
-                version, scope, page address, language, time zone, user agent, and a salted hash of
-                your IP address.
+                version, scope, page address without added parameters, language, user agent, and a
+                salted hash of your IP address. Entries older than 180 days are deleted the next time
+                any visitor makes a choice.
               </p>
               <p>
                 The provider is Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.
                 With the manual integration used here, the beacon is loaded from{' '}
-                <code>static.cloudflareinsights.com</code>. Data may be processed in the USA. Further
+                <code>static.cloudflareinsights.com</code>. Data may be processed in the USA. Cloudflare
+                states that it is certified under the EU-U.S. Data Privacy Framework (Article 45
+                GDPR). If that basis lapses, its contract provides for the EU Standard Contractual
+                Clauses (Article 46 GDPR). Further
                 information is available in
                 Cloudflare&apos;s{' '}
                 <a
@@ -368,8 +372,8 @@ export default async function AppPrivacyStatementPage({
                 retention obligations.
               </p>
               <p>
-                The necessary cookies are kept for up to 180 days. The log of your choice is kept only
-                as long as it is needed to document that choice.
+                The necessary cookies are kept for up to 180 days. Entries in the log of your
+                choice are deleted after 180 days, the next time any visitor makes a choice.
               </p>
               {usesAggregateCampaignMeasurement ? (
                 <p>

@@ -14,7 +14,7 @@ export default function PrivacyStatementContent({
 
   return (
     <main className="min-h-screen bg-gray-950 text-gray-50">
-      <article className="max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24">
+      <article className="max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24 hyphens-auto wrap-break-word">
         <Link
           href={localizedPath(locale, '/')}
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
@@ -27,7 +27,7 @@ export default function PrivacyStatementContent({
           <p className="text-amber-400 font-mono text-sm tracking-wider uppercase mb-3">
             {isGerman ? 'Rechtliches' : 'Legal'}
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+          <h1 className="hyphens-auto wrap-break-word text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             {isGerman ? 'Datenschutzerklärung' : 'Privacy Statement'}
           </h1>
         </header>
@@ -70,10 +70,10 @@ export default function PrivacyStatementContent({
             <p>Georgios Avenidis</p>
             <p>Berliner Strasse 235</p>
             <p>65205 Wiesbaden</p>
-            <p>Germany</p>
-            <p>Phone: +49 (0) 173 4625411</p>
+            <p>{isGerman ? 'Deutschland' : 'Germany'}</p>
+            <p>{isGerman ? 'Telefon' : 'Phone'}: +49 (0) 173 4625411</p>
             <p>
-              Email:{' '}
+              {isGerman ? 'E-Mail' : 'Email'}:{' '}
               <a
                 href="mailto:info@georgevalandis.com"
                 className="text-amber-300 hover:text-amber-200 transition-colors"
@@ -87,8 +87,8 @@ export default function PrivacyStatementContent({
             <h2 className="text-2xl font-semibold text-white mb-3">3. Hosting</h2>
             <p>
               {isGerman
-                ? 'Diese Website wird bei ALL-INKL.COM - Neue Medien Munnich, Inh. Rene Munnich, Hauptstrasse 68, 02742 Friedersdorf, Deutschland, gehostet.'
-                : 'This website is hosted by ALL-INKL.COM - Neue Medien Munnich, Inh. Rene Munnich, Hauptstrasse 68, 02742 Friedersdorf, Germany.'}
+                ? 'Diese Website wird bei ALL-INKL.COM - Neue Medien Münnich, Inh. René Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland, gehostet.'
+                : 'This website is hosted by ALL-INKL.COM - Neue Medien Münnich, Inh. René Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany.'}
             </p>
             <p>
               {isGerman ? 'Angaben des Anbieters:' : 'Provider details:'}{' '}
@@ -201,10 +201,11 @@ export default function PrivacyStatementContent({
                 </p>
                 <p>
                   Deine Auswahl wird auf dem Server protokolliert: eine zufällige Nummer, Zeitpunkt,
-                  Auswahl, Version des Hinweises, Geltungsbereich, Seitenadresse, Sprache, Zeitzone,
-                  User-Agent und ein gesalzener Hash deiner IP-Adresse. Rechtsgrundlage ist Art. 6
+                  Auswahl, Version des Hinweises, Geltungsbereich, Seitenadresse ohne
+                  angehängte Parameter, Sprache, User-Agent und ein gesalzener Hash deiner IP-Adresse. Rechtsgrundlage ist Art. 6
                   Abs. 1 lit. f DSGVO; das berechtigte Interesse ist, deine Auswahl nachweisen zu
-                  können.
+                  können. Einträge, die älter als 180 Tage sind, werden gelöscht, sobald das nächste
+                  Mal jemand eine Auswahl trifft.
                 </p>
               </>
             ) : (
@@ -232,9 +233,10 @@ export default function PrivacyStatementContent({
                 </p>
                 <p>
                   Your choice is logged on the server: a random number, time, choice, notice version,
-                  scope, page address, language, time zone, user agent, and a salted hash of your IP
+                  scope, page address without added parameters, language, user agent, and a salted hash of your IP
                   address. The legal basis is Article 6(1)(f) GDPR; the legitimate interest is being
-                  able to document your choice.
+                  able to document your choice. Entries older than 180 days are deleted the next time any
+                  visitor makes a choice.
                 </p>
               </>
             )}
@@ -264,7 +266,10 @@ export default function PrivacyStatementContent({
                   In der manuellen Einbindung wird der Beacon von{' '}
                   <code>static.cloudflareinsights.com</code> geladen und übermittelt Messdaten an
                   Cloudflare. Anbieter ist Cloudflare, Inc., 101 Townsend Street, San Francisco, CA
-                  94107, USA. Die Daten können in den USA verarbeitet werden. Weitere Informationen findest du in der{' '}
+                  94107, USA. Die Daten können in den USA verarbeitet werden.
+                  Cloudflare ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert
+                  (Art. 45 DSGVO). Fällt diese Grundlage weg, gelten laut Vertrag die
+                  Standardvertragsklauseln der EU-Kommission (Art. 46 DSGVO). Weitere Informationen findest du in der{' '}
                   <a
                     href="https://www.cloudflare.com/privacypolicy/"
                     target="_blank"
@@ -314,7 +319,10 @@ export default function PrivacyStatementContent({
                   With the manual integration used here, the beacon is loaded from{' '}
                   <code>static.cloudflareinsights.com</code> and measurement data is sent to
                   Cloudflare. The provider is Cloudflare, Inc., 101 Townsend Street, San Francisco,
-                  CA 94107, USA. Data may be processed in the USA. Further information is available in Cloudflare’s{' '}
+                  CA 94107, USA. Data may be processed in the USA. Cloudflare states that it is
+                  certified under the EU-U.S. Data Privacy Framework (Article 45 GDPR). If that basis
+                  lapses, its contract provides for the EU Standard Contractual Clauses (Article 46
+                  GDPR). Further information is available in Cloudflare’s{' '}
                   <a
                     href="https://www.cloudflare.com/privacypolicy/"
                     target="_blank"
@@ -379,7 +387,7 @@ export default function PrivacyStatementContent({
                 <p>
                   Die Verarbeitung erfolgt auf Grundlage deiner Einwilligung nach Art. 6 Abs. 1 lit. a
                   DSGVO. Die Einwilligung wird durch das Absenden des eindeutig beschrifteten Buttons
-                  „Abonnieren“ bzw. „Subscribe“ erteilt; dieser Anmeldevorgang wird serverseitig als
+                  „Abonnieren“ bzw. „Subscribe“ erteilt; dieser Anmeldevorgang wird serverseitig als{' '}
                   <span className="font-mono text-sm">signup_requested</span>-Ereignis mit Zeitstempel
                   protokolliert. Wir verwenden zusätzlich ein Double-Opt-in-Verfahren. Die
                   Bestätigungsnachricht dient ausschließlich der Bestätigung der Anmeldung. Du kannst

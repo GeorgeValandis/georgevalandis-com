@@ -12,7 +12,7 @@ export default function ImprintContent({ locale }: ImprintContentProps) {
 
   return (
     <main className="min-h-screen bg-gray-950 text-gray-50">
-      <article className="max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24">
+      <article className="max-w-3xl mx-auto px-6 lg:px-8 py-16 md:py-24 hyphens-auto wrap-break-word">
         <Link
           href={localizedPath(locale, '/')}
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
@@ -38,16 +38,16 @@ export default function ImprintContent({ locale }: ImprintContentProps) {
             <p>Georgios Andi Avenidis</p>
             <p>Berliner Strasse 235</p>
             <p>65205 Wiesbaden</p>
-            <p>Germany</p>
+            <p>{isGerman ? 'Deutschland' : 'Germany'}</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-3">
               {isGerman ? 'Kontakt' : 'Contact'}
             </h2>
-            <p>Phone: +49 (0) 173 4625411</p>
+            <p>{isGerman ? 'Telefon' : 'Phone'}: +49 (0) 173 4625411</p>
             <p>
-              Email:{' '}
+              {isGerman ? 'E-Mail' : 'Email'}:{' '}
               <a
                 href="mailto:info@georgevalandis.com"
                 className="text-amber-300 hover:text-amber-200 transition-colors"

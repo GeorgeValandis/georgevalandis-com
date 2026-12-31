@@ -54,10 +54,7 @@ export function readAnalyticsChoice(scope: string): AnalyticsChoice | null {
 
 export function storeAnalyticsChoice(scope: string, choice: AnalyticsChoice): void {
   document.cookie = `${getCookieName(scope)}=${NOTICE_VERSION}-${choice}; Max-Age=${COOKIE_MAX_AGE_SECONDS}; Path=/; SameSite=Lax; Secure`;
-
-  if (choice === 'yes') {
-    document.cookie = `${LEGACY_OPTOUT_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
-  }
+  // The legacy opt-out stays: it still counts as "no" for every scope without a choice of its own.
 }
 
 /** Analytics may only run after "Allow" in the scope of the page that is being viewed. */

@@ -31,5 +31,5 @@ CREATE TABLE IF NOT EXISTS consent_log (
 -- Existing installations created before scope support need:
 -- ALTER TABLE consent_log ADD COLUMN scope VARCHAR(128) NOT NULL DEFAULT 'site' AFTER policy_version;
 -- ALTER TABLE consent_log ADD KEY idx_consent_log_scope (scope);
--- Retention is defined by the applicable purpose and documented in the privacy statement.
+-- Retention: public/consent/log.php deletes entries older than 180 days on every new choice (see privacy statement).
 -- Do not copy the cookie-consent retention rules into the separate newsletter event log.

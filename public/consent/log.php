@@ -78,7 +78,10 @@ $userAgent = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 512);
 $scope = isset($payload['scope']) && is_string($payload['scope']) && $payload['scope'] !== ''
     ? substr($payload['scope'], 0, 128)
     : 'site';
-$pageUrl = isset($payload['pageUrl']) ? substr((string) $payload['pageUrl'], 0, 2048) : null;
+// Keep the address without query string and fragment.
+$pageUrl = isset($payload['pageUrl']) && is_string($payload['pageUrl'])
+    ? substr((string) preg_replace('/[?#].*$/s', '', $payload['pageUrl']), 0, 2048)
+    : null;
 $locale = isset($payload['locale']) ? substr((string) $payload['locale'], 0, 32) : null;
 $timezone = isset($payload['timezone']) ? substr((string) $payload['timezone'], 0, 64) : null;
 
@@ -146,6 +149,13 @@ try {
         ':ip_hash' => $ipHash,
         ':user_agent' => $userAgent,
     ]);
+
+    try {
+        // Retention as stated in the privacy statement. created_at is set by the database, not by the visitor.
+        $pdo->exec('DELETE FROM consent_log WHERE created_at < CURRENT_TIMESTAMP(6) - INTERVAL 180 DAY');
+    } catch (Throwable $exception) {
+        error_log('consent: retention cleanup failed');
+    }
 
     echo json_encode(['ok' => true]);
 } catch (Throwable $exception) {

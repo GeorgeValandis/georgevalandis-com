@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Impressum - George Valandis',
-  description: 'Impressumsangaben und Anbieterkennzeichnung fuer georgevalandis.com.',
+  description: 'Impressumsangaben und Anbieterkennzeichnung für georgevalandis.com.',
   alternates: {
     canonical: '/de/imprint/',
     languages: localizedAlternates('/imprint/', '/de/imprint/'),

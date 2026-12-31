@@ -12,9 +12,9 @@ import {
 import { detectLocaleFromPathname, localizedPath } from '@/lib/siteLocale';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-const POLICY_VERSION = 4;
+const POLICY_VERSION = 5;
 export const OPEN_COOKIE_SETTINGS_EVENT = 'gv:open-cookie-settings';
 const hasConfiguredAnalytics = Boolean(
   process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim()
@@ -29,7 +29,7 @@ type ChoiceButtonsProps = {
 // Declining must be as easy as allowing: same level, same size, same look.
 function ChoiceButtons({ declineLabel, allowLabel, onChoose }: ChoiceButtonsProps) {
   const className =
-    'min-w-32 flex-1 rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400 sm:flex-none';
+    'min-w-0 flex-1 rounded-full bg-amber-500 px-4 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400 sm:min-w-32 sm:flex-none sm:px-5';
 
   return (
     <div className="flex w-full gap-3 sm:w-auto">
@@ -61,7 +61,6 @@ function createConsentId(): string {
 }
 
 function logChoice(scope: string, choice: AnalyticsChoice, locale: string): void {
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
   const payload = {
     consentId: createConsentId(),
     consentVersion: NOTICE_VERSION,
@@ -76,9 +75,9 @@ function logChoice(scope: string, choice: AnalyticsChoice, locale: string): void
     analytics: choice === 'yes',
     marketing: false,
     decidedAt: new Date().toISOString(),
-    pageUrl: window.location.href,
+    // Path only: query strings can carry campaign labels or personal data.
+    pageUrl: window.location.origin + window.location.pathname,
     locale,
-    timezone,
   };
 
   void fetch('/consent/log.php', {
@@ -127,6 +126,7 @@ export default function CookieConsent() {
   const [choice, setChoice] = useState<AnalyticsChoice | null>(null);
   const [showBanner, setShowBanner] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -149,6 +149,23 @@ export default function CookieConsent() {
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openCookieSettings);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openCookieSettings);
   }, []);
+
+  // showModal() brings Escape, focus handling and an inert page behind the dialog.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!showDetails || !dialog) {
+      return;
+    }
+    dialog.showModal();
+    return () => dialog.close();
+  }, [showDetails]);
+
+  const closeDetails = () => {
+    setShowDetails(false);
+    if (choice === null) {
+      setShowBanner(true);
+    }
+  };
 
   const choose = (nextChoice: AnalyticsChoice) => {
     storeAnalyticsChoice(scope, nextChoice);
@@ -236,13 +253,21 @@ export default function CookieConsent() {
       ) : null}
 
       {showDetails ? (
-        <section className="fixed inset-0 z-[1001] flex items-end justify-center bg-black/70 px-4 py-6 sm:items-center">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cookie-details-title"
-            className="max-h-[calc(100dvh-3rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-gray-950 p-6 shadow-2xl shadow-black/60 motion-safe:animate-[fadeIn_180ms_ease-out]"
-          >
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="cookie-details-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeDetails();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeDetails();
+            }
+          }}
+          className="mx-auto mb-6 mt-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-gray-950 text-gray-50 shadow-2xl shadow-black/60 backdrop:bg-black/70 motion-safe:animate-[fadeIn_180ms_ease-out] sm:my-auto"
+        >
+          <div className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="mb-2 text-xs font-mono uppercase tracking-[0.2em] text-amber-400">
@@ -254,12 +279,7 @@ export default function CookieConsent() {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  setShowDetails(false);
-                  if (choice === null) {
-                    setShowBanner(true);
-                  }
-                }}
+                onClick={closeDetails}
                 className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-gray-300 transition-colors hover:bg-white/5"
               >
                 {copy.close}
@@ -317,10 +337,10 @@ export default function CookieConsent() {
               <div className="w-full sm:ml-auto sm:w-auto">{actions}</div>
             </div>
           </div>
-        </section>
+        </dialog>
       ) : null}
 
-      {choice !== null && !showBanner && !showDetails && !isAfterWorkPreview ? (
+      {choice !== null && !showBanner && !isAfterWorkPreview ? (
         <button
           type="button"
           onClick={() => setShowDetails(true)}
