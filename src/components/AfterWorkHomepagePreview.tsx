@@ -198,6 +198,8 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           cursor: pointer; transition: background-color 150ms;
         }
         .calm-pill:hover { background: #ff9b59; }
+        .calm-pill-quiet { border: 1px solid #f7f3ec80; background: #050a1399; color: #f7f3ec; }
+        .calm-pill-quiet:hover { background: #f7f3ec1f; }
         .calm-pill:disabled { cursor: default; opacity: 0.7; }
 
         .calm-link { color: #ff9b59; font-weight: 550; text-underline-offset: 4px; }
@@ -289,7 +291,10 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
             <span className="whitespace-nowrap">{copy.hero.suffix[1]}</span>
           </h1>
           <p className="mt-[18px] text-balance text-[18px] text-[#b4b9c4] lg:text-[21px]">{copy.hero.description}</p>
-          <a href="#preview-apps" className="calm-pill mt-[30px]">{copy.hero.cta}</a>
+          <div className="mt-[30px] flex flex-col items-start gap-3 sm:flex-row">
+            <a href="#preview-after-work" className="calm-pill">{copy.hero.newsletterCta}</a>
+            <a href="#preview-apps" className="calm-pill calm-pill-quiet">{copy.hero.cta}</a>
+          </div>
         </div>
       </section>
 
