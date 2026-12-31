@@ -5,6 +5,7 @@ import { previewCopy } from '@/content/afterWorkPreviewCopy';
 import { blogPosts } from '@/content/blogPosts';
 import { formatBlogPostDate, germanBlogPostTranslations } from '@/content/blogPostTranslations';
 import { localizedPath, type SiteLocale } from '@/lib/siteLocale';
+import CalmContactForm from '@/components/CalmContactForm';
 import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/CookieConsent';
 import { Check } from 'lucide-react';
 import Image from 'next/image';
@@ -160,8 +161,14 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
 
   const latestPosts = blogPosts.slice(0, 2).map((post) => ({
     ...post,
-    title: locale === 'de' ? germanBlogPostTranslations[post.slug].title : post.title,
+    title: locale === 'de' ? germanBlogPostTranslations[post.slug]?.title ?? post.title : post.title,
   }));
+
+  const languageLink = {
+    href: locale === 'de' ? '/' : '/de/',
+    hrefLang: locale === 'de' ? 'en' : 'de',
+    lang: locale === 'de' ? 'en' : 'de',
+  };
 
   return (
     <main className="calm-home min-h-screen overflow-clip bg-[#050a13] text-[17px] leading-[1.55] text-[#f7f3ec]">
@@ -169,7 +176,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
         .calm-home .calm-wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
         .calm-home h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 680; text-wrap: balance; }
         .calm-home section[id] { scroll-margin-top: 0; }
-        .calm-home a:focus-visible, .calm-home button:focus-visible, .calm-home input:focus-visible {
+        .calm-home a:focus-visible, .calm-home button:focus-visible, .calm-home input:focus-visible, .calm-home textarea:focus-visible {
           outline: 2px solid #ff9b59; outline-offset: 4px;
         }
 
@@ -233,11 +240,18 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           <a href="#preview-home" className="text-[19px] font-[650] tracking-[-0.02em]">
             george<span className="text-[#ff8a3d]">.</span>valandis
           </a>
-          <nav aria-label={locale === 'de' ? 'Hauptmenü' : 'Main menu'} className="hidden gap-9 text-[15px] text-[#c3c7cf] lg:flex">
+          <nav aria-label={locale === 'de' ? 'Hauptmenü' : 'Main menu'} className="ml-auto hidden gap-9 text-[15px] text-[#c3c7cf] lg:flex">
             {copy.nav.links.map((item) => (
               <a key={item.href} href={item.href} className="py-2 transition-colors hover:text-white">{item.label}</a>
             ))}
           </nav>
+          <Link
+            {...languageLink}
+            aria-label={locale === 'de' ? 'English' : 'Deutsch'}
+            className="ml-auto mr-3 inline-flex h-11 min-w-11 items-center justify-center text-[15px] font-semibold text-[#c3c7cf] transition-colors hover:text-white lg:ml-9 lg:mr-0 lg:min-w-0"
+          >
+            {locale === 'de' ? 'EN' : 'DE'}
+          </Link>
           <button
             type="button"
             aria-label={isMenuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
@@ -286,7 +300,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
             <h2>{copy.apps.title}</h2>
             <Link href="/apps/" className="calm-link mt-6 inline-block">{copy.apps.viewAll}</Link>
           </div>
-          <ul className="mx-auto mt-10 grid max-w-[420px] grid-cols-[repeat(3,minmax(0,92px))] justify-between gap-y-[26px] md:m-0 md:max-w-none md:grid-cols-[repeat(3,132px)] md:gap-x-7 md:gap-y-9">
+          <ul aria-label={copy.apps.title} className="mx-auto mt-10 grid max-w-[420px] grid-cols-[repeat(3,minmax(0,92px))] justify-between gap-y-[26px] md:m-0 md:max-w-none md:grid-cols-[repeat(3,132px)] md:gap-x-7 md:gap-y-9">
             {featuredApps.map((app) => (
               <li key={app.slug}>
                 <Link href={app.websitePath ?? '/apps/'} className="group block text-center text-[13px] leading-[1.3] text-[#c9ccd3] transition-colors hover:text-white md:text-[15px]">
@@ -392,7 +406,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           {latestPosts.map((post) => (
             <Link key={post.slug} href={localizedPath(locale, `/blog/${post.slug}/`)} className="group mt-[26px] block">
               <span className="mb-[3px] block text-[14px] text-[#949ba8]">{formatBlogPostDate(post, locale)}</span>
-              <span className="block text-[18px] font-[550] leading-[1.4] transition-colors group-hover:text-[#ff9b59]">{post.title}</span>
+              <h3 className="text-[18px] font-[550] leading-[1.4] transition-colors group-hover:text-[#ff9b59]">{post.title}</h3>
             </Link>
           ))}
           <Link href={localizedPath(locale, '/blog/')} className="calm-link mt-8 inline-block">{copy.blog.viewAll}</Link>
@@ -403,6 +417,9 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
         <div className="calm-wrap">
           <h2>{copy.contact.title}</h2>
           <a href="mailto:info@georgevalandis.com" className="calm-link mt-[18px] inline-block text-[min(20px,5.4vw)]">info@georgevalandis.com</a>
+          <div>
+            <CalmContactForm locale={locale} openLabel={copy.contact.openForm} />
+          </div>
         </div>
       </section>
 
@@ -418,7 +435,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           >
             {copy.footer.homeCookies}
           </button>
-          <Link href={locale === 'de' ? '/' : '/de/'} hrefLang={locale === 'de' ? 'en' : 'de'} lang={locale === 'de' ? 'en' : 'de'} className="py-2.5 hover:text-white">
+          <Link {...languageLink} className="py-2.5 hover:text-white">
             {locale === 'de' ? 'English' : 'Deutsch'}
           </Link>
         </nav>

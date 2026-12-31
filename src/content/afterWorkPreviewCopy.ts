@@ -56,6 +56,7 @@ export type PreviewCopy = {
   };
   contact: {
     title: string;
+    openForm: string;
   };
   footer: {
     copyright: string;
@@ -91,12 +92,12 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       imageAlt: 'A warm late-night developer desk with a laptop',
     },
     apps: {
-      title: 'My Apps',
+      title: 'My apps',
       viewAll: 'View all apps',
     },
     afterWork: {
-      homeTitle: 'Notes from building apps',
-      homeDescription: 'Once a week, short.',
+      homeTitle: 'Notes on building apps',
+      homeDescription: 'Once a week, kept short. New betas go here first.',
       eyebrow: 'George Valandis — Afterwork Newsletter',
       title: 'Notes from building apps after everyone else goes offline.',
       description: "A short weekly note about the apps I'm building, the decisions behind them, and what I learn along the way.",
@@ -112,7 +113,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       confirmationRequired: 'Please confirm your email',
       alreadySubscribed: 'You are already subscribed. No further action is needed.',
       consentSaving: 'Saving…',
-      consentRecorded: "If a confirmation is needed, you'll receive an email.",
+      consentRecorded: "If confirmation is needed, you'll get an email.",
       consentError: 'Something went wrong. Please try again.',
       legalNotice: 'By subscribing, you agree to receive the Afterwork Newsletter. You can unsubscribe at any time.',
       privacyLink: 'Privacy details',
@@ -143,7 +144,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
     },
     about: {
       title: "I'm George.",
-      description: 'Indie iOS developer from Germany. I turn ideas into useful tools for everyday life.',
+      description: 'Indie iOS developer from Germany. I turn ideas into apps for everyday life.',
       imageAlt: 'George Valandis',
     },
     blog: {
@@ -151,7 +152,8 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       viewAll: 'All posts',
     },
     contact: {
-      title: 'Write to me',
+      title: 'Say hello',
+      openForm: 'Write a message',
     },
     footer: {
       copyright: '© 2026 George Valandis.',
@@ -190,7 +192,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
     },
     afterWork: {
       homeTitle: 'Notizen vom App-Bauen',
-      homeDescription: 'Einmal pro Woche, kurz.',
+      homeDescription: 'Einmal pro Woche, kurz. Neue Betas zuerst hier.',
       eyebrow: 'George Valandis — Afterwork-Newsletter',
       title: 'Notizen vom App-Bauen, nachdem alle anderen offline gegangen sind.',
       description: 'Eine kurze wöchentliche Notiz über die Apps, die ich baue, die Entscheidungen dahinter und das, was ich dabei lerne.',
@@ -206,7 +208,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       confirmationRequired: 'Bitte bestätige deine E-Mail-Adresse',
       alreadySubscribed: 'Du bist bereits angemeldet. Es ist nichts weiter nötig.',
       consentSaving: 'Wird gespeichert …',
-      consentRecorded: 'Wenn eine Bestätigung erforderlich ist, erhältst du eine E-Mail.',
+      consentRecorded: 'Falls eine Bestätigung nötig ist, bekommst du eine E-Mail.',
       consentError: 'Das hat nicht geklappt. Bitte versuche es erneut.',
       legalNotice: 'Mit deiner Anmeldung stimmst du dem Afterwork-Newsletter zu. Du kannst dich jederzeit abmelden.',
       privacyLink: 'Datenschutz',
@@ -237,7 +239,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
     },
     about: {
       title: 'Ich bin George.',
-      description: 'Indie-iOS-Entwickler aus Deutschland. Ich mache aus Ideen nützliche Werkzeuge für den Alltag.',
+      description: 'Indie-iOS-Entwickler aus Deutschland. Ich mache aus Ideen Apps für den Alltag.',
       imageAlt: 'George Valandis',
     },
     blog: {
@@ -246,6 +248,7 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
     },
     contact: {
       title: 'Schreib mir',
+      openForm: 'Nachricht schreiben',
     },
     footer: {
       copyright: '© 2026 George Valandis.',
