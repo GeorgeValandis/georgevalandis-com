@@ -121,7 +121,8 @@ export default function CookieConsent() {
   const scope = getNoticeScope(pathname);
   const privacyPath = getPrivacyPath(pathname, locale);
   // The preview homepage has the same control in its visible footer.
-  const isAfterWorkPreview = /^\/(?:de\/)?after-work-preview\/?$/.test(pathname ?? '');
+  // These pages offer the cookie settings in their own footer, so no floating button there.
+  const hasFooterCookieLink = /^\/(?:de\/?)?(?:after-work-preview\/?)?$/.test(pathname ?? '');
   const [isMounted, setIsMounted] = useState(false);
   const [choice, setChoice] = useState<AnalyticsChoice | null>(null);
   const [showBanner, setShowBanner] = useState(false);
@@ -340,7 +341,7 @@ export default function CookieConsent() {
         </dialog>
       ) : null}
 
-      {choice !== null && !showBanner && !isAfterWorkPreview ? (
+      {choice !== null && !showBanner && !hasFooterCookieLink ? (
         <button
           type="button"
           onClick={() => setShowDetails(true)}

@@ -3,25 +3,24 @@ import type { SiteLocale } from '@/lib/siteLocale';
 export type PreviewCopy = {
   nav: {
     links: { label: string; href: string }[];
-    cta: string;
+    openMenu: string;
+    closeMenu: string;
   };
   hero: {
-    badge: [string, string];
     prefix: string;
     highlight: string;
-    suffix: string;
+    suffix: string[];
     description: string;
-    primaryCta: string;
-    secondaryCta: string;
+    cta: string;
     imageAlt: string;
   };
   apps: {
-    eyebrow: string;
     title: string;
     viewAll: string;
-    ariaLabel: string;
   };
   afterWork: {
+    homeTitle: string;
+    homeDescription: string;
     eyebrow: string;
     title: string;
     description: string;
@@ -47,21 +46,15 @@ export type PreviewCopy = {
     gallery: { image: string; alt: string; caption: string }[];
   };
   about: {
-    eyebrow: string;
     title: string;
     description: string;
-    cta: string;
-    quote: string[];
     imageAlt: string;
   };
   blog: {
-    eyebrow: string;
     title: string;
     viewAll: string;
-    postsBySlug: Record<string, { title: string; excerpt: string }>;
   };
   contact: {
-    eyebrow: string;
     title: string;
   };
   footer: {
@@ -71,64 +64,39 @@ export type PreviewCopy = {
     imprint: string;
     setup: string;
     backToTop: string;
+    homeCookies: string;
+    homePrivacy: string;
+    homeSetup: string;
   };
-};
-
-export const germanAppSubtitles: Record<string, string> = {
-  flowa: 'Verstehe deinen Zyklus. Stärke deine Gesundheit',
-  flower: 'Zyklus, Stimmung & Self-Care im Blick',
-  moodflora: 'Stimmungen tracken. Wohlbefinden stärken',
-  'my-grain-tracker': 'Migräneepisoden erfassen und Muster erkennen',
-  glanceaway: 'Deine sanfte Erinnerung für gesunde Augen',
-  'perfect-day': 'Tägliche Routinen & kleine Fortschritte',
-  frokus: 'Besser fokussieren mit Pomodoro-Sessions',
-  savetap: 'Alltägliche Entscheidungen in echtes Sparen verwandeln',
-  'ring-sizer': 'Ringgrößen messen & umrechnen',
-  quitergy: 'Energiegetränke & Koffein im Blick',
-  axlo: 'Ein gemütlicher virtueller Axolotl-Begleiter',
-  trexlo: 'Ein gemütlicher virtueller T-Rex-Begleiter',
-  'store-reviews': 'Eine Inbox für deine App-Store-Bewertungen',
-  medimemo: 'Medikamentenerinnerungen mit optionalem Lifetime-Unlock',
-  notebuddy: 'Liebe Notizen & kleine Zeichnungen',
-  lifechron: 'Dein Leben in Jahren, Monaten, Wochen und Tagen',
-  nightlock: 'Kein versehentliches Scrollen nach 22:30 Uhr',
-  'darts-scorekeeper': 'Dart-Anzeigetafel & 501-Scorer',
-  'padel-scorekeeper': 'Schnelle Padel-Anzeige für Doppelmatches',
-  'topf-budget': 'Monatsbudget, klar und übersichtlich',
-  'one-sentence': 'Ein ruhiges Tagesjournal für einen wichtigen Gedanken',
 };
 
 export const previewCopy: Record<SiteLocale, PreviewCopy> = {
   en: {
     nav: {
       links: [
-        { label: 'Home', href: '#preview-home' },
         { label: 'Apps', href: '#preview-apps' },
         { label: 'Newsletter', href: '#preview-after-work' },
-        { label: 'Bio', href: '#preview-about' },
-        { label: 'Blog', href: '#preview-blog' },
-        { label: 'Setup', href: '/setup/' },
+        { label: 'About', href: '#preview-about' },
         { label: 'Contact', href: '#preview-contact' },
       ],
-      cta: "Let's Talk",
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     hero: {
-      badge: ['iOS Developer', 'Solopreneur'],
       prefix: 'I build',
       highlight: 'iOS apps',
-      suffix: 'from 5 to 9.',
-      description: 'Useful tools for everyday life, built in Germany.',
-      primaryCta: 'Explore My Apps',
-      secondaryCta: 'Join my Newsletter',
-      imageAlt: 'A warm late-night developer desk with a laptop and notebook',
+      suffix: ['from 5', 'to 9.'],
+      description: 'Useful tools for everyday life.',
+      cta: 'See my apps',
+      imageAlt: 'A warm late-night developer desk with a laptop',
     },
     apps: {
-      eyebrow: '01 — Apps',
       title: 'My Apps',
       viewAll: 'View all apps',
-      ariaLabel: 'All apps',
     },
     afterWork: {
+      homeTitle: 'Notes from building apps',
+      homeDescription: 'Once a week, short.',
       eyebrow: 'George Valandis — Afterwork Newsletter',
       title: 'Notes from building apps after everyone else goes offline.',
       description: "A short weekly note about the apps I'm building, the decisions behind them, and what I learn along the way.",
@@ -174,35 +142,16 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       ],
     },
     about: {
-      eyebrow: '02 — Bio',
-      title: 'Building apps, one idea at a time.',
-      description: "I'm George Valandis, an indie iOS developer and solopreneur based in Germany. I build apps because I enjoy turning ideas into something real — useful tools that make everyday life a little bit better.",
-      cta: 'More about me',
-      quote: ['An idea becomes', 'a product when', 'patience gives it shape.', '— George'],
+      title: "I'm George.",
+      description: 'Indie iOS developer from Germany. I turn ideas into useful tools for everyday life.',
       imageAlt: 'George Valandis',
     },
     blog: {
-      eyebrow: '03 — Blog',
-      title: 'Latest from the journey.',
-      viewAll: 'View all posts',
-      postsBySlug: {
-        'finding-a-better-rhythm-while-the-app-list-keeps-growing': {
-          title: 'Finding a Better Rhythm While the App List Keeps Growing',
-          excerpt: 'A look at finding a steadier rhythm between building new apps, improving existing products, and sharing the work honestly.',
-        },
-        'juggling-7-apps-taking-a-breath-and-creating-more-long-form-content': {
-          title: 'Juggling 7 Apps and Finding My Way Back',
-          excerpt: "I'm juggling seven apps, returning to content after a short break, and experimenting with longer-form videos.",
-        },
-        'focus-on-marketing': {
-          title: 'Focus on Marketing',
-          excerpt: "I'm shifting more attention from building apps to marketing them, learning how UGC, short-form video, and story shape discovery.",
-        },
-      },
+      title: 'From the blog',
+      viewAll: 'All posts',
     },
     contact: {
-      eyebrow: '04 — Contact',
-      title: "Let's work together.",
+      title: 'Write to me',
     },
     footer: {
       copyright: '© 2026 George Valandis.',
@@ -211,38 +160,37 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       imprint: 'Imprint',
       setup: 'My setup',
       backToTop: 'Back to top',
+      homeCookies: 'Cookies',
+      homePrivacy: 'Privacy',
+      homeSetup: 'Setup',
     },
   },
   de: {
     nav: {
       links: [
-        { label: 'Start', href: '#preview-home' },
         { label: 'Apps', href: '#preview-apps' },
         { label: 'Newsletter', href: '#preview-after-work' },
-        { label: 'Bio', href: '#preview-about' },
-        { label: 'Blog', href: '#preview-blog' },
-        { label: 'Setup', href: '/de/setup/' },
+        { label: 'Über mich', href: '#preview-about' },
         { label: 'Kontakt', href: '#preview-contact' },
       ],
-      cta: 'Kontakt aufnehmen',
+      openMenu: 'Menü öffnen',
+      closeMenu: 'Menü schließen',
     },
     hero: {
-      badge: ['iOS-Entwickler', 'Solopreneur'],
       prefix: 'Ich baue',
       highlight: 'iOS-Apps',
-      suffix: 'von 17 bis 21 Uhr.',
-      description: 'Nützliche Werkzeuge für den Alltag, gebaut in Deutschland.',
-      primaryCta: 'Meine Apps ansehen',
-      secondaryCta: 'Newsletter abonnieren',
-      imageAlt: 'Ein warmer Entwicklerarbeitsplatz am späten Abend mit Laptop und Notizbuch',
+      suffix: ['von 17 bis', '21 Uhr.'],
+      description: 'Nützliche Werkzeuge für den Alltag.',
+      cta: 'Meine Apps ansehen',
+      imageAlt: 'Ein warmer Entwicklerarbeitsplatz am späten Abend mit Laptop',
     },
     apps: {
-      eyebrow: '01 — Apps',
       title: 'Meine Apps',
       viewAll: 'Alle Apps ansehen',
-      ariaLabel: 'Alle Apps',
     },
     afterWork: {
+      homeTitle: 'Notizen vom App-Bauen',
+      homeDescription: 'Einmal pro Woche, kurz.',
       eyebrow: 'George Valandis — Afterwork-Newsletter',
       title: 'Notizen vom App-Bauen, nachdem alle anderen offline gegangen sind.',
       description: 'Eine kurze wöchentliche Notiz über die Apps, die ich baue, die Entscheidungen dahinter und das, was ich dabei lerne.',
@@ -288,35 +236,16 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       ],
     },
     about: {
-      eyebrow: '02 — Bio',
-      title: 'Apps bauen, eine Idee nach der anderen.',
-      description: 'Ich bin George Valandis, Indie-iOS-Entwickler und Solopreneur aus Deutschland. Ich baue Apps, weil ich es mag, Ideen in etwas Echtes zu verwandeln — in nützliche Werkzeuge, die den Alltag ein kleines bisschen besser machen.',
-      cta: 'Mehr über mich',
-      quote: ['Aus einer Idee wird', 'ein Produkt, wenn', 'Geduld ihr Form gibt.', '— George'],
+      title: 'Ich bin George.',
+      description: 'Indie-iOS-Entwickler aus Deutschland. Ich mache aus Ideen nützliche Werkzeuge für den Alltag.',
       imageAlt: 'George Valandis',
     },
     blog: {
-      eyebrow: '03 — Blog',
-      title: 'Aktuelles aus meiner Reise.',
-      viewAll: 'Alle Beiträge ansehen',
-      postsBySlug: {
-        'finding-a-better-rhythm-while-the-app-list-keeps-growing': {
-          title: 'Einen besseren Rhythmus finden, während die App-Liste wächst',
-          excerpt: 'Ein Blick darauf, wie ich zwischen neuen Apps, Verbesserungen bestehender Produkte und ehrlichem Teilen einen ruhigeren Rhythmus finde.',
-        },
-        'juggling-7-apps-taking-a-breath-and-creating-more-long-form-content': {
-          title: '7 Apps jonglieren und wieder meinen Weg finden',
-          excerpt: 'Ich jongliere gerade mit sieben Apps, kehre nach einer kurzen Pause zum Content zurück und probiere längere Videos aus.',
-        },
-        'focus-on-marketing': {
-          title: 'Fokus auf Marketing',
-          excerpt: 'Ich richte meine Aufmerksamkeit stärker auf das Marketing meiner Apps und lerne, wie UGC, Kurzvideos und gute Geschichten ihre Entdeckung beeinflussen.',
-        },
-      },
+      title: 'Aus dem Blog',
+      viewAll: 'Alle Beiträge',
     },
     contact: {
-      eyebrow: '04 — Kontakt',
-      title: 'Lass uns zusammenarbeiten.',
+      title: 'Schreib mir',
     },
     footer: {
       copyright: '© 2026 George Valandis.',
@@ -325,6 +254,9 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       imprint: 'Impressum',
       setup: 'Mein Setup',
       backToTop: 'Nach oben',
+      homeCookies: 'Cookies',
+      homePrivacy: 'Datenschutz',
+      homeSetup: 'Setup',
     },
   },
 };
