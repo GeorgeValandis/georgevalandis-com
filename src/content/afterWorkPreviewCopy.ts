@@ -12,6 +12,7 @@ export type PreviewCopy = {
     suffix: string[];
     description: string;
     newsletterCta: string;
+    newsletterLabel: string;
     cta: string;
     imageAlt: string;
   };
@@ -89,8 +90,9 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       highlight: 'iOS apps',
       suffix: ['from 5', 'to 9.'],
       description: 'Useful tools for everyday life.',
-      newsletterCta: 'Join my newsletter',
-      cta: 'See my apps',
+      newsletterCta: 'Newsletter',
+      newsletterLabel: 'Newsletter: subscribe',
+      cta: 'My apps',
       imageAlt: 'A warm late-night developer desk with a laptop',
     },
     apps: {
@@ -185,8 +187,9 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       highlight: 'iOS-Apps',
       suffix: ['von 17 bis', '21 Uhr.'],
       description: 'Nützliche Werkzeuge für den Alltag.',
-      newsletterCta: 'Newsletter abonnieren',
-      cta: 'Meine Apps ansehen',
+      newsletterCta: 'Newsletter',
+      newsletterLabel: 'Newsletter abonnieren',
+      cta: 'Meine Apps',
       imageAlt: 'Ein warmer Entwicklerarbeitsplatz am späten Abend mit Laptop',
     },
     apps: {

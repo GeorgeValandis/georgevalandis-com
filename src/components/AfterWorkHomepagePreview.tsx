@@ -198,8 +198,13 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           cursor: pointer; transition: background-color 150ms;
         }
         .calm-pill:hover { background: #ff9b59; }
-        .calm-pill-quiet { border: 1px solid #f7f3ec80; background: #050a1399; color: #f7f3ec; }
-        .calm-pill-quiet:hover { background: #f7f3ec1f; }
+        .calm-pill-quiet { border: 1px solid #f7f3ec66; background: #050a13d9; color: #f7f3ec; }
+        .calm-pill-quiet:hover { background: #1d2431; }
+        .calm-hero-actions {
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 12px;
+          width: 100%; max-width: 400px;
+        }
+        .calm-hero-actions .calm-pill { padding: 0 12px; text-align: center; }
         .calm-pill:disabled { cursor: default; opacity: 0.7; }
 
         .calm-link { color: #ff9b59; font-weight: 550; text-underline-offset: 4px; }
@@ -283,7 +288,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
         <div className="calm-hero-photo">
           <Image src="/after-work-preview/hero-desk.webp" alt={copy.hero.imageAlt} width={1672} height={941} priority />
         </div>
-        <div className="calm-wrap relative z-10 pt-[138px] lg:flex lg:h-full lg:flex-col lg:items-start lg:justify-center lg:pt-0">
+        <div className="calm-wrap relative z-10 pt-[122px] lg:flex lg:h-full lg:flex-col lg:items-start lg:justify-center lg:pt-0">
           <h1 className="text-[min(44px,11.2vw)] font-bold leading-[1.06] tracking-[-0.04em] lg:text-[76px]">
             {copy.hero.prefix} <span className="whitespace-nowrap text-[#ff8a3d]">{copy.hero.highlight}</span>
             <br />
@@ -291,8 +296,8 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
             <span className="whitespace-nowrap">{copy.hero.suffix[1]}</span>
           </h1>
           <p className="mt-[18px] text-balance text-[18px] text-[#b4b9c4] lg:text-[21px]">{copy.hero.description}</p>
-          <div className="mt-[30px] flex flex-col items-start gap-3 sm:flex-row">
-            <a href="#preview-after-work" className="calm-pill">{copy.hero.newsletterCta}</a>
+          <div className="calm-hero-actions mt-[30px]">
+            <a href="#preview-after-work" aria-label={copy.hero.newsletterLabel} className="calm-pill">{copy.hero.newsletterCta}</a>
             <a href="#preview-apps" className="calm-pill calm-pill-quiet">{copy.hero.cta}</a>
           </div>
         </div>
