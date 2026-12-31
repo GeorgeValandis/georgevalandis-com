@@ -10,7 +10,6 @@ export type PreviewCopy = {
     prefix: string;
     highlight: string;
     suffix: string[];
-    description: string;
     newsletterCta: string;
     newsletterLabel: string;
     cta: string;
@@ -89,7 +88,6 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       prefix: 'I build',
       highlight: 'iOS apps',
       suffix: ['from 5', 'to 9.'],
-      description: 'Useful tools for everyday life.',
       newsletterCta: 'Newsletter',
       newsletterLabel: 'Newsletter: subscribe',
       cta: 'My apps',
@@ -186,7 +184,6 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       prefix: 'Ich baue',
       highlight: 'iOS-Apps',
       suffix: ['von 17 bis', '21 Uhr.'],
-      description: 'Nützliche Werkzeuge für den Alltag.',
       newsletterCta: 'Newsletter',
       newsletterLabel: 'Newsletter abonnieren',
       cta: 'Meine Apps',

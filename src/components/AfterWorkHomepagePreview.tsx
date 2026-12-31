@@ -295,8 +295,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
             <span className="whitespace-nowrap">{copy.hero.suffix[0]}</span>{' '}
             <span className="whitespace-nowrap">{copy.hero.suffix[1]}</span>
           </h1>
-          <p className="mt-[18px] text-balance text-[18px] text-[#b4b9c4] lg:text-[21px]">{copy.hero.description}</p>
-          <div className="calm-hero-actions mt-[30px]">
+          <div className="calm-hero-actions mt-9 lg:mt-11">
             <a href="#preview-after-work" aria-label={copy.hero.newsletterLabel} className="calm-pill">{copy.hero.newsletterCta}</a>
             <a href="#preview-apps" className="calm-pill calm-pill-quiet">{copy.hero.cta}</a>
           </div>
