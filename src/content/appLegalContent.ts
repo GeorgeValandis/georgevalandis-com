@@ -1,5 +1,6 @@
 import appLegalContentJson from '@/content/appLegalContent.json';
 import { glanceAwayPrivacyHtml } from '@/content/glanceAwayPrivacy';
+import { glanceAwayTermsHtml } from '@/content/glanceAwayTerms';
 
 type LegacyLegalDocument = {
   sourceUrl: string;
@@ -21,6 +22,11 @@ const appLegalContent = appLegalContentJson as Record<string, LegacyAppLegalCont
 
 const glanceAwayLegalContent: LegacyAppLegalContent = {
   ...appLegalContent.glanceaway,
+  terms: {
+    sourceUrl: 'https://georgevalandis.com/apps/glanceaway/terms-and-conditions/',
+    sourceTitle: 'Terms of Use for GlanceAway',
+    html: glanceAwayTermsHtml,
+  },
   privacy: {
     ...appLegalContent.glanceaway.privacy,
     sourceUrl: 'https://georgevalandis.com/apps/glanceaway/privacy/',
