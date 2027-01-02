@@ -5,6 +5,7 @@ import { previewCopy } from '@/content/afterWorkPreviewCopy';
 import { blogPosts } from '@/content/blogPosts';
 import { formatBlogPostDate, germanBlogPostTranslations } from '@/content/blogPostTranslations';
 import { localizedPath, type SiteLocale } from '@/lib/siteLocale';
+import AppGlobe from '@/components/AppGlobe';
 import CalmContactForm from '@/components/CalmContactForm';
 import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/CookieConsent';
 import { Check } from 'lucide-react';
@@ -15,9 +16,15 @@ import { useEffect, useState } from 'react';
 
 const caveat = Caveat({ subsets: ['latin'], weight: '700' });
 
-const featuredApps = ['glanceaway', 'flowa', 'moodflora', 'my-grain-tracker', 'frokus', 'darts-scorekeeper']
-  .map((slug) => apps.find((app) => app.slug === slug))
-  .filter((app) => app !== undefined);
+// Neighbours in this order sit far apart on the globe, so well-known icons are spread between the others.
+const globeApps = [
+  'glanceaway', 'savetap', 'flowa', 'nightlock', 'moodflora', 'quitergy', 'my-grain-tracker', 'ring-sizer', 'frokus',
+  'notebuddy', 'darts-scorekeeper', 'perfect-day', 'trexlo', 'one-sentence', 'axlo', 'medimemo', 'padel-scorekeeper',
+  'store-reviews', 'topf-budget', 'lifechron', 'kennzeichen', 'perfect75',
+].flatMap((slug) => {
+  const app = apps.find((entry) => entry.slug === slug);
+  return app ? [{ slug, title: app.title, href: app.websitePath ?? '/apps/', icon: getAppIconPath(app.logo) }] : [];
+});
 const aboutArrows = [
   ['M15 2C7 11 7 21 12 31', 'M5 25C8 28 10 30 12.5 32C14 28 16 25 18 22'],
   ['M11 2C14 12 13 22 12 31', 'M5 24C8 27 10 29 12 32C14 28 16 26 19 23'],
@@ -201,9 +208,8 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           background: linear-gradient(#050a13 0, #050a13e6 22%, #050a1300 52%, #050a1300 80%, #050a13 100%);
         }
 
-        .calm-apps {
-          background: radial-gradient(ellipse 90% 46% at 50% 56%, #5a2a12 0, #24150f 55%, #050a13 100%);
-        }
+        .calm-apps { overflow: hidden; }
+        .calm-apps h2, .calm-apps .calm-link { position: relative; z-index: 1; }
 
         .calm-pill {
           display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px;
@@ -258,12 +264,6 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           .calm-hero-photo { height: 640px; }
           .calm-hero-photo img { height: 900px; left: calc(100vw - 1322px); top: -230px; }
           .preview-newsletter-fallback { flex-direction: row; }
-        }
-
-        @media (min-width: 768px) {
-          .calm-apps {
-            background: radial-gradient(ellipse 46% 50% at 74% 50%, #5a2a12 0, #24150f 55%, #050a13 100%);
-          }
         }
 
         @media (min-width: 1024px) {
@@ -403,29 +403,16 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
         </div>
       </section>
 
-      <section id="preview-apps" className="calm-apps py-[84px] md:py-28 lg:py-32">
+      <section id="preview-apps" className="calm-apps py-[84px] md:py-28">
         <div className="calm-wrap md:flex md:items-center md:justify-between">
           <h2 className="md:hidden">{copy.apps.title}</h2>
           <div className="hidden md:block">
             <h2>{copy.apps.title}</h2>
             <Link href="/apps/" className="calm-link mt-6 inline-block">{copy.apps.viewAll}</Link>
           </div>
-          <ul aria-label={copy.apps.title} className="mx-auto mt-10 grid max-w-[420px] grid-cols-[repeat(3,minmax(0,92px))] justify-between gap-y-[26px] md:m-0 md:max-w-none md:grid-cols-[repeat(3,132px)] md:gap-x-7 md:gap-y-9">
-            {featuredApps.map((app) => (
-              <li key={app.slug}>
-                <Link href={app.websitePath ?? '/apps/'} className="group block text-center text-[13px] leading-[1.3] text-[#c9ccd3] transition-colors hover:text-white md:text-[15px]">
-                  <Image
-                    src={getAppIconPath(app.logo)}
-                    alt=""
-                    width={120}
-                    height={120}
-                    className="mx-auto mb-[11px] aspect-square w-full max-w-[92px] rounded-[22px] object-cover md:max-w-[120px] md:rounded-[28px]"
-                  />
-                  {app.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mx-auto mt-6 max-w-[420px] md:m-0 md:w-[min(600px,100%-220px)] md:max-w-none">
+            <AppGlobe items={globeApps} label={copy.apps.title} />
+          </div>
           <Link href="/apps/" className="calm-link mt-10 inline-block md:hidden">{copy.apps.viewAll}</Link>
         </div>
       </section>
