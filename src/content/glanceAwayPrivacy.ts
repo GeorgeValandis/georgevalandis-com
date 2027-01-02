@@ -3,14 +3,14 @@ export const glanceAwayPrivacyHtml = `
 
 <h5 class="wp-block-heading"><strong>Effective Date: January 2, 2027</strong></h5>
 
-<h5 class="wp-block-heading"><strong>Version: 1.8</strong></h5>
+<h5 class="wp-block-heading"><strong>Version: 1.9</strong></h5>
 
 <h5 class="wp-block-heading"><strong>Controller</strong></h5>
 <p>Georgios Andi Avenidis<br>Berliner Strasse 235<br>65205 Wiesbaden, Germany<br>Email: <a href="mailto:info@georgevalandis.com">info@georgevalandis.com</a></p>
 
 <h5 class="wp-block-heading"><strong>1. Introduction</strong></h5>
 <p>This Privacy Policy applies to the GlanceAway app for iPhone, iPad, Mac, and Android developed by Georgios Andi Avenidis. GlanceAway helps users take screen breaks, customize timer intervals, receive reminders, and review simple progress statistics.</p>
-<p>GlanceAway stores your timer settings, break routine, session history, statistics, and preferences on your device. We do not operate a server for this data. If usage measurement is switched on, selected settings and usage values are sent as described in Section 4.</p>
+<p>GlanceAway is designed around local-first tracking. Your timer settings, break routine, session history, statistics, and preferences are stored on your device, not on our servers. Only while “Share usage data” is switched on does GlanceAway send selected usage and settings data, without your name or email address, to our analytics provider TelemetryDeck. Section 4 explains what is sent and how to turn it off.</p>
 
 <h5 class="wp-block-heading"><strong>2. Data Stored on Your Device</strong></h5>
 <p>GlanceAway may store timer settings, work and break intervals, reminder and notification preferences, onboarding and premium state, session history, completed break counts, streaks, statistics, and technical app state locally on your device.</p>
@@ -26,7 +26,7 @@ export const glanceAwayPrivacyHtml = `
 
 <h5 class="wp-block-heading"><strong>4. Product Analytics and Diagnostics</strong></h5>
 <p>GlanceAway measures how the app is used. We have a legitimate interest in understanding where people get stuck and in improving the app (Article 6(1)(f) GDPR).</p>
-<p><strong>Your choice.</strong> Usage measurement is on by default. You can turn it off at any time and without giving a reason: open the settings, go to “Legal”, and switch off “Share usage data”. The app then stops sending usage data and works the same without it. What was sent before is not affected.</p>
+<p><strong>Your choice.</strong> Usage measurement is on by default. New users see a notice about it when they first open the app and can turn it off right there; nothing is sent before they continue. You can also turn it off at any time and without giving a reason: open the settings, go to “Data management”, and switch off “Share usage data”. The app then stops sending usage data and works the same without it. What was sent before is not affected.</p>
 <p>On iPhone, iPad, and Mac, the switch is available from version 1.33. If you use an earlier version, please update the app or write to <a href="mailto:info@georgevalandis.com">info@georgevalandis.com</a>.</p>
 <p>GlanceAway sends the usage data to TelemetryDeck GmbH, Germany, which processes it on our behalf. Events may include app lifecycle events; timer, break overlay, statistics, settings, onboarding, paywall, purchase, and restore actions; break completed or skipped, and which kind of break it was (for example look away, drink water, or stand up); settings changed, including the chosen value (for example a 20-minute interval or a 20-second break); and review prompt eligibility, request, or suppression.</p>
 <p>The analytics payload is limited to sanitized event names, short event parameters (such as an interval length, a break duration, a break type, how many breaks were completed that day, your focus points, or your onboarding answers about screen time, work blocks, and goals), app version, build number, locale, operating system, platform, device model, accessibility and display settings, timestamps, and similar technical context. Versions for iPhone, iPad, and Mac earlier than 1.33 also send the complaints you select during onboarding, how long you have been sitting, and how many drinks you log. Version 1.33 and later and the Android app do not send these. TelemetryDeck also uses an identifier for your installation or device and identifiers for each session. The installation identifier is hashed on your device before it is sent.</p>
