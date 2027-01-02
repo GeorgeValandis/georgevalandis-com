@@ -1,7 +1,7 @@
 import { isAfterWorkFeedbackPath } from '@/lib/afterWorkFeedback';
 
 // Raise the version whenever the notice changes in substance: everyone is asked again.
-export const NOTICE_VERSION = 5;
+export const NOTICE_VERSION = 6;
 export const ANALYTICS_CHOICE_EVENT = 'gv:analytics-choice';
 
 const NOTICE_COOKIE_KEY = 'gv_cookie_notice';

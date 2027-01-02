@@ -29,10 +29,10 @@ type ChoiceButtonsProps = {
 // Declining must be as easy as allowing: same level, same size, same look.
 function ChoiceButtons({ declineLabel, allowLabel, onChoose }: ChoiceButtonsProps) {
   const className =
-    'min-w-0 flex-1 rounded-full bg-amber-500 px-4 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400 sm:min-w-32 sm:flex-none sm:px-5';
+    'min-h-11 min-w-0 flex-1 rounded-full border border-[#f7f3ec]/35 bg-[#1d2431] px-4 text-sm font-semibold text-[#f7f3ec] transition-colors hover:bg-[#2a3344]';
 
   return (
-    <div className="flex w-full gap-3 sm:w-auto">
+    <div className="flex w-full gap-2.5">
       <button type="button" onClick={() => onChoose('no')} className={className}>
         {declineLabel}
       </button>
@@ -194,7 +194,7 @@ export default function CookieConsent() {
     <button
       type="button"
       onClick={() => choose('no')}
-      className="rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-gray-950 transition-colors hover:bg-amber-400"
+      className="min-h-11 w-full rounded-full border border-[#f7f3ec]/35 bg-[#1d2431] px-4 text-sm font-semibold text-[#f7f3ec] transition-colors hover:bg-[#2a3344]"
     >
       {copy.continueButton}
     </button>
@@ -209,47 +209,35 @@ export default function CookieConsent() {
       {showBanner && !showDetails ? (
         <section
           aria-labelledby="cookie-notice-title"
-          className="fixed inset-x-4 bottom-4 z-[1000] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-gray-950/95 p-6 shadow-2xl shadow-black/50 backdrop-blur-xl motion-safe:animate-[fadeIn_180ms_ease-out]"
+          className="fixed inset-x-2.5 bottom-2.5 z-[1000] rounded-[20px] border border-[#f7f3ec]/15 bg-[#0c131f]/95 px-4 pb-4 pt-3.5 shadow-2xl shadow-black/50 backdrop-blur-xl motion-safe:animate-[fadeIn_180ms_ease-out] sm:left-auto sm:right-5 sm:bottom-5 sm:w-[372px] sm:px-5 sm:pb-5 sm:pt-4"
         >
-          <p className="mb-3 text-xs font-mono uppercase tracking-[0.2em] text-amber-400">
-            {copy.bannerEyebrow}
-          </p>
-          <h2 id="cookie-notice-title" className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+          <h2 id="cookie-notice-title" className="text-base font-semibold text-[#f7f3ec]">
             {hasConfiguredAnalytics ? copy.bannerTitle : copy.bannerTitleWithoutAnalytics}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-gray-300">
+          <p className="mt-1 text-[13.5px] leading-normal text-[#c3c7cf]">
             {hasConfiguredAnalytics
               ? copy.bannerDescription
               : copy.bannerDescriptionWithoutAnalytics}
           </p>
-          <p className="mt-3 text-sm text-gray-400">
-            {copy.bannerLegalPrefix}{' '}
-            <Link href={privacyPath} className="text-amber-300 hover:text-amber-200">
-              {copy.privacyLink}
-            </Link>{' '}
-            {locale === 'de' ? 'und ' : 'and '}
-            <Link
-              href={localizedPath(locale, '/imprint')}
-              className="text-amber-300 hover:text-amber-200"
-            >
-              {copy.imprintLink}
-            </Link>
-            .
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mb-2 mt-1 flex flex-wrap gap-x-4 text-[13px] text-[#ff9b59] underline decoration-[#ff9b59]/40 underline-offset-[3px]">
             <button
               type="button"
               onClick={() => {
                 setShowBanner(false);
                 setShowDetails(true);
               }}
-              className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/5"
+              className="py-1.5 underline decoration-[#ff9b59]/40 underline-offset-[3px] hover:text-[#ffb27b]"
             >
               {copy.detailsButton}
             </button>
-            {actions}
+            <Link href={privacyPath} className="py-1.5 hover:text-[#ffb27b]">
+              {copy.bannerPrivacyLink}
+            </Link>
+            <Link href={localizedPath(locale, '/imprint')} className="py-1.5 hover:text-[#ffb27b]">
+              {copy.imprintLink}
+            </Link>
           </div>
+          {actions}
         </section>
       ) : null}
 
@@ -266,12 +254,12 @@ export default function CookieConsent() {
               closeDetails();
             }
           }}
-          className="mx-auto mb-6 mt-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-gray-950 text-gray-50 shadow-2xl shadow-black/60 backdrop:bg-black/70 motion-safe:animate-[fadeIn_180ms_ease-out] sm:my-auto"
+          className="mx-auto mb-6 mt-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-[#f7f3ec]/15 bg-[#0c131f] text-[#f7f3ec] shadow-2xl shadow-black/60 backdrop:bg-black/70 motion-safe:animate-[fadeIn_180ms_ease-out] sm:my-auto"
         >
           <div className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="mb-2 text-xs font-mono uppercase tracking-[0.2em] text-amber-400">
+                <p className="mb-2 text-xs font-mono uppercase tracking-[0.2em] text-[#ff9b59]">
                   {copy.modalEyebrow}
                 </p>
                 <h2 id="cookie-details-title" className="text-2xl font-semibold text-white">
@@ -332,10 +320,10 @@ export default function CookieConsent() {
             <p className="mt-5 text-sm leading-relaxed text-gray-400">{copy.updateHint}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={privacyPath} className="text-sm font-semibold text-amber-300 hover:text-amber-200">
+              <Link href={privacyPath} className="text-sm font-semibold text-[#ff9b59] hover:text-[#ffb27b]">
                 {copy.privacyLink}
               </Link>
-              <div className="w-full sm:ml-auto sm:w-auto">{actions}</div>
+              <div className="w-full sm:ml-auto sm:w-72">{actions}</div>
             </div>
           </div>
         </dialog>
@@ -345,7 +333,7 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => setShowDetails(true)}
-          className="fixed bottom-4 right-4 z-[999] whitespace-nowrap rounded-full border border-white/15 bg-gray-950/90 px-4 py-2 text-xs font-semibold text-gray-200 transition-colors hover:bg-white/10 sm:bottom-6 sm:right-6"
+          className="fixed bottom-4 right-4 z-[999] whitespace-nowrap rounded-full border border-[#f7f3ec]/15 bg-[#0c131f]/95 px-4 py-2 text-xs font-semibold text-gray-200 transition-colors hover:bg-white/10 sm:bottom-6 sm:right-6"
         >
           {copy.settingsButton}
         </button>

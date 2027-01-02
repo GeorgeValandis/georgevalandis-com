@@ -97,12 +97,11 @@ export type SiteCopy = {
     languageLabel: string;
   };
   consent: {
-    bannerEyebrow: string;
     bannerTitle: string;
     bannerTitleWithoutAnalytics: string;
     bannerDescription: string;
     bannerDescriptionWithoutAnalytics: string;
-    bannerLegalPrefix: string;
+    bannerPrivacyLink: string;
     privacyLink: string;
     imprintLink: string;
     detailsButton: string;
@@ -259,17 +258,16 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
       languageLabel: 'Deutsch',
     },
     consent: {
-      bannerEyebrow: 'Cookie Information',
-      bannerTitle: 'May I count visits?',
+      bannerTitle: 'Website statistics',
       bannerTitleWithoutAnalytics: 'Necessary cookie only.',
       bannerDescription:
-        'With your permission, I use Cloudflare Web Analytics to see which pages are read and where visitors come from. No advertising, no user profiles. Nothing is loaded from Cloudflare before you allow it, and you can change your choice at any time under Cookie Information.',
+        'With your consent, Cloudflare Web Analytics records which pages are read and where visitors come from. Data may be processed in the USA. No advertising, no user profiles. You can change your choice at any time.',
       bannerDescriptionWithoutAnalytics:
         'This website uses one necessary first-party cookie to remember this notice. No analytics or marketing tracking is active in this build.',
-      bannerLegalPrefix: 'See',
+      bannerPrivacyLink: 'Privacy',
       privacyLink: 'Website Privacy & Cookies',
       imprintLink: 'Imprint',
-      detailsButton: 'View details',
+      detailsButton: 'Details',
       continueButton: 'Continue',
       modalEyebrow: 'Cookie Information',
       modalTitle: 'Technologies used on this website',
@@ -419,17 +417,16 @@ const siteCopy: Record<SiteLocale, SiteCopy> = {
       languageLabel: 'English',
     },
     consent: {
-      bannerEyebrow: 'Cookie-Information',
-      bannerTitle: 'Darf ich Besuche zählen?',
+      bannerTitle: 'Besucherstatistik',
       bannerTitleWithoutAnalytics: 'Nur ein notwendiges Cookie.',
       bannerDescription:
-        'Mit deiner Erlaubnis sehe ich über Cloudflare Web Analytics, welche Seiten gelesen werden und woher Besucher kommen. Keine Werbung, keine Nutzerprofile. Vorher wird nichts von Cloudflare geladen, und du kannst deine Wahl jederzeit unter „Cookie-Information“ ändern.',
+        'Mit deiner Einwilligung erfasst Cloudflare Web Analytics, welche Seiten gelesen werden und woher Besucher kommen. Daten können in den USA verarbeitet werden. Keine Werbung, keine Nutzerprofile. Die Auswahl ist jederzeit änderbar.',
       bannerDescriptionWithoutAnalytics:
         'Diese Website verwendet ein notwendiges Erstanbieter-Cookie, um die Bestätigung dieses Hinweises zu speichern. In diesem Build ist kein Analyse- oder Marketing-Tracking aktiv.',
-      bannerLegalPrefix: 'Siehe',
+      bannerPrivacyLink: 'Datenschutz',
       privacyLink: 'Website-Datenschutz & Cookies',
       imprintLink: 'Impressum',
-      detailsButton: 'Details ansehen',
+      detailsButton: 'Details',
       continueButton: 'Weiter',
       modalEyebrow: 'Cookie-Information',
       modalTitle: 'Auf dieser Website verwendete Technologien',
