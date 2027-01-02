@@ -8,13 +8,21 @@ import { localizedPath, type SiteLocale } from '@/lib/siteLocale';
 import CalmContactForm from '@/components/CalmContactForm';
 import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/CookieConsent';
 import { Check } from 'lucide-react';
+import { Caveat } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
+const caveat = Caveat({ subsets: ['latin'], weight: '700' });
+
 const featuredApps = ['glanceaway', 'flowa', 'moodflora', 'my-grain-tracker', 'frokus', 'darts-scorekeeper']
   .map((slug) => apps.find((app) => app.slug === slug))
   .filter((app) => app !== undefined);
+const aboutArrows = [
+  ['M15 2C7 11 7 21 12 31', 'M5 25C8 28 10 30 12.5 32C14 28 16 25 18 22'],
+  ['M11 2C14 12 13 22 12 31', 'M5 24C8 27 10 29 12 32C14 28 16 26 19 23'],
+  ['M9 2C18 9 19 20 12 31', 'M8 22C9 26 10 29 11.5 32C15 31 18 29 21 27'],
+];
 type NewsletterConsentState = 'idle' | 'recording' | 'recorded' | 'error';
 type NewsletterSubmissionState = 'idle' | 'submitting' | 'success_pending';
 
@@ -159,6 +167,11 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
 
   const newsletterHasSubmitted = newsletterSubmissionState === 'success_pending';
 
+  const aboutApps = copy.about.apps.flatMap(({ slug, note }) => {
+    const app = apps.find((entry) => entry.slug === slug);
+    return app ? [{ app, note }] : [];
+  });
+
   const latestPosts = blogPosts.slice(0, 2).map((post) => ({
     ...post,
     title: locale === 'de' ? germanBlogPostTranslations[post.slug]?.title ?? post.title : post.title,
@@ -180,7 +193,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           outline: 2px solid #ff9b59; outline-offset: 4px;
         }
 
-        .calm-hero { position: relative; height: clamp(720px, 100svh, 860px); overflow: hidden; }
+        .calm-hero { position: relative; height: max(720px, 100svh); overflow: hidden; }
         .calm-hero-photo { position: absolute; inset: auto 0 0; height: 500px; overflow: hidden; }
         .calm-hero-photo img { position: absolute; height: 660px; width: auto; max-width: none; left: calc(100vw - 965px); top: -120px; }
         .calm-hero-photo::after {
@@ -205,6 +218,30 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
           width: 100%; max-width: 400px;
         }
         .calm-hero-actions .calm-pill { padding: 0 12px; text-align: center; }
+        .calm-hero-actions .calm-pill { position: relative; }
+        .calm-note {
+          position: absolute; bottom: calc(100% + 10px); display: flex; align-items: flex-start; gap: 3px;
+          color: #f7f3ec; font-size: 25px; line-height: 30px; white-space: nowrap; pointer-events: none;
+        }
+        .calm-note svg { flex: none; width: auto; }
+        .calm-note-newsletter { left: 8px; }
+        .calm-note-newsletter span { transform: rotate(-5deg); }
+        .calm-note-newsletter svg { height: 40px; margin-top: 12px; }
+        .calm-note-apps { right: 2px; }
+        .calm-note-apps span { margin-top: 3px; transform: rotate(1.5deg); }
+        .calm-note-apps svg { height: 46px; margin-top: 4px; }
+        @media (max-width: 359px) {
+          .calm-note { gap: 0; font-size: 21px; }
+          .calm-note-newsletter svg { height: 34px; }
+          .calm-note-apps svg { height: 38px; }
+        }
+
+        .calm-home .calm-about-title { font-size: min(42px, 10.8vw); line-height: 1.06; letter-spacing: -0.035em; text-wrap: wrap; }
+        .calm-about-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .calm-about-apps a { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .calm-about-note { display: flex; min-height: 44px; align-items: flex-end; font-size: 22px; line-height: 1; }
+        .calm-about-apps svg { width: 24px; height: 34px; margin: 6px 0 8px; }
+
         .calm-pill:disabled { cursor: default; opacity: 0.7; }
 
         .calm-link { color: #ff9b59; font-weight: 550; text-underline-offset: 4px; }
@@ -231,9 +268,19 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
 
         @media (min-width: 1024px) {
           .calm-home h2 { font-size: 42px; }
-          .calm-hero { height: clamp(680px, 100svh, 900px); }
-          .calm-hero-photo { left: auto; width: 900px; height: 900px; }
-          .calm-hero-photo img { left: -425px; top: 0; }
+          .calm-hero { height: max(680px, 100svh); }
+          .calm-hero-photo { left: auto; width: auto; height: max(900px, 100%); aspect-ratio: 1; }
+          .calm-hero-photo img { height: 100%; left: -47.2%; top: 0; }
+          .calm-note { bottom: calc(100% + 12px); font-size: 31px; line-height: 36px; }
+          .calm-note-newsletter { left: 10px; }
+          .calm-note-newsletter svg { height: 49px; }
+          .calm-note-apps { right: 6px; }
+          .calm-note-apps svg { height: 56px; }
+          .calm-home .calm-about-title { font-size: 76px; }
+          .calm-about-grid { display: grid; grid-template-columns: 1fr 340px; column-gap: 96px; align-items: center; }
+          .calm-about-grid > img { grid-column: 2; grid-row: 1 / 3; }
+          .calm-about-apps { width: max-content; grid-template-columns: repeat(3, auto); gap: 32px; }
+          .calm-about-note { min-height: 0; font-size: 28px; white-space: nowrap; }
           .calm-hero-photo::after {
             background:
               linear-gradient(90deg, #050a13 0, #050a1300 48%),
@@ -295,9 +342,63 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
             <span className="whitespace-nowrap">{copy.hero.suffix[0]}</span>{' '}
             <span className="whitespace-nowrap">{copy.hero.suffix[1]}</span>
           </h1>
-          <div className="calm-hero-actions mt-9 lg:mt-11">
-            <a href="#preview-after-work" aria-label={copy.hero.newsletterLabel} className="calm-pill">{copy.hero.newsletterCta}</a>
-            <a href="#preview-apps" className="calm-pill calm-pill-quiet">{copy.hero.cta}</a>
+          <div className="calm-hero-actions mt-[88px] lg:mt-[104px]">
+            <a href="#preview-after-work" aria-label={copy.hero.newsletterLabel} className="calm-pill">
+              {copy.hero.newsletterCta}
+              <span aria-hidden="true" className={`calm-note calm-note-newsletter ${caveat.className}`}>
+                <svg viewBox="0 0 36 58" fill="none" stroke="#ff8a3d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M31 5C17 4 5 13 5 27C5 38 12 46 23 52" />
+                  <path d="M11 53.5C16 54 21 53.5 25 53C24 48 22 44 19 40.5" />
+                </svg>
+                <span>{copy.hero.newsletterNote}</span>
+              </span>
+            </a>
+            <a href="#preview-apps" className="calm-pill calm-pill-quiet">
+              {copy.hero.cta}
+              <span aria-hidden="true" className={`calm-note calm-note-apps ${caveat.className}`}>
+                <span>{copy.hero.appsNote}</span>
+                <svg viewBox="0 0 46 58" fill="none" stroke="#ff8a3d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2 13C12 5 29 5 33 15C36 24 24 30 20 23C17 16 30 13 36 24C40 33 36 43 30 52" />
+                  <path d="M25.5 42C26.5 46 27.5 50 28.5 54.5C33 53 37 50.5 41 47" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview-about" className="py-[84px] lg:py-32">
+        <div className="calm-wrap calm-about-grid">
+          <h2 className="calm-about-title lg:self-end">
+            {copy.about.title[0]}
+            <br />
+            {copy.about.title[1]}
+          </h2>
+          <Image
+            src="/profile/george-valandis-ring.webp"
+            alt={copy.about.imageAlt}
+            width={340}
+            height={340}
+            className="mt-[34px] h-auto w-[230px] rounded-full lg:mt-0 lg:w-[340px]"
+          />
+          <div className="mt-[30px] lg:mt-5 lg:self-start">
+            <p className="max-w-[520px] text-[#d5d8de]">{copy.about.intro}</p>
+            <ul className="calm-about-apps mb-8 mt-[38px] lg:mt-5">
+              {aboutApps.map(({ app, note }, index) => (
+                <li key={app.slug}>
+                  <Link href={app.websitePath ?? '/apps/'} className="transition-colors hover:text-[#ff9b59]">
+                    <span className={`calm-about-note ${caveat.className}`}>{note}</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 34" fill="none" stroke="#ff8a3d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      {aboutArrows[index].map((d) => <path key={d} d={d} />)}
+                    </svg>
+                    <Image src={getAppIconPath(app.logo)} alt="" width={88} height={88} className="h-[72px] w-[72px] rounded-[23%] object-cover lg:h-[88px] lg:w-[88px]" />
+                    <span className="mt-2.5 text-[14px] font-semibold">{app.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="max-w-[520px] text-[#d5d8de]">{copy.about.outro}</p>
+            <a href="#preview-after-work" className="calm-link mt-[26px] inline-block">{copy.about.cta}</a>
           </div>
         </div>
       </section>
@@ -329,7 +430,7 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
         </div>
       </section>
 
-      <section id="preview-after-work" className="bg-[#0b111c] py-[84px] lg:py-32">
+      <section id="preview-after-work" className="py-[84px] lg:py-32">
         <div className="calm-wrap">
           <h2>{copy.afterWork.homeTitle}</h2>
           <p className="mt-3.5 text-[#b4b9c4]">{copy.afterWork.homeDescription}</p>
@@ -390,22 +491,6 @@ export default function AfterWorkHomepagePreview({ locale }: { locale: SiteLocal
               </p>
             </>
           ) : null}
-        </div>
-      </section>
-
-      <section id="preview-about" className="py-[84px] lg:py-32">
-        <div className="calm-wrap lg:flex lg:items-center lg:gap-14">
-          <Image
-            src="/profile/george-valandis.webp"
-            alt={copy.about.imageAlt}
-            width={220}
-            height={220}
-            className="mb-[26px] h-[132px] w-[132px] rounded-full object-cover object-[50%_25%] brightness-[.88] lg:m-0 lg:h-[220px] lg:w-[220px]"
-          />
-          <div>
-            <h2>{copy.about.title}</h2>
-            <p className="mt-3.5 max-w-[560px] text-[#b4b9c4]">{copy.about.description}</p>
-          </div>
         </div>
       </section>
 

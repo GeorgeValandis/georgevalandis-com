@@ -13,6 +13,8 @@ export type PreviewCopy = {
     newsletterCta: string;
     newsletterLabel: string;
     cta: string;
+    newsletterNote: string;
+    appsNote: string;
     imageAlt: string;
   };
   apps: {
@@ -47,8 +49,11 @@ export type PreviewCopy = {
     gallery: { image: string; alt: string; caption: string }[];
   };
   about: {
-    title: string;
-    description: string;
+    title: string[];
+    intro: string;
+    apps: { slug: string; note: string }[];
+    outro: string;
+    cta: string;
     imageAlt: string;
   };
   blog: {
@@ -91,6 +96,8 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       newsletterCta: 'Newsletter',
       newsletterLabel: 'Newsletter: subscribe',
       cta: 'My apps',
+      newsletterNote: 'Follow along',
+      appsNote: 'Take a peek',
       imageAlt: 'A warm late-night developer desk with a laptop',
     },
     apps: {
@@ -145,8 +152,15 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       ],
     },
     about: {
-      title: "I'm George.",
-      description: 'Indie iOS developer from Germany. I turn ideas into apps for everyday life.',
+      title: ["I'm George.", 'I make iOS apps after work.'],
+      intro: "I have a full-time job. I started in 2023, and I'd never built an app before. Now I have 15 on the App Store.",
+      apps: [
+        { slug: 'moodflora', note: 'my first one' },
+        { slug: 'flowa', note: 'first paid app' },
+        { slug: 'perfect-day', note: 'Apple said no at first' },
+      ],
+      outro: 'Getting people to find them is still hard. I write about that every week in my newsletter.',
+      cta: 'Follow along',
       imageAlt: 'George Valandis',
     },
     blog: {
@@ -187,6 +201,8 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       newsletterCta: 'Newsletter',
       newsletterLabel: 'Newsletter abonnieren',
       cta: 'Meine Apps',
+      newsletterNote: 'Lies mit',
+      appsNote: 'Schau mal rein',
       imageAlt: 'Ein warmer Entwicklerarbeitsplatz am späten Abend mit Laptop',
     },
     apps: {
@@ -241,8 +257,15 @@ export const previewCopy: Record<SiteLocale, PreviewCopy> = {
       ],
     },
     about: {
-      title: 'Ich bin George.',
-      description: 'Indie-iOS-Entwickler aus Deutschland. Ich mache aus Ideen Apps für den Alltag.',
+      title: ['Ich bin George.', 'Abends baue ich iOS-\u2060Apps.'],
+      intro: 'Ich habe einen Vollzeitjob. Angefangen habe ich 2023, davor hatte ich noch nie eine App gebaut. Inzwischen sind 15 im App Store.',
+      apps: [
+        { slug: 'moodflora', note: 'meine erste' },
+        { slug: 'flowa', note: 'erste Bezahl-\u2060App' },
+        { slug: 'perfect-day', note: 'Apple sagte erst Nein' },
+      ],
+      outro: 'Dass Leute sie auch finden, ist immer noch schwer. Darüber schreibe ich jede Woche in meinem Newsletter.',
+      cta: 'Lies mit',
       imageAlt: 'George Valandis',
     },
     blog: {
