@@ -148,3 +148,4 @@ Neue Agenten koennen hier kurze Eintraege anfuegen:
 | 2026-05-23 | Codex Orchestration | Thread-Zuordnung | `docs/AGENT_COORDINATION.md` | Seitenleisten-Threads in Bereiche gemappt |
 | 2026-05-23 | Codex Orchestration | Fehlende App-Landingpages | `flowa`, `frokus`, `lifechron` | Lokale Assets, `websitePath`, Landingpage-Content ergaenzt |
 | 2026-05-23 | Codex Orchestration | Deployment | alle 17 App-Landingpages | Build gruen, Production-Deploy gruen, Live-HTTP-200 fuer App/Privacy/Terms |
+| 2027-01-02 | GlanceAway Rechtstexte 1.8 | `glanceaway` | `glanceAwayTerms.ts`, `glanceAwayPrivacy.ts` | lint, tsc, build |
